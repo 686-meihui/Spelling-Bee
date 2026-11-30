@@ -118,6 +118,36 @@ td.w{font:800 20px/1.1 "Baloo 2",sans-serif}
 .book.soon{opacity:.6;filter:saturate(.5)}
 .book.soon .cover{background:repeating-linear-gradient(45deg,var(--bc),var(--bc) 10px,color-mix(in srgb,var(--bc) 80%,#fff) 10px,color-mix(in srgb,var(--bc) 80%,#fff) 20px)}
 .plank{height:18px;margin:18px -18px 0;background:light-dark(#8a5a2b,#3a230d);border-radius:0 0 20px 20px}
+.tro{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:center;background:#fff8e1;border:3px solid #2b1d0e;border-radius:18px;padding:4px 12px 6px;min-width:76px;color:#2b1d0e;box-shadow:0 4px 0 #2b1d0e}
+.tro .cup{font-size:26px;line-height:1}.tro b{font:800 22px/1 "Baloo 2",sans-serif}.tro small{font-size:12px;font-weight:700}
+.tro:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1d0e}
+.next{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dots5{display:flex;gap:6px}.dots5 i{width:26px;height:26px;border-radius:50%;border:3px solid var(--deep);display:block}.dots5 i.on{background:var(--deep)}
+.cups{font-size:40px;letter-spacing:4px;line-height:1.2;min-height:48px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:110px;margin-top:8px}
+.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}
+.days i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--deep);min-height:3px}
+.days i.zero{background:var(--line)}.days span{font-size:11px;color:var(--soft)}
+.log{list-style:none;margin:0;padding:0}.log li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.log time{font-size:13px;color:var(--soft);min-width:84px}.log b{font-size:15px}.log .sc{margin-left:auto;font-weight:700;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.timer{font:800 30px/1 "Baloo 2",sans-serif;padding:8px 16px;border-radius:14px;background:var(--honey);color:#2b1d0e;white-space:nowrap}
+.timer.low{background:var(--red);color:#fff}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pz{background:light-dark(#e8f3ff,#16263a);border:3px solid light-dark(#9cc3f0,#35567d);border-radius:16px;padding:10px;min-height:96px;text-align:left}
+.pz b{display:block;font:800 22px/1.1 "Baloo 2",sans-serif}.pz small{font-size:13px;color:var(--soft)}
+.pz.solved{border-color:var(--green);background:var(--greenbg)}
+.pz:disabled{opacity:.5}
+.board{width:100%;height:auto;display:block;background:light-dark(#eaf4ff,#13202f);border-radius:18px;touch-action:manipulation}
+.slot{stroke:light-dark(#9db7d3,#3d5a78);stroke-width:3;stroke-dasharray:6 6;stroke-linecap:round}
+.hit{stroke:transparent;stroke-width:26;cursor:pointer}
+.stick{stroke:#e9c48a;stroke-width:10;stroke-linecap:round;pointer-events:none}
+.head{fill:#c8312c;pointer-events:none}
+.hand{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:30px}
+.hand i{display:block;width:34px;height:8px;border-radius:4px;background:#e9c48a;position:relative}.hand i::after{content:"";position:absolute;right:-3px;top:-2px;width:12px;height:12px;border-radius:50%;background:#c8312c}
+.cel .box{border-color:var(--deep)}.cel .big{font-size:96px;line-height:1}
+@media(prefers-reduced-motion:no-preference){.cel.show .big{animation:pop .7s ease-out}@keyframes pop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}}
 .hide{display:none!important}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{grid-template-columns:minmax(0,1fr)}.mode button{min-height:0}.listen{width:150px;height:150px}header svg.bee{width:54px;height:54px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--soft);font:400 13px "Noto Sans TC",sans-serif}}
@@ -128,6 +158,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="in">
 <svg class="bee" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="38" cy="30" rx="16" ry="20" fill="#fff" opacity=".9" transform="rotate(-25 38 30)"/><ellipse cx="62" cy="28" rx="16" ry="20" fill="#fff" opacity=".9" transform="rotate(25 62 28)"/><ellipse cx="50" cy="60" rx="30" ry="24" fill="#2b1d0e"/><path d="M33 42q17-8 34 0v10q-17-8-34 0zM24 58q26-10 52 0v10q-26-10-52 0z" fill="#ffc23d"/><circle cx="74" cy="54" r="12" fill="#2b1d0e"/><circle cx="78" cy="51" r="3" fill="#fff"/><path d="M70 61q5 4 10 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M20 64l-10 4 10 3z" fill="#2b1d0e"/></svg>
 <div><h1>Spelling Bee 練習場</h1><p>靜心二年級單字書櫃・Say, spell, say!</p></div>
+<button class="tro" id="troBtn" aria-label="我的獎盃"><span class="cup">🏆</span><b id="troN">0</b><small>獎盃</small></button>
 </div>
 </header>
 
@@ -136,7 +167,40 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section id="shelf">
 <h2 style="font-size:30px">我的單字書櫃</h2>
 <p class="sub">選一本書開始練習。每本書的進度分開記錄。</p>
+<div class="card next" id="nextBox"></div>
 <div class="shelfwrap"><div class="books" id="books"></div><div class="plank"></div></div>
+<div class="mode mt">
+<button id="goRewards"><b>我的獎盃與學習歷程</b><span>看看自己練了多少、連續練習幾天、拿到幾座獎盃。</span></button>
+<button id="goGame" style="border-color:light-dark(#9cc3f0,#35567d);background:light-dark(#e8f3ff,#16263a)"><b>火柴棒益智遊戲室</b><span>1 座獎盃可以玩 5 分鐘火柴棒謎題。</span></button>
+</div>
+</section>
+
+<!-- REWARDS -->
+<section id="rewards" class="hide">
+<div class="top"><button class="btn ghost back" style="min-height:44px;padding:6px 16px;font-size:16px">← 書櫃</button><h2 style="margin:0">我的獎盃與學習歷程</h2></div>
+<div class="card center"><div class="cups" id="rCups"></div><p id="rTro" style="margin:6px 0 0;font-size:18px"></p>
+<div class="row mt" style="justify-content:center"><button class="btn" id="rPlay">去益智遊戲室</button></div>
+<p class="sub mt" style="margin-bottom:0">規則：每完成 5 關得到 1 座獎盃，1 座獎盃可以玩 5 分鐘火柴棒益智遊戲。每一關至少要答 10 題才算數。</p></div>
+<div class="card next" id="rNext"></div>
+<div class="kpi" id="rKpi"></div>
+<div class="card mt"><h2>最近兩週</h2><p class="sub" id="rStreak"></p><div class="days" id="rDays"></div></div>
+<div class="card"><h2>學習紀錄</h2><p class="sub">每完成一關、每解開一題火柴棒，都會記在這裡。</p><ul class="log" id="rLog"></ul></div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="hide">
+<div class="top"><button class="btn ghost back" style="min-height:44px;padding:6px 16px;font-size:16px">← 書櫃</button><span class="timer hide" id="gTimer">5:00</span></div>
+<div class="card center" id="gLock"><h2>火柴棒益智遊戲室</h2><p id="gLockTxt" style="font-size:18px"></p>
+<div class="row" style="justify-content:center"><button class="btn" id="gStart">用 1 座獎盃，玩 5 分鐘</button></div></div>
+<div class="card" id="gListBox"><h2>選一題來挑戰</h2><p class="sub">題目來自你的 Matchsticks Puzzle 卡片，點火柴拿起來，再點虛線放下去。</p><div class="plist" id="gList"></div></div>
+<div class="card hide" id="gPlay">
+<div class="top"><b id="gTitle" style="font-size:20px"></b><button class="btn ghost" id="gBackList" style="min-height:44px;padding:6px 14px;font-size:15px">換一題</button></div>
+<p id="gQ" style="font-size:19px;margin:4px 0 2px;font-weight:700"></p><p id="gQen" class="sub en" style="font-size:15px;margin:0 0 10px"></p>
+<svg class="board" id="gBoard" role="img" aria-label="火柴棒題目"></svg>
+<div class="row mt" style="align-items:center;justify-content:space-between"><div><div id="gMoves" style="font-weight:700"></div><div class="hand" id="gHand"></div></div>
+<div class="row"><button class="btn ghost" id="gReset">重來</button><button class="btn" id="gCheck">檢查答案</button></div></div>
+<p class="center" id="gMsg" style="font-size:19px;font-weight:700;min-height:28px;margin:12px 0 0"></p>
+</div>
 </section>
 
 <!-- HOME -->
@@ -227,6 +291,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <q>Can you please use the word in a sentence?</q>
 <button class="btn red" id="ovAsk">問例句</button>
 </div></div>
+<div class="ov cel" id="cel"><div class="box"><div class="big" id="celBig">🏆</div><h3 id="celH" style="color:var(--deep)"></h3><p id="celP" style="font-size:18px"></p>
+<div class="row" style="justify-content:center"><button class="btn" id="celGo">去益智遊戲室</button><button class="btn ghost" id="celOk">繼續練習</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2185,6 +2251,7 @@ try{const x=JSON.parse(localStorage.getItem('sb2026')||'null');if(x)S=Object.ass
 for(const k of Object.keys(S.words))if(!k.includes(':')){S.words['sb:'+k]=S.words[k];delete S.words[k]}
 if(typeof S.best!=='object')S.best={sb:S.best||0};
 if(typeof S.range!=='object')S.range={};
+for(const[k,v]of[['rounds',0],['troE',0],['troU',0],['log',[]],['solved',{}],['game',null]])if(S[k]===undefined)S[k]=v;
 const save=()=>{try{localStorage.setItem('sb2026',JSON.stringify(S))}catch(e){}};
 const key=w=>B.id+':'+w;
 const rec=w=>S.words[key(w)]||{s:0,wr:0};
@@ -2225,7 +2292,7 @@ let ac=null;
 const beep=ok=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[330,247];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.3)})}catch(e){}};
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
 
-const show=id=>{for(const s of['shelf','home','play','result','table'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)};
+const show=id=>{for(const s of['shelf','home','play','result','table','rewards','game'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)};
 const uname=n=>B.units[n-1]||('Unit '+n);
 
 /* shelf */
@@ -2266,7 +2333,7 @@ $('quit').onclick=$('quit2').onclick=()=>{try{speechSynthesis.cancel()}catch(e){
 
 /* play */
 let Q=null;
-function start(kind,list,label,col){Q={kind,list,label,col,i:0,res:[],forgot:[]};show('play');next()}
+function start(kind,list,label,col){Q={kind,list,label,col,i:0,res:[],forgot:[],t0:Date.now(),run:0};show('play');next()}
 function cur(){return Q.list[Q.i]}
 function next(){
 const x=cur();Q.asked=false;Q.done=false;Q.revealed=false;
@@ -2309,7 +2376,7 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!
 const x=cur(),pickd=b.dataset.o,ok=pickd===x.w;Q.done=true;
 for(const o of $('opts').children){if(o.dataset.o===x.w)o.classList.add('right');else if(o===b)o.classList.add('wrong');o.disabled=true}
 const r=rec(x.w);if(ok)r.k=(r.k||0)+1;setRec(x.w,r);const d=today();S.days[d]=(S.days[d]||0)+1;save();
-Q.res.push({w:x.w,ok});beep(ok);
+Q.res.push({w:x.w,ok});beep(ok);Q.run=ok?Q.run+1:0;
 showWord(ok,ok?null:pickd,'你選的是');
 if(!ok&&homs(x.w).includes(pickd))$('fb').insertAdjacentHTML('beforeend','<p style="margin:8px 0 0">發音一樣，但拼法和意思都不一樣！要聽例句才分得出來。</p>');
 setTimeout(()=>speak(ok?x.w+'. '+x.s:x.w+'. '+[...x.w].filter(ch=>/[a-z]/i.test(ch)).join(', ')+'. '+x.w),350);
@@ -2325,7 +2392,7 @@ $('gOk').onclick=()=>grade(true,null);$('gNo').onclick=()=>grade(false,null);
 
 function showWord(ok,typed,lbl='你拼的是'){
 const x=cur(),f=F[x.w];
-const head=ok===null?'<h3>答案是</h3>':ok?'<h3>答對了！</h3>':'<h3>差一點點！</h3>';
+const head=ok===null?'<h3>答案是</h3>':`<h3>${esc(cheer(ok))}</h3>`;
 let h=head+`<div class="tiles">${[...x.w].map(ch=>ch===' '?'<span class="gap"></span>':`<span>${esc(ch)}</span>`).join('')}</div>`;
 if(x.alt&&x.alt.length)h+=`<p style="margin:0 0 6px">也算對：<b class="en" style="font-size:19px">${x.alt.map(esc).join('、')}</b></p>`;
 if(typed&&!ok)h+=`<p style="margin:0">${lbl}：<b class="en" style="font-size:20px">${esc(typed)}</b></p>`;
@@ -2337,7 +2404,7 @@ function grade(ok,typed){
 if(Q.done)return;Q.done=true;const x=cur();
 const r=rec(x.w);if(ok)r.s++;else{r.s=0;r.wr++}setRec(x.w,r);
 const d=today();S.days[d]=(S.days[d]||0)+1;save();
-Q.res.push({w:x.w,ok});beep(ok);
+Q.res.push({w:x.w,ok});beep(ok);Q.run=ok?Q.run+1:0;
 $('inp').disabled=true;$('submit').disabled=true;$('selfGrade').classList.add('hide');$('reveal').classList.add('hide');
 showWord(ok,typed);
 nextBtn(ok);
@@ -2355,6 +2422,10 @@ $('nx').onclick=()=>{if(end)finish();else{Q.i++;next()}};$('nx').focus({preventS
 
 function finish(){
 const ok=Q.res.filter(r=>r.ok).length,wrong=Q.res.filter(r=>!r.ok).map(r=>byW[r.w]);
+const counted=Q.res.length>=10;let gotTro=false;
+if(counted){S.rounds++;if(S.rounds%5===0){S.troE++;gotTro=true}}
+S.log.unshift({t:Date.now(),b:B.title,l:Q.label,n:Q.res.length,ok,d:Math.round((Date.now()-Q.t0)/1000),c:counted?1:0,tro:gotTro?1:0});
+if(S.log.length>300)S.log.length=300;save();renderTro();
 let h;
 if(Q.kind==='contest'){const nb=ok>(S.best[B.id]||0);if(nb){S.best[B.id]=ok;save()}
 h=`<h2>連續拼對 ${ok} 個字</h2><p class="sub">${nb?'新紀錄！太厲害了！':'目前最佳紀錄：'+S.best[B.id]+' 個'}</p>`}
@@ -2364,7 +2435,11 @@ if(wrong.length)h+=`<p style="font-weight:700;margin:12px 0 4px">要再練的字
 if(Q.forgot.length)h+=`<p style="font-weight:700;margin:16px 0 4px;color:var(--red)">忘記先問例句的字</p><p class="en" style="font-size:22px;margin:0">${Q.forgot.map(esc).join('、')}</p><p class="sub">聽起來像別的字，就先問 sentence！</p>`;
 const k=Q.kind,l=Q.list,lb=Q.label,cl=Q.col;
 h+=`<div class="row mt" style="justify-content:center">${k==='pick'?`<button class="btn" id="toSpell">接著拼字：${esc(uname(cl))}</button><button class="btn ghost" id="again">再玩一次選字</button>`:'<button class="btn" id="again">再玩一次</button>'}<button class="btn ghost" id="home2">回首頁</button></div>`;
+const pct=Q.res.length?ok/Q.res.length:0;
+h=`<p style="font-size:22px;font-weight:700;margin:0 0 6px;color:var(--deep)">${esc(endCheer(pct))}</p>`+h;
+h+=`<div class="card next mt" style="margin-bottom:0;text-align:left">${counted?nextHtml():'<p style="margin:0">這一關少於 10 題，不列入獎盃計算。多練幾題再來拿獎盃吧！</p>'}</div>`;
 $('resBox').innerHTML=h;show('result');
+if(gotTro)setTimeout(()=>celebrate('拿到一座新獎盃！',`你已經完成 ${S.rounds} 關了！可以去益智遊戲室玩 5 分鐘火柴棒謎題。`),500);
 if(k==='pick')$('toSpell').onclick=()=>start('col',shuffle(W.filter(x=>x.c===cl)),`${uname(cl)}・② 拼字`,cl);
 $('again').onclick=()=>{if(k==='drill')$('goDrill').click();else if(k==='pick'){const miss1=l.filter(x=>Q.res.some(r=>r.w===x.w&&!r.ok));start(k,shuffle(miss1.length?miss1:l),lb,cl)}else start(k,shuffle(k==='wrong'?W.filter(x=>inWrong(x.w)).concat(l.filter(x=>!inWrong(x.w))).slice(0,l.length):l),lb,cl)};
 $('home2').onclick=()=>{renderHome();show('home')};
@@ -2382,7 +2457,122 @@ $('tbl').innerHTML=h;
 }
 $('tbl').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s)});
 
-renderShelf();
+/* ================= 鼓勵的話・獎盃・學習歷程 ================= */
+const TRO_EVERY=5,GAME_MIN=5,MIN_Q=10;
+const CHEER_OK=['太棒了！','好厲害！','完全正確！','你是拼字小高手！','Great job!','Excellent!','漂亮！','答對了，耶！','Awesome!','Super!','你好認真！','Perfect!'];
+const CHEER_NO=['沒關係，再試一次！','差一點點，加油！','錯了也是在學習喔！','慢慢來，你可以的！','記住它，下次就會了！','不要放棄，你很棒！'];
+const RUN={3:'連續答對 3 題！手感發燙！',5:'連續 5 題全對！你是拼字小蜜蜂！',10:'連續 10 題！太強了！',15:'連續 15 題！無人能擋！',20:'連續 20 題！拼字冠軍就是你！'};
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+function cheer(ok){if(ok&&Q&&RUN[Q.run]){toast(RUN[Q.run]);return RUN[Q.run]}return pickOne(ok?CHEER_OK:CHEER_NO)}
+function endCheer(p){return p>=1?pickOne(['全部答對！你太強了！','滿分！給自己拍拍手！','零失誤！拼字高手！']):p>=.8?pickOne(['很棒！只差一點就全對！','好厲害，快要全對了！']):p>=.5?pickOne(['有進步！再練一次會更好！','一半以上都對了，繼續加油！']):pickOne(['每練一次都在變強，明天再來！','辛苦了！多練幾次就會越來越熟！'])}
+const troLeft=()=>S.troE-S.troU;
+function nextHtml(){const d=S.rounds%TRO_EVERY,need=TRO_EVERY-d;
+return `<div class="dots5" aria-hidden="true">${Array.from({length:TRO_EVERY},(_,i)=>`<i class="${i<d?'on':''}"></i>`).join('')}</div><p style="margin:0;font-size:17px">${d===0&&S.rounds?'剛拿到獎盃！':''}再完成 <b>${need}</b> 關，就能拿到下一座獎盃。</p>`}
+function renderTro(){$('troN').textContent=troLeft();const nb=$('nextBox');if(nb)nb.innerHTML=nextHtml()+(troLeft()>0?`<p style="margin:0;font-weight:700">你有 ${troLeft()} 座獎盃可以玩益智遊戲！</p>`:'')}
+function celebrate(t,p,icon='🏆',go=true){$('celGo').classList.toggle('hide',!go);$('celBig').textContent=icon;$('celH').textContent=t;$('celP').textContent=p;$('cel').classList.add('show');beep(true);setTimeout(()=>beep(true),350)}
+$('celOk').onclick=()=>$('cel').classList.remove('show');
+$('celGo').onclick=()=>{$('cel').classList.remove('show');openGame()};
+const fmtT=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function streakDays(){let n=0;const d=new Date();if(!S.days[d.toLocaleDateString('sv')])d.setDate(d.getDate()-1);while(S.days[d.toLocaleDateString('sv')]){n++;d.setDate(d.getDate()-1)}return n}
+function renderRewards(){
+const L=troLeft();$('rCups').textContent=L?'🏆'.repeat(Math.min(L,12)):'';
+$('rTro').innerHTML=L?`可以用的獎盃：<b>${L}</b> 座（累積拿到 ${S.troE} 座，已玩 ${S.troU} 次遊戲）`:`還沒有可以用的獎盃（累積拿到 ${S.troE} 座）。加油，完成 5 關就有一座！`;
+$('rPlay').classList.toggle('hide',!L);
+$('rNext').innerHTML=nextHtml();
+const words=Object.values(S.days).reduce((a,b)=>a+b,0),st=streakDays(),solved=Object.keys(S.solved).length;
+$('rKpi').innerHTML=[[S.rounds,'完成關卡'],[words,'總共練習字數'],[st,'連續練習天數'],[`${solved}/${PUZ.length}`,'火柴棒解開']].map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+$('rStreak').textContent=st>=7?`已經連續練習 ${st} 天了，超級有毅力！`:st>=3?`連續練習 ${st} 天，好習慣正在養成！`:st?`今天也有練習，繼續保持！`:'今天還沒練習，來練幾個字吧！';
+const ds=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push([d.toLocaleDateString('sv'),d])}
+const mx=Math.max(15,...ds.map(([k])=>S.days[k]||0));
+$('rDays').innerHTML=ds.map(([k,d])=>{const v=S.days[k]||0;return `<div title="${k}：${v} 字"><span>${v||''}</span><i class="${v?'':'zero'}" style="height:${v?Math.max(8,v/mx*80):3}px"></i><span>${d.getDate()}</span></div>`}).join('');
+$('rLog').innerHTML=S.log.length?S.log.slice(0,40).map(e=>e.k==='game'?`<li><time>${fmtT(e.t)}</time><b>益智遊戲：${esc(e.l)}</b><span class="sc">${e.ok?'解開了！':'挑戰中'}</span></li>`:
+`<li><time>${fmtT(e.t)}</time><b>${esc(e.b)}・${esc(e.l)}</b><span class="sub" style="margin:0">${Math.max(1,Math.round(e.d/60))} 分鐘${e.c?'':'・未列入獎盃'}</span><span class="sc">${e.ok}/${e.n}${e.tro?' 🏆':''}</span></li>`).join(''):'<li>還沒有紀錄，完成第一關就會出現在這裡。</li>';
+}
+$('troBtn').onclick=$('goRewards').onclick=()=>{renderRewards();show('rewards')};
+$('rPlay').onclick=()=>openGame();
+$('goGame').onclick=()=>openGame();
+for(const b of document.querySelectorAll('.back'))b.onclick=()=>{renderShelf();renderTro();show('shelf')};
+
+/* ================= 火柴棒益智遊戲 =================
+   題目照 Matchsticks Puzzle 卡片重畫。
+   tri＝三角形格線：點的座標 [x2,列]（x2 是兩倍的橫向位置）；sq＝正方形格線：[x,y]
+   s：起始火柴（每段可以跨好幾根）  k：可以移動幾根
+   goal：n＝要幾個圖形  size＝每個都要這個大小  same＝都要一樣大 */
+const PUZ=[
+{no:1,dots:1,lat:'tri',k:2,s:[[[1,0],[0,1]],[[1,0],[2,1]],[[0,1],[2,1]],[[3,0],[2,1]],[[3,0],[4,1]],[[2,1],[4,1]]],goal:{n:1,size:2},q:'有 2 個小三角形，只移動 2 根火柴，變成 1 個大三角形。',en:'Move only 2 matches to make 1 big triangle.'},
+{no:2,dots:1,lat:'sq',k:4,s:[[[1,0],[2,0]],[[1,0],[1,1]],[[2,0],[2,1]],[[1,1],[2,1]],[[0,1],[1,1]],[[0,1],[0,2]],[[1,1],[1,2]],[[0,2],[1,2]]],goal:{n:1,size:2},q:'有 2 個小正方形，只移動 4 根火柴，變成 1 個大正方形。',en:'Move only 4 matches to make 1 big square.'},
+{no:4,dots:1,lat:'tri',k:2,s:[[[2,0],[0,2]],[[2,0],[4,2]],[[0,2],[4,2]],[[1,1],[3,1]]],goal:{n:3,same:1},q:'有 2 個三角形，只移動 2 根火柴，變成 3 個一樣大的三角形。',en:'Move only 2 matches to make 3 triangles of the same size.'},
+{no:7,dots:1,lat:'tri',k:4,s:[[[1,0],[0,1]],[[1,0],[2,1]],[[0,1],[2,1]],[[2,1],[4,1]],[[5,0],[4,1]],[[5,0],[6,1]],[[4,1],[6,1]],[[2,1],[3,2]],[[4,1],[3,2]]],goal:{n:5},q:'有 3 個三角形，只移動 4 根火柴，變成 5 個三角形（大小可以不同）。',en:'Move only 4 matches to make 5 triangles. They can be different sizes.'},
+{no:8,dots:1,lat:'sq',k:3,s:[[[0,0],[2,0]],[[0,1],[2,1]],[[0,2],[2,2]],[[0,0],[0,2]],[[1,0],[1,2]],[[2,0],[2,2]]],goal:{n:3,size:1},q:'有 5 個正方形，只移動 3 根火柴，變成 3 個一樣大的正方形。',en:'Move only 3 matches to make 3 squares of the same size.'},
+{no:11,dots:1,lat:'tri',k:2,s:[[[1,0],[0,1]],[[1,0],[2,1]],[[0,1],[2,1]],[[5,0],[4,1]],[[5,0],[6,1]],[[4,1],[6,1]],[[3,0],[2,1]],[[3,0],[4,1]],[[2,1],[3,2]],[[4,1],[3,2]]],goal:{n:3},q:'有 2 個三角形和 1 個菱形，只移動 2 根火柴，變成 3 個三角形（大小可以不同）。',en:'Move only 2 matches to make 3 triangles. They can be different sizes.'},
+{no:12,dots:1,lat:'sq',k:3,s:[[[0,0],[2,0]],[[2,0],[2,1]],[[0,1],[1,1]],[[2,1],[3,1]],[[3,1],[3,2]],[[2,1],[2,2]],[[0,2],[3,2]]],goal:{n:2},q:'只移動 3 根火柴，變成 2 個正方形（大小可以不同）。',en:'Move only 3 matches to make 2 squares. They can be different sizes.'},
+{no:15,dots:2,lat:'tri',k:4,s:[[[1,0],[3,0]],[[3,0],[4,1]],[[4,1],[3,2]],[[3,2],[1,2]],[[1,2],[0,1]],[[0,1],[1,0]],[[0,1],[4,1]],[[1,0],[3,2]],[[3,0],[1,2]]],goal:{n:3},q:'有 6 個三角形，只移動 4 根火柴，變成 3 個三角形（大小可以不同）。',en:'Move only 4 matches to make 3 triangles. They can be different sizes.'},
+{no:16,dots:2,lat:'sq',k:3,s:[[[0,0],[1,0]],[[0,1],[1,1]],[[0,0],[0,1]],[[1,0],[1,1]],[[1,1],[3,1]],[[1,2],[3,2]],[[1,1],[1,2]],[[2,1],[2,2]],[[3,1],[3,2]]],goal:{n:2},q:'有 3 個正方形，只移動 3 根火柴，變成 2 個正方形（大小可以不同）。',en:'Move only 3 matches to make 2 squares. They can be different sizes.'}
+];
+const ek=(a,b)=>{const A=a.join(','),Bk=b.join(',');return A<Bk?A+'|'+Bk:Bk+'|'+A};
+function units(lat,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const n=lat==='tri'?Math.max(Math.abs(dy),Math.abs(dx)/(dy?1:2)):Math.abs(dx)+Math.abs(dy);
+const sx=dx/n,sy=dy/n,out=[];for(let i=0;i<n;i++)out.push(ek([a[0]+sx*i,a[1]+sy*i],[a[0]+sx*(i+1),a[1]+sy*(i+1)]));return out}
+const P=k=>k.split('|').map(s=>s.split(',').map(Number));
+function shapes(lat,E){
+const pts=[...E].flatMap(P),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);if(!pts.length)return[];
+const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),out=[];
+const has=(a,b)=>{const u=units(lat,a,b);return u.every(k=>E.has(k))?u:null};
+for(let s=1;s<=4;s++)for(let y=y0;y<=y1;y++)for(let x=x0-8;x<=x1+8;x++){
+if(lat==='sq'){const e=[has([x,y],[x+s,y]),has([x,y],[x,y+s]),has([x+s,y],[x+s,y+s]),has([x,y+s],[x+s,y+s])];if(e.every(Boolean))out.push({s,e:e.flat()})}
+else{let e=[has([x,y],[x-s,y+s]),has([x,y],[x+s,y+s]),has([x-s,y+s],[x+s,y+s])];if(e.every(Boolean))out.push({s,e:e.flat()});
+e=[has([x,y],[x+2*s,y]),has([x,y],[x+s,y+s]),has([x+2*s,y],[x+s,y+s])];if(e.every(Boolean))out.push({s,e:e.flat()})}}
+return out}
+let G=null,gTick=null;
+const gLeft=()=>S.game?Math.max(0,S.game.end-Date.now()):0;
+function openGame(){renderGame();show('game')}
+function renderGame(){
+const on=gLeft()>0;$('gLock').classList.toggle('hide',on);$('gTimer').classList.toggle('hide',!on);
+$('gLockTxt').textContent=troLeft()>0?`你有 ${troLeft()} 座獎盃。用 1 座獎盃可以玩 ${GAME_MIN} 分鐘！`:`還沒有獎盃喔。每完成 ${TRO_EVERY} 關可以得到 1 座，${S.rounds%TRO_EVERY?'再 '+(TRO_EVERY-S.rounds%TRO_EVERY)+' 關就有了！':'快去練習吧！'}`;
+$('gStart').classList.toggle('hide',troLeft()<1);
+$('gList').innerHTML=PUZ.map((p,i)=>`<button class="pz${S.solved[p.no]?' solved':''}" data-i="${i}" ${on?'':'disabled'}><b>第 ${p.no} 題</b><small>${'●'.repeat(p.dots)}${'○'.repeat(4-p.dots)}・移動 ${p.k} 根</small><br><small>${S.solved[p.no]?'已解開 ✓':p.lat==='tri'?'三角形':'正方形'}</small></button>`).join('');
+if(!on)$('gPlay').classList.add('hide');$('gListBox').classList.toggle('hide',on&&!$('gPlay').classList.contains('hide'));
+tickGame()}
+$('gStart').onclick=()=>{if(troLeft()<1)return;S.troU++;S.game={end:Date.now()+GAME_MIN*60000};save();renderTro();toast(`開始計時 ${GAME_MIN} 分鐘，加油！`);renderGame();resumeGame()};
+function resumeGame(){clearInterval(gTick);if(gLeft()>0)gTick=setInterval(tickGame,1000)}
+function tickGame(){const ms=gLeft(),t=$('gTimer');const s=Math.ceil(ms/1000);t.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;t.classList.toggle('low',s<=60);
+if(S.game&&ms<=0){clearInterval(gTick);S.game=null;save();G=null;$('gPlay').classList.add('hide');if(!$('game').classList.contains('hide')){celebrate('時間到！','休息一下眼睛。再去練習拿下一座獎盃，就可以繼續玩！','⏰',false)}renderGame()}}
+$('gList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||gLeft()<=0)return;startPuz(+b.dataset.i)});
+$('gBackList').onclick=()=>{G=null;$('gPlay').classList.add('hide');$('gListBox').classList.remove('hide')};
+function startPuz(i){const p=PUZ[i];const S0=new Set(p.s.flatMap(([a,b])=>units(p.lat,a,b)));
+G={p,start:S0,E:new Set(S0),hand:0,done:false};$('gTitle').textContent=`第 ${p.no} 題 ${'●'.repeat(p.dots)}`;$('gQ').textContent=p.q;$('gQen').textContent=p.en;$('gMsg').textContent='';
+$('gListBox').classList.add('hide');$('gPlay').classList.remove('hide');buildSlots();drawG()}
+function buildSlots(){const{p,start}=G,pts=[...start].flatMap(P);const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
+const tri=p.lat==='tri',par=tri?((pts[0][0]+pts[0][1])%2+2)%2:0,m=tri?2:1;
+const X0=Math.min(...xs)-(tri?3:1),X1=Math.max(...xs)+(tri?3:1),Y0=Math.min(...ys)-m+ (tri?1:0),Y1=Math.max(...ys)+m-(tri?1:0);
+const sl=new Set();for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){if(tri&&((x+y)%2+2)%2!==par)continue;
+const nb=tri?[[x+2,y],[x+1,y+1],[x-1,y+1]]:[[x+1,y],[x,y+1]];for(const q of nb)if(q[0]>=X0&&q[0]<=X1&&q[1]<=Y1)sl.add(ek([x,y],q))}
+G.slots=[...sl];G.box=[X0,X1,Y0,Y1]}
+function xy(q){const U=60;return G.p.lat==='tri'?[q[0]/2*U,q[1]*U*.866]:[q[0]*U,q[1]*U]}
+function drawG(){const{E,box}=G,[a,b]=[xy([box[0],box[2]]),xy([box[1],box[3]])],pad=30;
+const svg=$('gBoard');svg.setAttribute('viewBox',`${a[0]-pad} ${a[1]-pad} ${b[0]-a[0]+2*pad} ${b[1]-a[1]+2*pad}`);
+let h='';for(const k of G.slots){if(E.has(k))continue;const[p,q]=P(k).map(xy);h+=`<line class="slot" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}
+for(const k of E){const[p,q]=P(k).map(xy);const dx=q[0]-p[0],dy=q[1]-p[1];h+=`<line class="stick" x1="${p[0]+dx*.08}" y1="${p[1]+dy*.08}" x2="${q[0]-dx*.08}" y2="${q[1]-dy*.08}"/><circle class="head" cx="${q[0]-dx*.1}" cy="${q[1]-dy*.1}" r="6.5"/>`}
+for(const k of G.slots){const[p,q]=P(k).map(xy);const dx=q[0]-p[0],dy=q[1]-p[1];h+=`<line class="hit" data-k="${k}" x1="${p[0]+dx*.2}" y1="${p[1]+dy*.2}" x2="${q[0]-dx*.2}" y2="${q[1]-dy*.2}"/>`}
+svg.innerHTML=h;const mv=[...G.start].filter(k=>!E.has(k)).length;
+$('gMoves').textContent=`已移動 ${mv} / ${G.p.k} 根`+(G.hand?`・手上有 ${G.hand} 根，點虛線放下去`:'');
+$('gHand').innerHTML='<i></i>'.repeat(G.hand);$('gCheck').disabled=!!G.hand}
+$('gBoard').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(!t||!G||G.done||gLeft()<=0)return;const k=t.dataset.k,{E,start,p}=G;
+if(E.has(k)){const mv=[...start].filter(x=>!E.has(x)).length;if(start.has(k)&&mv>=p.k){$('gMsg').textContent=`這題只能移動 ${p.k} 根喔！可以先把放錯的火柴拿回來。`;return}E.delete(k);G.hand++;$('gMsg').textContent=''}
+else{if(!G.hand){$('gMsg').textContent='先點一根火柴把它拿起來。';return}E.add(k);G.hand--;if(!G.hand&&solved(true))return}
+drawG()});
+$('gReset').onclick=()=>{if(!G)return;G.E=new Set(G.start);G.hand=0;G.done=false;$('gMsg').textContent='';drawG()};
+$('gCheck').onclick=()=>{if(G&&!G.hand)solved(false)};
+function solved(quiet){const{p,E}=G,g=p.goal,sh=shapes(p.lat,E),name=p.lat==='tri'?'三角形':'正方形';
+const used=new Set(sh.flatMap(s=>s.e)),stray=[...E].some(k=>!used.has(k));
+const sizeOk=g.size?sh.every(s=>s.s===g.size):g.same?sh.every(s=>s.s===sh[0]?.s):true;
+if(sh.length===g.n&&sizeOk&&!stray){G.done=true;drawG();const first=!S.solved[p.no];S.solved[p.no]=Date.now();
+S.log.unshift({t:Date.now(),k:'game',l:`火柴棒第 ${p.no} 題`,ok:1});save();
+$('gMsg').innerHTML=`<span style="color:var(--green)">${esc(pickOne(['解開了！你好聰明！','太厲害了，答對了！','聰明的小腦袋！','成功！你是解謎高手！']))}</span>`;beep(true);
+if(first)setTimeout(()=>celebrate('解開謎題！',`第 ${p.no} 題完成！已經解開 ${Object.keys(S.solved).length} / ${PUZ.length} 題。`,'🧩',false),400);return true}
+if(quiet)return false;beep(false);
+$('gMsg').textContent=stray?`有火柴沒有圍成${name}喔，每根火柴都要用到。`:sh.length!==g.n?`現在有 ${sh.length} 個${name}，題目要 ${g.n} 個。再想想看！`:`${name}的大小不對喔，再試試看！`;return false}
+
+renderShelf();renderTro();resumeGame();
 }
 </script>
 </body>
