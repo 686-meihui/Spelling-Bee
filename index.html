@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spelling Bee 練習場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+/* VOICE: warm, encouraging, a coach beside a second-grader
+   IDEA: the school's spelling-bee flyer — honeycomb, a bee, a stage microphone
+   PICTURE: the big round "listen" button is the hero of every round
+   COLOUR and TYPE: honey yellow field, dark brown ink, red flag for homophones; Baloo 2 + Noto Sans TC
+   LAYOUT: one calm column, big 56px targets, works on a phone held by a child */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6dc,#1c150b);--card:light-dark(#ffffff,#2a2012);--ink:light-dark(#2b1d0e,#fff1d2);
+--soft:light-dark(#7a6142,#c9b38c);--honey:#ffc23d;--deep:light-dark(#d98e00,#ffc23d);--line:light-dark(#f0dcaa,#4a3920);
+--red:light-dark(#d1342f,#ff6b63);--redbg:light-dark(#ffe9e6,#3d1b17);--green:light-dark(#23874c,#5fd38f);--greenbg:light-dark(#e3f6ea,#163222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.en,h1,h2,.big{font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif}
+header{background:var(--honey);color:#2b1d0e;padding:18px max(5vw,16px) 22px;position:relative;overflow:hidden}
+header .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:16px}
+header svg.bee{width:72px;height:72px;flex:none}
+h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.05;font-weight:800}
+header p{margin:2px 0 0;font-size:15px}
+.comb{position:absolute;inset:0;opacity:.18;pointer-events:none}
+main{max-width:760px;margin:auto;padding:20px max(4vw,14px) 60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px}
+h2{font-size:24px;margin:0 0 6px;line-height:1.1}
+.sub{color:var(--soft);font-size:15px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font:800 28px/1.1 "Baloo 2",sans-serif;color:var(--deep)}
+.stat span{font-size:13px;color:var(--soft)}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--deep);border-radius:9px;transition:width .4s}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cb button{border-radius:12px;min-height:44px;font-weight:700;font-size:15px;background:var(--card);border:2px solid var(--line)}
+.cb .b1{background:light-dark(#e6f1ff,#18283d);border-color:light-dark(#9cc3f0,#35567d)}
+.cb .b2{background:var(--honey);color:#2b1d0e;border-color:#e0a300}
+.pic{font-size:92px;text-align:center;line-height:1.1;min-height:20px}
+.pm{text-align:center;font-size:26px;font-weight:700;margin:4px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:var(--bg);border:3px solid var(--line);border-radius:18px;min-height:68px;font:800 clamp(22px,6vw,28px)/1.1 "Baloo 2",sans-serif;padding:8px;overflow-wrap:anywhere}
+.opt.right{border-color:var(--green);background:var(--greenbg)}.opt.wrong{border-color:var(--red);background:var(--redbg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.col{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:10px 6px;min-height:76px;text-align:center}
+.col b{display:block;font:800 22px/1 "Baloo 2",sans-serif}
+.col small{font-size:13px;color:var(--soft)}
+.col.done{border-color:var(--deep);background:light-dark(#fff0c2,#3a2c10)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{background:var(--honey);color:#2b1d0e;font-weight:700;border-radius:999px;padding:12px 22px;min-height:52px;font-size:18px;box-shadow:0 4px 0 #c98a00}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c98a00}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 light-dark(#8e1f1b,#a8322c)}
+.btn.green{background:var(--green);color:#fff;box-shadow:0 4px 0 light-dark(#155f34,#2c8a55)}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mode button{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:left;min-height:110px}
+.mode button b{display:block;font-size:19px}
+.mode button span{font-size:14px;color:var(--soft)}
+.mode button.flag{border-color:var(--red);background:var(--redbg)}
+.seg{display:inline-flex;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg button{background:none;border-radius:999px;padding:8px 16px;min-height:44px;font-size:16px}
+.seg button.on{background:var(--honey);color:#2b1d0e;font-weight:700}
+label{font-size:15px;color:var(--soft)}
+/* play */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top .tag{font-weight:700}
+.listen{display:block;margin:10px auto 18px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--honey) 55%,#e59d00);box-shadow:0 8px 0 #b67a00,0 14px 30px rgba(120,80,0,.3);color:#2b1d0e;font:800 22px/1.1 "Baloo 2","Noto Sans TC",sans-serif}
+.listen svg{width:56px;height:56px;display:block;margin:0 auto 6px}
+.listen:active{transform:translateY(5px);box-shadow:0 3px 0 #b67a00}
+@media(prefers-reduced-motion:no-preference){.listen.pulse{animation:p 1.2s ease-out 1}@keyframes p{0%{box-shadow:0 8px 0 #b67a00,0 0 0 0 rgba(255,194,61,.7)}100%{box-shadow:0 8px 0 #b67a00,0 0 0 30px rgba(255,194,61,0)}}}
+.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ask{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 6px;min-height:72px;font-size:15px;line-height:1.25}
+.ask .en{display:block;font-size:18px;font-weight:800}
+.ask.used{border-color:var(--green);background:var(--greenbg)}
+.def{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:20px;text-align:center}
+.answer{margin-top:16px}
+input.spell{width:100%;font:800 34px/1 "Baloo 2",monospace;letter-spacing:.12em;text-align:center;padding:14px;border-radius:18px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.judge{text-align:center;font-size:20px;font-weight:700;margin:6px 0 12px}
+.fb{margin-top:16px;border-radius:20px;padding:16px;text-align:center}
+.fb.ok{background:var(--greenbg)}.fb.no{background:var(--redbg)}
+.fb h3{margin:0;font-size:24px}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px 0}
+.tiles span.gap{width:14px;background:none}
+.tiles span{width:40px;height:48px;display:grid;place-items:center;background:var(--honey);color:#2b1d0e;border-radius:10px;font:800 28px/1 "Baloo 2",sans-serif}
+.note{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:700}
+.center{text-align:center}
+.mt{margin-top:14px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(30,20,5,.55);display:none;place-items:center;padding:16px;z-index:9}
+.ov.show{display:grid}
+.ov .box{background:var(--card);border:4px solid var(--red);border-radius:24px;padding:22px;max-width:440px;text-align:center}
+.ov h3{margin:0 0 8px;font-size:26px;color:var(--red)}
+.ov q{display:block;font:800 20px/1.3 "Baloo 2",sans-serif;margin:10px 0 16px;quotes:none}
+/* table */
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--soft);font-weight:400}
+td.w{font:800 20px/1.1 "Baloo 2",sans-serif}
+.lvl{font-size:20px;margin:18px 0 6px}
+.sp{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-width:44px;min-height:44px;padding:4px 10px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+.shelfwrap{background:light-dark(#c98b4f,#5a3a1c);border-radius:20px;padding:22px 18px 0;box-shadow:inset 0 0 0 6px light-dark(#a86d36,#46290f)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;align-items:end}
+.book{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border-radius:12px 14px 14px 12px;padding:0 0 12px;box-shadow:0 6px 0 rgba(0,0,0,.25);overflow:hidden}
+.book .cover{background:var(--bc);color:var(--bi);min-height:150px;padding:16px 14px;border-left:10px solid rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between}
+.book .cover b{font:800 24px/1.05 "Baloo 2",sans-serif}
+.book .cover small{font-size:14px;font-weight:700;opacity:.85}
+.book .meta{font-size:13px;color:var(--soft);padding:0 12px}
+.book .bbar{display:block;height:8px;margin:0 12px;border-radius:9px;background:var(--line);overflow:hidden}
+.book .bbar i{display:block;height:100%;background:var(--bc)}
+.book.soon{opacity:.6;filter:saturate(.5)}
+.book.soon .cover{background:repeating-linear-gradient(45deg,var(--bc),var(--bc) 10px,color-mix(in srgb,var(--bc) 80%,#fff) 10px,color-mix(in srgb,var(--bc) 80%,#fff) 20px)}
+.plank{height:18px;margin:18px -18px 0;background:light-dark(#8a5a2b,#3a230d);border-radius:0 0 20px 20px}
+.hide{display:none!important}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{grid-template-columns:minmax(0,1fr)}.mode button{min-height:0}.listen{width:150px;height:150px}header svg.bee{width:54px;height:54px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--soft);font:400 13px "Noto Sans TC",sans-serif}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header>
+<svg class="comb" viewBox="0 0 120 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hx" width="24" height="41.6" patternUnits="userSpaceOnUse"><path d="M12 0l12 7v13.8l-12 7-12-7V7zM0 27.8l12 7v13.8M24 27.8l-12 7" fill="none" stroke="#2b1d0e" stroke-width="1.6"/></pattern></defs><rect width="120" height="70" fill="url(#hx)"/></svg>
+<div class="in">
+<svg class="bee" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="38" cy="30" rx="16" ry="20" fill="#fff" opacity=".9" transform="rotate(-25 38 30)"/><ellipse cx="62" cy="28" rx="16" ry="20" fill="#fff" opacity=".9" transform="rotate(25 62 28)"/><ellipse cx="50" cy="60" rx="30" ry="24" fill="#2b1d0e"/><path d="M33 42q17-8 34 0v10q-17-8-34 0zM24 58q26-10 52 0v10q-26-10-52 0z" fill="#ffc23d"/><circle cx="74" cy="54" r="12" fill="#2b1d0e"/><circle cx="78" cy="51" r="3" fill="#fff"/><path d="M70 61q5 4 10 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M20 64l-10 4 10 3z" fill="#2b1d0e"/></svg>
+<div><h1>Spelling Bee 練習場</h1><p>靜心二年級單字書櫃・Say, spell, say!</p></div>
+</div>
+</header>
+
+<main>
+<!-- SHELF -->
+<section id="shelf">
+<h2 style="font-size:30px">我的單字書櫃</h2>
+<p class="sub">選一本書開始練習。每本書的進度分開記錄。</p>
+<div class="shelfwrap"><div class="books" id="books"></div><div class="plank"></div></div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="hide">
+<div class="top"><button class="btn ghost" id="toShelf" style="min-height:44px;padding:6px 16px;font-size:16px">← 書櫃</button><h2 id="bookTitle" style="margin:0;text-align:right"></h2></div>
+<div class="stats">
+<div class="stat"><b id="sMaster">0</b><span>已掌握單字</span></div>
+<div class="stat"><b id="sToday">0</b><span>今天練習（目標 15）</span></div>
+<div class="stat"><b id="sWrong">0</b><span>錯字本</span></div>
+<div class="stat"><b id="sBest">0</b><span>模擬比賽最佳</span></div>
+</div>
+<div class="bar" aria-hidden="true"><i id="barAll" style="width:0"></i></div>
+<p class="sub mt" id="masterTxt"></p>
+
+<div class="mode">
+<button class="flag" id="goDrill"><b>易混淆字特訓</b><span>先判斷「要不要問例句」，再拼字。練成先問再拼的習慣！</span></button>
+<button id="goContest"><b>模擬比賽</b><span>拼錯一題就淘汰，挑戰連續拼對最多字。</span></button>
+<button id="goWrong"><b>錯字本複習</b><span>拼錯的字都在這裡，連續拼對 3 次才會畢業。</span></button>
+<button id="goTable"><b>易混淆字表</b><span>一次看完所有「一定要問」的字，可以點來聽。</span></button>
+</div>
+
+<div class="card mt">
+<h2>單字練習</h2>
+<p class="sub">照紙本單字表分成 12 關。每一關先玩「① 選字」：聽單字、看圖片和中文，選出正確拼法；熟悉後再挑戰「② 拼字」。拼字連續拼對 3 次就算掌握。</p>
+<div class="cols" id="cols"></div>
+</div>
+
+<div class="card" id="contestBox">
+<h2>模擬比賽範圍</h2>
+<div class="row mt">
+<div class="seg" id="rangeSeg" style="flex-wrap:wrap"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>設定</h2>
+<p class="sub">打字作答由網站自動批改；口頭拼字比較接近比賽，請大人在旁邊聽，孩子拼完再按「看答案」。</p>
+<div class="row"><div class="seg" id="modeSeg"><button data-v="type" class="on">打字作答</button><button data-v="oral">口頭拼字</button></div></div>
+<div class="row mt" style="align-items:center"><label for="rate">唸字速度</label>
+<div class="seg" id="rateSeg"><button data-v="0.65">慢</button><button data-v="0.85" class="on">普通</button><button data-v="1">快</button></div></div>
+<p class="sub mt">如果按了沒有聲音：請確認手機沒有開靜音，或改用 Chrome / Safari 開啟。</p>
+</div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hide">
+<div class="top"><span class="tag" id="pLabel"></span><span id="pProg"></span><button class="btn ghost" id="quit" style="min-height:44px;padding:6px 16px;font-size:16px">回首頁</button></div>
+<div class="card">
+<button class="listen" id="listen" aria-label="聽單字"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>聽單字</button>
+<div id="pick" class="hide"><div class="pic" id="pPic"></div><p class="pm" id="pMean"></p><p class="center en hide" id="pQ" style="font-size:20px;margin:-8px 0 14px"></p><p class="center sub" style="margin-top:-8px">聽一聽，哪一個是正確的拼法？</p><div class="opts" id="opts"></div></div>
+<div class="asks" id="asks">
+<button class="ask" id="aRep"><span class="en">Repeat</span>再唸一次</button>
+<button class="ask" id="aSen"><span class="en">Sentence</span>用在句子裡</button>
+<button class="ask" id="aDef"><span class="en">Define</span>是什麼意思</button>
+</div>
+<div class="def hide" id="defBox"></div>
+
+<div id="drill" class="hide mt">
+<p class="judge">這個字要不要先問例句？</p>
+<div class="row" style="justify-content:center"><button class="btn red" id="dYes">要問！</button><button class="btn ghost" id="dNo">不用問</button></div>
+<p class="center mt hide" id="dMsg" style="font-size:18px"></p>
+</div>
+
+<div class="answer" id="ans">
+<div id="typeArea"><input class="spell" id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="在這裡拼字" aria-label="拼字">
+<div class="row mt" style="justify-content:center"><button class="btn" id="submit">送出答案</button></div></div>
+<div id="oralArea" class="hide center"><p class="judge">大聲說：單字 → 一個一個字母 → 單字</p><button class="btn" id="reveal">我拼完了，看答案</button>
+<div class="row mt hide" id="selfGrade" style="justify-content:center"><button class="btn green" id="gOk">我拼對了</button><button class="btn red" id="gNo">我拼錯了</button></div></div>
+</div>
+
+<div class="fb hide" id="fb"></div>
+</div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="hide"><div class="card center" id="resBox"></div></section>
+
+<!-- TABLE -->
+<section id="table" class="hide">
+<div class="top"><span class="tag">易混淆字表</span><button class="btn ghost" id="quit2" style="min-height:44px;padding:6px 16px;font-size:16px">回首頁</button></div>
+<div class="card"><p style="margin:0">記住口訣：<b>聽起來像別的字，就先問 sentence！</b><br><span class="en" style="font-size:19px">"Can you please use the word in a sentence?"</span></p><div id="tbl"></div></div>
+</section>
+</main>
+
+<div class="ov" id="ov"><div class="box">
+<h3>等一下！</h3>
+<p style="margin:0">這個字聽起來可能像別的字，<br>比賽時要先問老師：</p>
+<q>Can you please use the word in a sentence?</q>
+<button class="btn red" id="ovAsk">問例句</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ================= 書櫃 =================
+   新增一本書：在 BOOKS 裡加一個 { }。
+   raw 的格式：
+     # 單元名稱              ← 每個單元（關卡）開頭
+     單字|中文意思|英文例句|圖片|其他可接受的寫法|填空句
+   後面三欄都可以省略。例句可以直接寫填空句（用 ___ 代表單字），網頁會自動填回。
+   例：apple|蘋果|I eat an apple every day.|🍎
+   例：gray|灰色|The sky was ___ and cloudy.||grey
+   raw 留空白的書會顯示「即將加入」。
+=========================================== */
+const BOOKS=[
+{id:'sb',title:'Spelling Bee 2026',sub:'二年級單字比賽・第一回合',color:'#ffc23d',ink:'#2b1d0e',
+ ranges:[['第 1–6 欄',1,6],['第 7–12 欄',7,12]],
+ raw:`# 第 1 欄
+dot|點|There is a red dot on the paper.
+job|工作|My dad has a new job.
+jam|果醬|I like strawberry jam on my toast.
+ate|吃了（eat 的過去式）|I ate my lunch at noon.
+rip|撕破|Do not rip the page.
+rob|搶劫|The thief tried to rob the bank.
+ace|高手；撲克牌的 A|She is an ace at math.
+ask|問|You can ask the teacher for help.
+off|關掉；離開|Please turn off the light.
+car|汽車|We drove to the park in our car.
+spy|間諜；偷看|The spy wore a black hat.
+two|二|I have two hands.
+saw|看見了；鋸子|I saw a bird in the tree.
+tap|輕拍；水龍頭|Tap your friend on the shoulder.
+win|贏|I want to win the game.
+cot|小床；行軍床|The baby slept on a small cot.
+fog|霧|The fog was so thick we could not see.
+you|你|I am happy to see you.
+box|盒子|The toys are in the box.
+drag|拖|Do not drag your bag on the floor.
+list|清單|Mom wrote a shopping list.
+mask|面具；口罩|He wore a mask to the party.
+plum|李子|The plum is sweet and purple.
+race|賽跑|Let's have a race to the tree.
+robe|長袍；浴袍|Grandpa wears a warm robe at night.
+hen|母雞|The hen laid an egg.
+crew|工作團隊；船員|The ship's crew worked hard.
+germ|細菌|Wash your hands to get rid of every germ.
+fall|跌倒；秋天|Be careful not to fall.
+tail|尾巴|The dog wagged its tail.
+own|自己的；擁有|I have my own room.
+too|也；太|I want to go, too.
+town|小鎮|We live in a small town.
+brag|吹牛；炫耀|Do not brag about your grades.
+# 第 2 欄
+eggs|蛋（複數）|We had eggs for breakfast.
+clay|黏土|I made a cup out of clay.
+pond|池塘|Ducks swim in the pond.
+such|如此的|It was such a fun day.
+hunt|打獵；尋找|The cat likes to hunt mice.
+camp|露營|We camp in the mountains every summer.
+kiss|親吻|Mom gave me a kiss goodnight.
+June|六月|My birthday is in June.
+mine|我的|That pencil is mine.
+melt|融化|The ice cream will melt in the sun.
+pile|一堆|There is a pile of books on the desk.
+rest|休息|Let's rest for a while.
+pull|拉|Pull the door to open it.
+next|下一個|Who is next in line?
+thin|薄的；瘦的|The paper is very thin.
+long|長的|The snake is very long.
+spill|灑出來|Don't spill your milk.
+milk|牛奶|I drink milk every morning.
+rode|騎了（ride 的過去式）|I rode my bike to school.
+both|兩個都|Both of my sisters like cats.
+soap|肥皂|Wash your hands with soap.
+kind|親切的；種類|She is kind to everyone.
+tale|故事|Grandma told us a fairy tale.
+dark|黑暗的|It is dark at night.
+glad|高興的|I am glad you came.
+page|頁|Turn to page ten.
+worn|穿舊的（wear 的過去分詞）|My shoes are old and worn.
+tore|撕破了（tear 的過去式）|He tore his shirt on the fence.
+herd|獸群|A herd of cows ate the grass.
+took|拿了（take 的過去式）|I took my umbrella with me.
+stew|燉菜|Mom made beef stew for dinner.
+skill|技能|Reading is an important skill.
+hood|兜帽|Put up your hood when it rains.
+foot|腳|I hurt my foot.
+# 第 3 欄
+jaw|下巴|The shark has a strong jaw.
+mock|嘲笑|It is not nice to mock others.
+rule|規則|Follow the rule in class.
+shut|關上|Please shut the door.
+skin|皮膚|Sunscreen protects your skin.
+tape|膠帶|Use tape to fix the paper.
+tune|曲調|She hummed a happy tune.
+swim|游泳|I can swim in the pool.
+tray|托盤|Put the cups on the tray.
+away|離開；遠離|The bird flew away.
+each|每一個|Each student gets a book.
+pail|桶子|Jack carried a pail of water.
+wait|等待|Please wait for me.
+neck|脖子|The giraffe has a long neck.
+goal|目標；球門|He kicked the ball into the goal.
+star|星星|I saw a bright star in the sky.
+yard|院子|The kids played in the yard.
+soft|柔軟的|The kitten is soft.
+feud|長期不和|The two families had a long feud.
+add|加|Add two and three.
+once|一次|I have been to Japan once.
+place|地方|This is a nice place to sit.
+prize|獎品|She won first prize.
+climb|爬|Monkeys climb trees.
+doze|打瞌睡|Grandpa likes to doze in his chair.
+while|當……的時候|I read a book while I waited.
+local|當地的|We shop at the local market.
+tasty|好吃的|This cake is very tasty.
+boost|提升|A good breakfast can boost your energy.
+awful|糟糕的|The rain made the day awful.
+ducks|鴨子（複數）|The ducks swim in the lake.
+smart|聰明的|My dog is very smart.
+party|派對|We had a birthday party.
+most|最多|I like apples most of all.
+# 第 4 欄
+shine|發光|The sun will shine today.
+wheel|輪子|The bike has a flat wheel.
+dress|洋裝|She wore a pink dress.
+stain|污漬|There is a juice stain on my shirt.
+these|這些|These shoes are new.
+open|打開|Open your book, please.
+chest|胸口；箱子|The pirate found a treasure chest.
+smoke|煙|Smoke came out of the chimney.
+teeth|牙齒（複數）|Brush your teeth every night.
+meet|遇見|Nice to meet you.
+knife|刀子|Cut the bread with a knife.
+sign|標誌；簽名|The sign says stop.
+jewel|寶石|The queen's crown has a red jewel.
+snore|打鼾|Dad likes to snore when he sleeps.
+small|小的|The mouse is small.
+shook|搖了（shake 的過去式）|The dog shook water off its fur.
+forms|表格；形狀（複數）|Please fill out these forms.
+across|橫越|We walked across the street.
+thumb|大拇指|He gave me a thumbs up with his thumb.
+grape|葡萄|This grape is very sweet.
+guide|導遊；引導|The guide showed us the museum.
+flute|長笛|She plays the flute in the band.
+shove|推擠|Do not shove in line.
+admit|承認|I admit I was wrong.
+funky|酷炫有趣的|He wore funky sunglasses.
+might|可能|It might rain today.
+wrote|寫了（write 的過去式）|I wrote a letter to my friend.
+scowl|皺眉怒視|He gave me an angry scowl.
+scoop|一勺|I want one scoop of ice cream.
+stood|站了（stand 的過去式）|We stood in a line.
+night|晚上|The moon shines at night.
+throw|丟|Throw the ball to me.
+meat|肉|Tigers eat meat.
+globe|地球儀|Find Taiwan on the globe.
+# 第 5 欄
+rough|粗糙的|The rock feels rough.
+munch|大口嚼|The rabbit likes to munch carrots.
+humor|幽默|My teacher has a good sense of humor.
+weave|編織|Spiders weave webs.
+scrap|碎片|Write it on a scrap of paper.
+drink|喝；飲料|I drink water after running.
+roast|烤|We roast marshmallows at camp.
+glory|榮耀|The team brought glory to the school.
+found|找到了（find 的過去式）|I found my lost key.
+house|房子|My house has a red door.
+brown|棕色|The bear is brown.
+offer|提供|Can I offer you some tea?
+space|太空；空間|Astronauts travel to space.
+argue|爭吵|Please do not argue with your brother.
+mossy|長滿青苔的|The rock is green and mossy.
+frown|皺眉|Don't frown, smile!
+towel|毛巾|Dry your hands with a towel.
+circus|馬戲團|We saw clowns at the circus.
+close|關上；靠近|Please close the window.
+grade|年級；成績|I am in second grade.
+young|年輕的|The puppy is very young.
+black|黑色|The cat is black.
+crash|撞擊|I heard a loud crash.
+gym|體育館|We play basketball in the gym.
+ocean|海洋|Whales live in the ocean.
+chore|家事|Washing dishes is my chore.
+thorn|刺|The rose has a sharp thorn.
+slide|溜滑梯；滑|The kids went down the slide.
+bruise|瘀青|I got a bruise on my knee.
+reason|理由|Tell me the reason you are late.
+please|請|Please sit down.
+sneeze|打噴嚏|Pepper makes me sneeze.
+friend|朋友|Tom is my best friend.
+puddle|水坑|He jumped in the puddle.
+# 第 6 欄
+partner|夥伴|Find a partner for the game.
+sparkle|閃閃發亮|The stars sparkle at night.
+fences|圍籬（複數）|The farm has wooden fences.
+rookie|新手|He is a rookie on the team.
+master|大師|She is a master of chess.
+father|父親|My father cooks dinner.
+ground|地面|The apple fell to the ground.
+hamper|洗衣籃|Put dirty clothes in the hamper.
+petals|花瓣（複數）|The flower has pink petals.
+pounce|猛撲|The cat will pounce on the toy.
+gasp|倒抽一口氣|I gasp when I see a spider.
+guards|警衛（複數）|Two guards stand at the gate.
+handle|把手|Hold the cup by the handle.
+hollow|空心的|The tree trunk is hollow.
+frenzy|瘋狂|The sharks were in a feeding frenzy.
+plume|羽毛；一縷煙|A plume of smoke rose into the sky.
+bundle|一捆|She carried a bundle of sticks.
+agency|代辦處；機構|My aunt works at a travel agency.
+scrape|刮；擦傷|I scrape the mud off my boots.
+raisin|葡萄乾|A raisin is a dried grape.
+dish|盤子；菜餚|Put the dish in the sink.
+pocket|口袋|I keep coins in my pocket.
+flower|花|She picked a flower for her mom.
+planet|行星|Earth is our planet.
+praise|稱讚|The teacher gave him praise.
+queasy|想吐的|The boat ride made me queasy.
+mope|悶悶不樂|Don't mope around the house.
+image|影像；圖片|Look at the image on the screen.
+easily|容易地|She solved the puzzle easily.
+discuss|討論|Let's discuss the story.
+amount|數量|Add a small amount of salt.
+helmet|安全帽|Wear a helmet when you ride a bike.
+mistake|錯誤|It's okay to make a mistake.
+whisper|小聲說|Please whisper in the library.
+# 第 7 欄
+address|地址|Write your address on the card.
+trick|把戲|The dog can do a trick.
+swallow|吞下|Chew your food before you swallow.
+feather|羽毛|The bird lost a feather.
+cracker|餅乾|I ate a cracker with cheese.
+splash|濺起水花|The kids splash in the pool.
+tryouts|選拔賽|She went to tryouts for the team.
+fiddle|小提琴；亂撥弄|He plays the fiddle.
+perfect|完美的|Your work is perfect.
+eagerly|熱切地|The kids eagerly opened their gifts.
+screams|尖叫|She screams on the roller coaster.
+brewing|醞釀；泡煮|A storm is brewing.
+planned|計畫了|We planned a trip to the beach.
+# 第 8 欄
+disaster|災難|The flood was a disaster.
+serious|嚴肅的；嚴重的|This is a serious problem.
+material|材料|Wood is a strong material.
+birthday|生日|Happy birthday to you!
+booming|轟隆作響的|We heard booming thunder.
+sandwich|三明治|I had a ham sandwich.
+stitches|縫線（複數）|The doctor gave him three stitches.
+reassemble|重新組裝|We must reassemble the toy.
+example|例子|Can you give me an example?
+grinned|咧嘴笑了|He grinned at the joke.
+terrible|很糟的；可怕的|The food tasted terrible.
+excuse|藉口|What is your excuse for being late?
+blame|責怪|Don't blame your sister.
+# 第 9 欄
+special|特別的|Today is a special day.
+whisker|鬍鬚|The cat has a long whisker.
+between|在……之間|Sit between Amy and Ben.
+children|孩子們|The children are playing.
+smirk|得意地笑|He gave a smirk after he won.
+elected|選出了|She was elected class leader.
+scribble|亂寫亂畫|Do not scribble on the wall.
+tumbling|翻滾|The rocks came tumbling down.
+hesitant|猶豫的|He was hesitant to jump in.
+kindness|好心；仁慈|Thank you for your kindness.
+through|穿過|We walked through the forest.
+cookbook|食譜書|Mom found a recipe in the cookbook.
+carefree|無憂無慮的|We had a carefree summer.
+# 第 10 欄
+belongs|屬於|This book belongs to me.
+satisfy|使滿意|Pizza will satisfy my hunger.
+clanking|鏗鏘作響|The chains were clanking.
+strokes|筆畫；划動|Paint with long strokes.
+greedy|貪心的|The greedy dog ate all the food.
+dresses|洋裝（複數）|The girls wore pretty dresses.
+tornado|龍捲風|The tornado spun across the field.
+scurries|急忙跑走|The mouse scurries across the floor.
+practice|練習|I practice piano every day.
+mystery|謎|The missing cookie is a mystery.
+located|位於|The school is located near the park.
+whizzed|呼嘯而過|The car whizzed by.
+company|公司；陪伴|My mom works at a big company.
+# 第 11 欄
+invited|邀請了|She invited me to her party.
+business|生意|My uncle runs a small business.
+pavement|人行道|Walk on the pavement.
+schoolbook|課本|Put your schoolbook in your bag.
+bellow|吼叫|The bull let out a loud bellow.
+remember|記得|Remember to bring your lunch.
+important|重要的|Sleep is important.
+driftwood|漂流木|We found driftwood on the beach.
+persuade|說服|I tried to persuade Mom to get a dog.
+underside|底面|Look at the underside of the leaf.
+obnoxious|很討人厭的|The loud music was obnoxious.
+respectful|有禮貌的；尊重人的|Be respectful to your teachers.
+tinkering|修修補補|Dad is tinkering with the old radio.
+# 第 12 欄
+wistfully|渴望地；惆悵地|She looked wistfully at the toy.
+jubilantly|歡欣鼓舞地|The team cheered jubilantly.
+wallpaper|壁紙|My room has blue wallpaper.
+prohibited|被禁止的|Running is prohibited at the pool.
+wander|閒逛|Don't wander off in the store.
+outstretch|伸出|Outstretch your arms like a bird.
+confidently|有自信地|She spoke confidently on stage.
+compliment|讚美|He gave me a nice compliment.
+threatening|有威脅的|The sky looks threatening.
+exhausted|筋疲力盡|I was exhausted after the race.
+mechanical|機械的|The robot is mechanical.
+recognize|認出|I did not recognize you!
+cautiously|小心地|The cat walked cautiously.`},
+{id:'wtk1',title:'Words to Know 1',sub:'第一冊・Foundation Words 第一級',color:'#5aa9e6',ink:'#0d2238',raw:`# Adjectives 形容詞
+angry|生氣的|He sounds angry.|😠||He sounds ___.
+beautiful|美麗的|She has a beautiful voice.|🌺||She has a ___ voice.
+big|大的|My son has big blue eyes.|🐘||My son has ___ blue eyes.
+clean|乾淨的|Please keep the room clean.|🧼||Please keep the room ___.
+closed|關閉的|The library is closed on Sundays.|🚫||The library is ___ on Sundays.
+correct|正確的|That answer is correct.|✅||That answer is ___.
+dirty|骯髒的|Your hands are dirty! Go wash them.|🐷||Your hands are ___! Go wash them.
+double|兩倍的/雙重的|I need a double portion of fries.|✌️||I need a ___ portion of fries.
+fantastic|極好的|That was a fantastic movie.|🤩||That was a ___ movie.
+fun|有趣的|We had a lot of fun at the party.|🎢||We had a lot of ___ at the party.
+funny|好笑的|The joke was so funny.|😂||The joke was so ___.
+good|好的|She is a good student.|👍||She is a ___tudent.
+great|很棒的|We had a great time.|🌟||We had a ___ time.
+happy|快樂的|She is happy because she got a new toy.|😄||She is ___ because she got a new toy.
+long|長的|The queue was very long.|📏||The queue was very ___.
+new|新的|I bought a new phone.|🆕||I bought a ___ phone.
+nice|好的/和藹的|He's a really nice person.|||He's a really ___ person.
+old|老的/舊的|This is a very old house.|👴||This is a very ___ house.
+right|正確的/右邊的|Turn right at the next traffic light.|➡️||Turn ___ at the next traffic light.
+sad|難過的|She felt sad after watching the movie.|😢||She felt ___ after watching the movie.
+scary|可怕的|That monster is scary.|👻||That monster is ___.
+short|短的/矮的|She has short hair.|🩳||She has ___ hair.
+silly|愚蠢的/傻氣的|Don't be silly.|🤪||Don't be ___.
+small|小的|She lives in a small apartment.|🐜||She lives in a ___ apartment.
+ugly|醜陋的|The ugly duckling became a swan.|👹||The ___ duckling became a swan.
+well|好的/健康的 (多用於副詞)|I don't feel well today.|||I don't feel ___ today.
+young|年輕的|He is a young artist.|👶||He is a ___ artist.
+# Animals 動物
+animal|動物|Dogs and cats are my favorite animal s.|🐾||Dogs and cats are my favorite ___.
+bat|蝙蝠/球棒|A bat hangs upside down when it sleeps.|🦇||A ___ hangs upside down when it sleeps.
+bear|熊|The grizzly bear lives in the forest.|🐻||The grizzly ___ lives in the forest.
+bee|蜜蜂|A bee stings when it feels threatened.|🐝||A ___tings when it feels threatened.
+bird|鳥|The bird is singing in the tree.|🐦||The ___ is singing in the tree.
+cat|貓|My cat sleeps all day.|🐱||My ___leeps all day.
+chicken|雞|We had chicken and rice for dinner.|🐔||We had ___ and rice for dinner.
+cow|牛|The cow gives us milk.|🐮||The ___ gives us milk.
+crocodile|鱷魚|Be careful of the crocodile s in the river.|🐊||Be careful of the ___ in the river.
+dog|狗|My dog loves to chase balls.|🐶||My ___ loves to chase balls.
+donkey|驢子|The donkey carried the heavy bags.|🫏||The ___ carried the heavy bags.
+duck|鴨子|A duck can swim on the pond.|🦆||A ___ can swim on the pond.
+elephant|大象|An elephant has a long trunk.|🐘||An ___ has a long trunk.
+fish|魚|We caught a large fish in the lake.|🐟||We caught a large ___ in the lake.
+frog|青蛙|The frog jumped into the water.|🐸||The ___ jumped into the water.
+giraffe|長頸鹿|A giraffe has a very long neck.|🦒||A ___ has a very long neck.
+goat|山羊|The goat eats grass on the hill.|🐐||The ___ eats grass on the hill.
+hippo|河馬|A hippo spends most of its time in the water.|🦛||A ___pends most of its time in the water.
+horse|馬|She rode a horse on the farm.|🐴||She rode a ___ on the farm.
+jellyfish|水母|The jellyfish can sting swimmers.|🪼||The ___ can sting swimmers.
+lizard|蜥蜴|The lizard crawled up the wall.|🦎||The ___ crawled up the wall.
+monkey|猴子|A monkey likes to eat bananas.|🐵||A ___ likes to eat bananas.
+mouse|老鼠（複數：mice）|The mice ran away quickly.|🐭|mice|The ___ ran away quickly.
+pet|寵物|Do you have a pet?|🐕||Do you have a ___?
+polar bear|北極熊|The polar bear lives in the cold Arctic.|🐻‍❄️||The ___ lives in the cold Arctic.
+sheep|綿羊|The sheep provides wool for warm clothes.|🐑||The ___ provides wool for warm clothes.
+shell|貝殼|I picked up a shell on the beach.|🐚||I picked up a ___ on the beach.
+snake|蛇|The snake slid through the grass.|🐍||The ___lid through the grass.
+spider|蜘蛛|A spider has eight legs.|🕷️||A ___ has eight legs.
+tail|尾巴|The dog wagged its tail happily.|🐒||The dog wagged its ___ happily.
+tiger|老虎|The tiger is a big, striped cat.|🐯||The ___ is a big, striped cat.
+zebra|斑馬|A zebra has black and white stripes.|🦓||A ___ has black and white stripes.
+zoo|動物園|We went to the zoo to see the animals.|🦁||We went to the ___ to see the animals.
+# Clothes 衣服配件
+bag|袋子/包包|Put your books in your bag.|🎒||Put your books in your ___.
+baseball cap|棒球帽|He wore a baseball cap to the game.|🧢||He wore a ___ to the game.
+boots|靴子|Wear your boots if it's raining.|🥾||Wear your ___ if it's raining.
+clothes|衣服|I need to wash my clothes.|👚||I need to wash my ___.
+dress|洋裝|She wore a beautiful dress to the party.|👗||She wore a beautiful ___ to the party.
+glasses|眼鏡|I can't read without my glasses.|👓||I can't read without my ___.
+handbag|手提包|She put her wallet in her handbag.|👜||She put her wallet in her ___.
+hat|帽子|Don't forget to wear your hat.|👒||Don't forget to wear your ___.
+jacket|夾克/外套|Put on your jacket ; it's cold.|🧥||Put on your ___ ; it's cold.
+jeans|牛仔褲|I like wearing comfortable jeans.|👖||I like wearing comfortable ___.
+phone|電話/手機|Call me on my phone later.|📱||Call me on my ___ later.
+shirt|襯衫/上衣|He wore a blue shirt.|👔||He wore a blue ___.
+shoe|鞋子|Where is my other shoe?|👞||Where is my other ___?
+shorts|短褲|It's hot, so I'm wearing shorts.|🩳||It's hot, so I'm wearing ___.
+skirt|裙子|She is wearing a long skirt.|👗||She is wearing a long ___.
+sock|襪子|I lost one sock in the wash.|🧦||I lost one ___ in the wash.
+trousers|長褲（美式：pants）|These trousers are too long for me.|👖|pants|These ___ are too long for me.
+trainers|運動鞋（美式：sneakers）|I need new trainers for running.|👟|sneakers|I need new ___ for running.
+T-shirt|T恤|I bought a plain white T-shirt.|👕||I bought a plain white ___.
+watch|手錶|What time is it on your watch?|⌚||What time is it on your ___?
+wear|穿戴|What should I wear today?|🧥||What should I ___ today?
+# Colors 顏色
+black|黑色|The cat has soft, black fur.|⚫||The cat has soft, ___ fur.
+blue|藍色|The sky is a bright blue.|🔵||The sky is a bright ___.
+brown|棕色/褐色|She has brown eyes.|🟤||She has ___ eyes.
+gray|灰色（英式：grey）|The sky was gray and cloudy.|🩶|grey|The sky was ___ and cloudy.
+green|綠色|Leaves are green in spring.|🟢||Leaves are ___ in spring.
+orange|橙色/橘色|She likes to eat a sweet orange.|🟠||She likes to eat a sweet ___.
+pink|粉紅色|She bought a pink dress.|🩷||She bought a ___ dress.
+purple|紫色|Grapes are usually purple.|🟣||Grapes are usually ___.
+red|紅色|Stop when the traffic light is red.|🔴||Stop when the traffic light is ___.
+white|白色|Snow is white and cold.|⚪||Snow is ___ and cold.
+yellow|黃色|Bananas are yellow when they are ripe.|🟡||Bananas are ___ when they are ripe.
+# Conversation 對話用語
+bye|再見|I have to go now, bye!|👋||I have to go now, ___!
+Don't worry!|別擔心！|Don't worry! We still have time.|😌||___ We still have time.
+goodbye|再見|She said goodbye to her friends.|👋||She said ___ to her friends.
+hello|嗨/你好|Say hello to the teacher.|👋||Say ___ to the teacher.
+hi|嗨/你好|Hi! How are you today?|🙋||___! How are you today?
+hooray|好耶/萬歲|Hooray! We won the game!|🎉||___! We won the game!
+how many|多少個/多少|How many apples do you want?|🔢||___ apples do you want?
+how old|多大年紀|How old is your brother?|🎂||___ is your brother?
+let's|讓我們/一起|Let's go to the park.|||___ go to the park.
+me too|我也是|"I'm tired." "Me too."|🙋||"I'm tired." "___."
+no|不|No, I don't want any cake.|🙅||___, I don't want any cake.
+now|現在|We need to leave now.|⏰||We need to leave ___.
+oh|喔 (驚訝或理解)|Oh, I see what you mean.|😮||___, I see what you mean.
+Oh dear!|哎呀/天啊！|Oh dear! I dropped my phone.|😱||___! I dropped my phone.
+one|一|I only need one more minute.|1️⃣||I only need ___ more minute.
+please|請|Can you help me, please?|🙏||Can you help me, ___?
+See you!|再見！|I'm off now. See you!|👋||I'm off now. ___
+sorry|抱歉|I'm sorry I am late.|🙇||I'm ___ I am late.
+thank you|謝謝你|Thank you for your help.|🙏||___ for your help.
+thanks|謝謝|Thanks for the lovely present.|🙏||___ for the lovely present.
+well done|做得好|Well done on winning the competition!|👏||___ on winning the competition!
+what|什麼|What is your name?|❓||___ is your name?
+where|哪裡|Where are you going?|🗺️||___ are you going?
+which|哪一個|Which color do you prefer?|🤔||___ color do you prefer?
+who|誰|Who is coming to the party?|🧑||___ is coming to the party?
+whose|誰的|Whose book is this?|🎒||___ book is this?
+wow|哇 (驚嘆)|Wow, that is amazing!|😲||___, that is amazing!
+yes|是/對|Yes, I agree with you.|🙆||___, I agree with you.
+# Family 家人
+baby|嬰兒|The baby is sleeping in the crib.|👶||The ___ is sleeping in the crib.
+boy|男孩|The boy is playing soccer.|👦||The ___ is playing soccer.
+brother|兄弟|My brother is older than me.|👦||My ___ is older than me.
+child|孩子(們)（複數：children）|How many children do you have?|🧒|children|How many ___ do you have?
+cousin|表/堂兄弟姊妹|My cousin lives in another city.|🧑‍🤝‍🧑||My ___ lives in another city.
+dad|爸爸|My dad helps me with my homework.|👨||My ___ helps me with my homework.
+family|家庭|I love spending time with my family.|👨‍👩‍👧‍👦||I love spending time with my ___.
+father|父親|His father works as a doctor.|👨||His ___ works as a doctor.
+friend|朋友|She is my best friend.|🧑‍🤝‍🧑||She is my best ___.
+girl|女孩|That girl is singing.|👧||That ___ is singing.
+grandfather|祖父/外祖父|My grandfather is retired.|👴||My ___ is retired.
+grandma|奶奶/外婆|We visit grandma every Sunday.|👵||We visit ___ every Sunday.
+grandmother|祖母/外祖母|My grandmother bakes the best cookies.|👵||My ___ bakes the best cookies.
+grandpa|爺爺/外公|Grandpa told me a wonderful story.|👴||___ told me a wonderful story.
+kid|孩子|The kid s are playing outside.|🧒||The ___ are playing outside.
+love|愛|I love my parents very much.|❤️||I ___ my parents very much.
+mother|母親|My mother is an amazing cook.|👩||My ___ is an amazing cook.
+mum|媽媽（也寫作：mom）|Can I ask mum for some money?|👩|mom|Can I ask ___ for some money?
+name|名字|What is your name?|📛||What is your ___?
+person|人(們)（複數：people）|There were many people at the concert.|🧍|people|There were many ___ at the concert.
+sister|姊妹|My older sister is going to college.|👧||My older ___ is going to college.
+# Food & Drinks 食物飲料 1
+apple|蘋果|An apple a day keeps the doctor away.|🍎||An ___ a day keeps the doctor away.
+banana|香蕉|I eat a banana every morning.|🍌||I eat a ___ every morning.
+bean|豆子|We planted some bean s in the garden.|🫘||We planted some ___ in the garden.
+bread|麵包|I like to eat toast and bread.|🍞||I like to eat toast and ___.
+breakfast|早餐|What did you have for breakfast?|🍳||What did you have for ___?
+burger|漢堡|I ordered a cheeseburger and burger.|🍔||I ordered a cheeseburger and ___.
+cake|蛋糕|We will eat cake at the party.|🍰||We will eat ___ at the party.
+candy|糖果（英式：sweets）|Kids love to eat candy.|🍬|sweets|Kids love to eat ___.
+carrot|紅蘿蔔|Rabbits love to eat carrot s.|🥕||Rabbits love to eat ___.
+chocolate|巧克力|I love dark chocolate.|🍫||I love dark ___.
+coconut|椰子|You can drink the milk from a coconut.|🥥||You can drink the milk from a ___.
+cool|涼爽的/酷的|The weather is cool today.|😎||The weather is ___ today.
+drink|飲料|I need a cold drink.|🥤||I need a cold ___.
+egg|蛋|I like to eat boiled egg s.|🥚||I like to eat boiled ___.
+food|食物|What kind of food do you like?|🍽️||What kind of ___ do you like?
+fries|薯條（英式：chips）|Do you want some fries with your burger?|🍟|chips|Do you want some ___ with your burger?
+fruit|水果|Apples and bananas are fruit.|🍇||Apples and bananas are ___.
+grape|葡萄|We picked some ripe grape s.|🍇||We picked some ripe ___.
+ice cream|冰淇淋|I scream, you scream, we all scream for ice cream.|🍦||I scream, you scream, we all scream for ___.
+# Food & Drinks 食物飲料 2
+juice|果汁|Would you like a glass of orange juice?|🧃||Would you like a glass of orange ___?
+kiwi|奇異果|A kiwi has green flesh and black seeds.|🥝||A ___ has green flesh and black seeds.
+lemon|檸檬|This tea has a slice of lemon.|🍋||This tea has a slice of ___.
+lemonade|檸檬水|I drank a glass of cold lemonade.|🍋||I drank a glass of cold ___.
+lime|萊姆|A lime is a small green citrus fruit.|🍋‍🟩||A ___ is a small green citrus fruit.
+mango|芒果|Mango is my favorite tropical fruit.|🥭||___ is my favorite tropical fruit.
+meat|肉|Vegetarians do not eat meat.|🥩||Vegetarians do not eat ___.
+meatballs|肉丸|My mom made spaghetti with meatballs s.|🍝||My mom made spaghetti with ___.
+milk|牛奶|I pour milk on my cereal.|🥛||I pour ___ on my cereal.
+onion|洋蔥|Onion s make me cry when I cut them.|🧅||___ make me cry when I cut them.
+pea|豌豆|I don't like to eat pea s.|🫛||I don't like to eat ___.
+pear|梨子|I brought a pear for my snack.|🍐||I brought a ___ for my snack.
+pie|派|We had apple pie for dessert.|🥧||We had apple ___ for dessert.
+pineapple|鳳梨|A pineapple is a large, spiky fruit.|🍍||A ___ is a large, spiky fruit.
+potato|馬鈴薯|We are having baked potato es for dinner.|🥔||We are having baked ___ es for dinner.
+rice|米飯|Do you want noodles or rice?|🍚||Do you want noodles or ___?
+sausage|香腸|I like to eat sausage for breakfast.|🌭||I like to eat ___ for breakfast.
+tomato|番茄|I added a fresh tomato to the salad.|🍅||I added a fresh ___ to the salad.
+watermelon|西瓜|Watermelon is a refreshing summer fruit.|🍉||___ is a refreshing summer fruit.
+# Miscellaneous 常用小字
+a|一個 (不定冠詞)|I bought a book.|||I bought ___ book.
+about|關於/大約|What is the book about?|||What is the book ___?
+again|再一次|Please say that again.|🔁||Please say that ___.
+an|一個 (不定冠詞)|She has an orange.|||She has ___ orange.
+and|和/與|I like pizza and pasta.|➕||I like pizza ___ pasta.
+at|在... (某處/某時)|Meet me at the park.|||Meet me ___ the park.
+but|但是|It was raining, but we still went out.|||It was raining, ___ we still went out.
+can|能夠/可以|Can you help me?|||___ you help me?
+do|做/從事|What do you want to do?|||What do you want to ___?
+how|如何/怎樣|How did you get there?|||___ did you get there?
+a lot|許多/非常|I like this song a lot.|💯||I like this song ___.
+a lot of|許多的|I have a lot of friends.|💯||I have ___ friends.
+lots|許多/非常|We saw lots of stars tonight.|||We saw ___ of stars tonight.
+lots of|許多的|There are lots of cars on the road.|💯||There are ___ cars on the road.
+many|很多|How many people are coming?|💯||How ___ people are coming?
+not|不|I am not going to the party.|||I am ___ going to the party.
+of|的/屬於|This is a book of pictures.|||This is a book ___ pictures.
+or|或者|Do you want tea or coffee?|||Do you want tea ___ coffee?
+really|真的/非常|I am really happy to see you.|||I am ___ happy to see you.
+so|所以|It was cold, so I wore a coat.|||It was cold, ___ I wore a coat.
+some|一些|Would you like some water?|||Would you like ___ water?
+the|這/那個 (定冠詞)|The sun is shining.|||___un is shining.
+then|然後|First we eat, then we talk.|||First we eat, ___ we talk.
+to|到/向 (介係詞)|I am going to the store.|||I am going ___ the store.
+too|也/太|This shirt is too big.|➕||This shirt is ___ big.
+very|非常|It is very cold outside.|||It is ___ cold outside.
+with|和...一起|I went with my friends.|||I went ___ my friends.
+# Names 人名
+Alex|艾力克斯|Alex is a popular name.|||___ is a popular name.
+Alice|愛麗絲|Alice is reading a book.|||___ is reading a book.
+Ann|安/安娜（也寫作：Anna）|Ann is a pretty name.||Anna|___ is a pretty name.
+Ben|班|Ben is playing in the park.|||___ is playing in the park.
+Bill|比爾|Bill opened the door.|||___ opened the door.
+Dan|丹|I saw Dan yesterday.|||I saw ___ yesterday.
+Eva|伊娃|Eva is learning English.|||___ is learning English.
+Grace|葛瑞絲|Grace has a new bicycle.|||___ has a new bicycle.
+Hugo|雨果|Hugo is coming over later.|||___ is coming over later.
+Kim|金|Kim is wearing a yellow jacket.|||___ is wearing a yellow jacket.
+Lucy|露西|Lucy is drinking juice.|||___ is drinking juice.
+Mark|馬克|Mark works in the city.|||___ works in the city.
+Matt|麥特|I went to the movies with Matt.|||I went to the movies with ___.
+May|梅/五月|May is my favorite month.|🌸||___ is my favorite month.
+Nick|尼克|Nick is a good singer.|||___ is a good singer.
+Pat|派特|Pat gave me a gift.|||___ gave me a gift.
+Sam|山姆|Sam is riding his bike.|||___ is riding his bike.
+Sue|蘇|Sue is cooking dinner.|||___ is cooking dinner.
+Tom|湯姆|Tom is playing with his toy.|||___ is playing with his toy.
+# People 稱謂
+man|男人(們)（也寫作：men）|A man and a woman were talking.|👨|men|A ___ and a woman were talking.
+Miss|小姐|Miss Smith is my teacher.|👧||___ Smith is my teacher.
+Mr.|先生|Mr. Jones lives next door.|👨‍💼||___ Jones lives next door.
+Mrs.|夫人/太太|Mrs. Brown is married to Mr. Brown.|👩||___ Brown is married to Mr. Brown.
+Ms.|女士 (不確定是否已婚)|Ms. Lee is attending the meeting.|👩‍💼||___ Lee is attending the meeting.
+woman|女人(們)（也寫作：women）|That woman is wearing a red hat.|👩|women|That ___ is wearing a red hat.
+# Places 位置與地方
+beach|海灘|We spent the day at the beach.|🏖️||We spent the day at the ___.
+behind|在...後面|The dog is hiding behind the sofa.|🔙||The dog is hiding ___ the sofa.
+between|在...之間|The ball is between the two boxes.|||The ball is ___ the two boxes.
+from|從/來自|I am from Taipei.|||I am ___ Taipei.
+for|為了/給|This gift is for you.|||This gift is ___ you.
+here|這裡|Please come here.|📍||Please come ___.
+in|在...裡面|The keys are in the drawer.|📥||The keys are ___ the drawer.
+in front of|在...前面|The car is parked in front of the house.|⬆️||The car is parked ___ the house.
+next to|在...旁邊|The chair is next to the table.|↔️||The chair is ___ the table.
+on|在...上面|The book is on the desk.|🔛||The book is ___ the desk.
+park|公園|Let's go for a walk in the park.|🏞️||Let's go for a walk in the ___.
+store|商店（英式：shop）|I need to go to the store.|🏪|shop|I need to go to the ___.
+that|那個|Look at that house over there.|||Look at ___ house over there.
+there|那裡|I saw him standing there.|👉||I saw him standing ___.
+these|這些|These are my favorite shoes.|||___ are my favorite shoes.
+this|這個|I like this book.|||I like ___ book.
+those|那些|Are those your friends?|||Are ___ your friends?
+under|在...下面|The cat is under the bed.|⬇️||The cat is ___ the bed.
+# Pronouns 代名詞
+be|是 (動詞)|I want to be a doctor.|||I want to ___ a doctor.
+he|他|He is my brother.|👦||___ is my brother.
+her|她的/她(受格)|Give her the book.|||Give ___ the book.
+hers|她的 (所有格代名詞)|That red car is hers.|||That red car is ___.
+him|他 (受格)|I saw him at the mall.|||I saw ___ at the mall.
+his|他的|This is his pencil.|||This is ___ pencil.
+I|我|I am going home now.|🙋||___ am going home now.
+it|它|It is raining outside.|||___ is raining outside.
+its|它的|The dog chased its tail.|||The dog chased ___ tail.
+me|我 (受格)|Give the money to me.|🙋||Give the money to ___.
+mine|我的 (所有格代名詞)|This phone is mine.|||This phone is ___.
+my|我的|This is my house.|||This is ___ house.
+our|我們的|This is our car.|||This is ___ car.
+ours|我們的 (所有格代名詞)|The house next door is ours.|||The house next door is ___.
+she|她|She is a good student.|👧||___ is a good student.
+their|他們的|Their house is very big.|||___ house is very big.
+theirs|他們的 (所有格代名詞)|The toys belong to theirs.|||The toys belong to ___.
+them|他們 (受格)|I saw them at the park.|||I saw ___ at the park.
+they|他們|They are going to the cinema.|👥||___ are going to the cinema.
+us|我們 (受格)|Come with us.|||Come with ___.
+we|我們|We are going to eat pizza.|👨‍👩‍👧||___ are going to eat pizza.
+you|你/你們|You look tired today.|👉||___ look tired today.
+your|你的/你們的|What is your favorite color?|||What is ___ favorite color?
+yours|你的/你們的 (所有格代名詞)|Is this book yours?|||Is this book ___?
+# School 學校 1
+add|加/增加|Please add two to three.|➕||Please ___ two to three.
+alphabet|字母|Learn the English alphabet.|🔤||Learn the English ___.
+answer|回答/答案|Can you answer the question?|💬||Can you ___ the question?
+ask|問|Please ask your teacher if you have a question.|🙋||Please ___ your teacher if you have a question.
+blackboard|黑板|The teacher wrote on the blackboard.|🧑‍🏫||The teacher wrote on the ___.
+board|板子|We saw the notices on the board.|🪧||We saw the notices on the ___.
+book|書|I'm reading a good book.|📕||I'm reading a good ___.
+bookcase|書櫃|The bookcase is full of books.|📚||The ___ is full of books.
+bookshop|書店|I bought a magazine at the bookshop.|🏬||I bought a magazine at the ___.
+class|班級/課|What class are you in?|🏫||What ___ are you in?
+classmate|同學|My classmate helps me with homework.|🧑‍🤝‍🧑||My ___ helps me with homework.
+classroom|教室|The students are in the classroom.|🏫||The students are in the ___.
+color|顏色/塗色（英式：colour）|What color is your car?|🎨|colour|What ___ is your car?
+computer|電腦|She is working on the computer.|💻||She is working on the ___.
+count|數數|Can you count to ten?|🔢||Can you ___ to ten?
+crayon|蠟筆|He drew a picture with a crayon.|🖍️||He drew a picture with a ___.
+desk|書桌/課桌|Put your books on your desk.|🪑||Put your books on your ___.
+door|門|Please close the door.|🚪||Please close the ___.
+English|英語|I am learning English.|🔤||I am learning ___.
+eraser|橡皮擦（英式：rubber）|Can I borrow your eraser?|🧽|rubber|Can I borrow your ___?
+example|範例/例子|Can you give me an example?|💡||Can you give me an ___?
+floor|地板/樓層|The cat is sleeping on the floor.|🟫||The cat is sleeping on the ___.
+hall|大廳/走廊|Wait for me in the hall.|🏛️||Wait for me in the ___.
+# School 學校 2
+hallway|走廊|Don't run in the school hallway.|🚪||Don't run in the school ___.
+keyboard|鍵盤|Type the message on the keyboard.|⌨️||Type the message on the ___.
+learn|學習|I want to learn how to cook.|🧠||I want to ___ how to cook.
+lesson|課程/課|We have a math lesson today.|📖||We have a math ___ today.
+letter|字母/信|What is the first letter of the alphabet?|✉️||What is the first ___ of the alphabet?
+line|線/排隊|Please stand in a line.|➖||Please stand in a ___.
+listen|聆聽|Please listen to the instructions.|👂||Please ___ to the instructions.
+look|看/看起來|Look! There's a rainbow!|👀||___! There's a rainbow!
+look at|看著|Look at the picture.|👀||___ the picture.
+mouse|滑鼠|Click the icon with the mouse.|🐭||Click the icon with the ___.
+number|數字|What is your phone number?|🔢||What is your phone ___?
+open|打開|Please open the window.|📖||Please ___ the window.
+page|頁面|Turn to page 5 in your book.|📄||Turn to ___ 5 in your book.
+paper|紙|Write your name on the paper.|📄||Write your name on the ___.
+pardon|請問/抱歉 (沒聽清楚)|Pardon? Could you say that again?|❓||___? Could you say that again?
+part|部分|That is the most interesting part of the story.|🧩||That is the most interesting ___ of the story.
+pen|鋼筆/原子筆|Please write with a pen.|🖊️||Please write with a ___.
+pencil|鉛筆|I need a pencil to draw.|✏️||I need a ___ to draw.
+pencil case|鉛筆盒|Put your pens in your pencil case.|✏️||Put your pens in your ___.
+pick up|撿起/接送|Please pick up the trash.|🫳||Please ___ the trash.
+picture|圖片/照片|I took a picture of the sunset.|🖼️||I took a ___ of the sunset.
+play|玩/演奏|Let's play a game.|🎮||Let's ___ a game.
+playground|操場/遊樂場|The children are at the playground.|🛝||The children are at the ___.
+# School 學校 3
+point|指著|Don't point at people.|👉||Don't ___ at people.
+poster|海報|There is a poster on the wall.|🖼️||There is a ___ on the wall.
+question|問題|Do you have a question for me?|❓||Do you have a ___ for me?
+read|閱讀|I like to read books.|📖||I like to ___ books.
+room|房間|Go back to your room.|🚪||Go back to your ___.
+ruler|尺|Use a ruler to draw a straight line.|📏||Use a ___ to draw a straight line.
+school|學校|I walk to school every day.|🏫||I walk to ___ every day.
+sentence|句子|Write a full sentence.|📝||Write a full ___.
+sit|坐|Please sit down.|🪑||Please ___ down.
+spell|拼字|Can you spell your name?|🔤||Can you ___ your name?
+story|故事|Tell me a story.|📚||Tell me a ___.
+table|桌子|Put the plates on the table.|🪑||Put the plates on the ___.
+tablet|平板電腦|I watch videos on my tablet.|📱||I watch videos on my ___.
+teacher|老師|My teacher is very kind.|🧑‍🏫||My ___ is very kind.
+test|測驗|We have a math test tomorrow.|📝||We have a math ___ tomorrow.
+tick|勾選|Tick the correct answer.|✔️||___ the correct answer.
+understand|了解|Do you understand the lesson?|💡||Do you ___ the lesson?
+wall|牆壁|The picture is on the wall.|🧱||The picture is on the ___.
+window|窗戶|Open the window for some fresh air.|🪟||Open the ___ for some fresh air.
+word|單字|How many word s do you know?|🔤||How many ___ do you know?
+write|寫|Please write your name on the paper.|✍️||Please ___ your name on the paper.
+# Sports & Leisure 運動休閒 1
+alien|外星人|The movie was about an alien invasion.|👽||The movie was about an ___ invasion.
+badminton|羽毛球|I play badminton with my friends.|🏸||I play ___ with my friends.
+ball|球|The dog loves to chase the ball.|⚽||The dog loves to chase the ___.
+balloon|氣球|We decorated the room with balloon s.|🎈||We decorated the room with ___.
+baseball|棒球|Baseball is a popular sport in Japan.|⚾||___ is a popular sport in Japan.
+basketball|籃球|He plays basketball every weekend.|🏀||He plays ___ every weekend.
+bike|腳踏車|I ride my bike to school.|🚲||I ride my ___ to school.
+board game|桌遊|Let's play a board game tonight.|🎲||Let's play a ___ tonight.
+boat|船|We took a boat across the lake.|⛵||We took a ___ across the lake.
+bounce|反彈/彈跳|Bounce the ball against the wall.|🏀||___ the ball against the wall.
+camera|照相機|I took a photo with my new camera.|📷||I took a photo with my new ___.
+catch|抓住|Catch the ball!|🤾||___ the ball!
+doll|玩偶/洋娃娃|The little girl is playing with her doll.|🪆||The little girl is playing with her ___.
+draw|畫圖|She likes to draw flowers.|✏️||She likes to ___ flowers.
+drawing|圖畫|Look at this beautiful drawing.|🖼️||Look at this beautiful ___.
+enjoy|享受|I enjoy spending time with you.|😊||I ___pending time with you.
+favorite|最喜歡的（英式：favourite）|What is your favorite food?|💖|favourite|What is your ___ food?
+fishing|釣魚|We went fishing at the river.|🎣||We went ___ at the river.
+game|遊戲|Let's play a computer game.|🎮||Let's play a computer ___.
+guitar|吉他|He plays the guitar in a band.|🎸||He plays the ___ in a band.
+hit|打擊/擊中|The batter hit the ball hard.|🏏||The batter ___ the ball hard.
+hobby|嗜好|My hobby is reading books.|🎨||My ___ is reading books.
+hockey|曲棍球|Hockey is played on ice.|🏒||___ is played on ice.
+hook|鉤子/魚鉤|The fish bit the hook.|🪝||The fish bit the ___.
+jump|跳躍|Can you jump very high?|🦘||Can you ___ very high?
+kick|踢|Kick the ball to me.|🦵||___ the ball to me.
+# Sports & Leisure 運動休閒 2
+kite|風箏|We flew a kite in the park.|🪁||We flew a ___ in the park.
+monster|怪物|The monster had three eyes.|👾||The ___ had three eyes.
+music|音樂|I love listening to music.|🎵||I love listening to ___.
+paint|繪畫/油漆|I like to paint landscapes.|🖌️||I like to ___ landscapes.
+painting|畫作/繪畫|She is proud of her painting.|🖼️||She is proud of her ___.
+photo|照片|She showed me a photo of her cat.|📸||She showed me a ___ of her cat.
+piano|鋼琴|She plays the piano very well.|🎹||She plays the ___ very well.
+ride|騎乘|He ride s his bike to work.|🚴||He ___ his bike to work.
+robot|機器人|The robot can talk and walk.|🤖||The ___ can talk and walk.
+run|跑|She can run very fast.|🏃||She can ___ very fast.
+sing|唱歌|She likes to sing in the shower.|🎤||She likes to ___ in the shower.
+skateboard|滑板|He rides his skateboard in the street.|🛹||He rides his ___ in the street.
+skateboarding|玩滑板|Skateboarding is a popular street sport.|🛹||___ is a popular street sport.
+soccer|足球（英式：football）|We play soccer every Saturday.|⚽|football|We play ___ every Saturday.
+song|歌曲|What is your favorite song?|🎶||What is your favorite ___?
+sport|運動|Swimming is a good sport.|🏅||Swimming is a good ___.
+swim|游泳|Can you swim across the pool?|🏊||Can you ___ across the pool?
+table tennis|乒乓球|I often play table tennis with my dad.|🏓||I often play ___ with my dad.
+take a photo|拍照|Let's take a photo together.|📸|take a picture|Let's ___ together.
+talk|說話/談話|I need to talk to my boss.|🗣️||I need to ___ to my boss.
+teddy bear|泰迪熊|She sleeps with her teddy bear every night.|🧸|teddy|She sleeps with her ___ every night.
+tennis|網球|Do you like playing tennis?|🎾||Do you like playing ___?
+tennis racket|網球拍|Bring your tennis racket to the court.|🎾||Bring your ___ to the court.
+throw|丟/投|Throw the ball to the dog.|⚾||___ the ball to the dog.
+walk|走路/散步|We took a long walk in the park.|🚶||We took a long ___ in the park.
+# The Body 身體
+arm|手臂|He broke his arm.|💪||He broke his ___.
+body|身體|You should keep your body healthy.|🧍||You should keep your ___ healthy.
+ear|耳朵|I heard a noise with my ear s.|👂||I heard a noise with my ___.
+eye|眼睛|She has beautiful blue eye s.|👁️||She has beautiful blue ___.
+face|臉|Wash your face before bed.|🙂||Wash your ___ before bed.
+foot|腳/雙腳（複數：feet）|My feet hurt from standing all day.|🦶|feet|My ___ hurt from standing all day.
+hair|頭髮|She has long black hair.|💇||She has long black ___.
+hand|手|Hold my hand.|✋||Hold my ___.
+head|頭|He nodded his head in agreement.|🙆||He nodded his ___ in agreement.
+leg|腿|A giraffe has very long leg s.|🦵||A giraffe has very long ___.
+mouth|嘴巴|Close your mouth when you chew.|👄||Close your ___ when you chew.
+nose|鼻子|I can smell the flowers with my nose.|👃||I can smell the flowers with my ___.
+smile|微笑|She gave me a beautiful smile.|😊||She gave me a beautiful ___.
+# The Home 家裡
+apartment|公寓（英式：flat）|I live in a small apartment.|🏢|flat|I live in a small ___.
+armchair|扶手椅|Sit down in the armchair.|🛋️||Sit down in the ___.
+bath|浴缸/洗澡|I took a warm bath.|🛁||I took a warm ___.
+bathroom|浴室|Where is the bathroom?|🚽||Where is the ___?
+bed|床|I'm going to bed now.|🛏️||I'm going to ___ now.
+bedroom|臥室|My bedroom is upstairs.|🛏️||My ___ is upstairs.
+box|盒子|Put the toys in the box.|📦||Put the toys in the ___.
+chair|椅子|Pull up a chair and sit down.|🪑||Pull up a ___ and sit down.
+clock|時鐘|What time is it on the clock?|🕰️||What time is it on the ___?
+cupboard|櫥櫃|The cups are in the cupboard.|🗄️||The cups are in the ___.
+dining room|飯廳|We eat dinner in the dining room.|🍽️||We eat dinner in the ___.
+flower|花|She picked a flower from the garden.|🌷||She picked a ___ from the garden.
+go to bed|上床睡覺|It's late; I need to go to bed.|🛌||It's late; I need to ___.
+go to sleep|睡著/入睡|I go to sleep at ten o'clock.|😴||I ___ at ten o'clock.
+home|家|I am going home.|🏠||I am going ___.
+house|房子|They live in a big house.|🏠||They live in a big ___.
+kitchen|廚房|My mom is cooking in the kitchen.|🍳||My mom is cooking in the ___.
+lamp|燈|Turn on the lamp.|💡||Turn on the ___.
+living room|客廳|We watch TV in the living room.|🛋️||We watch TV in the ___.
+mat|墊子/地墊|Wipe your feet on the mat.|🧘||Wipe your feet on the ___.
+mirror|鏡子|She looked at herself in the mirror.|🪞||She looked at herself in the ___.
+radio|收音機|I listen to the radio in the car.|📻||I listen to the ___ in the car.
+rug|地毯/小塊地毯|There is a colorful rug on the floor.|🟥||There is a colorful ___ on the floor.
+sofa|沙發|The cat is sleeping on the sofa.|🛋️||The cat is sleeping on the ___.
+street|街道|The children are playing in the street.|🛣️||The children are playing in the ___.
+television|電視（也寫作：TV）|Let's watch television tonight.|📺|TV|Let's watch ___ tonight.
+thing|東西/事物|What is that thing?|📦||What is that ___?
+toy|玩具|The child is playing with a toy.|🧸||The child is playing with a ___.
+yard|院子/花園（英式：garden）|The dog is running in the yard.|🏡|garden|The dog is running in the ___.
+# The World 大自然
+sand|沙子|I built a castle in the sand.|🏖️||I built a castle in the ___.
+sea|海|We swam in the sea.|🌊||We swam in the ___.
+sun|太陽|The sun is hot today.|☀️||The ___ is hot today.
+tree|樹|The bird is sitting in the tree.|🌳||The bird is sitting in the ___.
+water|水|Please drink more water.|💧||Please drink more ___.
+# Time 時間
+afternoon|下午|Let's go to the park this afternoon.|🌤️||Let's go to the park this ___.
+birthday|生日|Happy birthday!|🎂||Happy ___!
+day|白天/一天|What a beautiful day.|🌞||What a beautiful ___.
+dinner|晚餐|What are we having for dinner?|🍽️||What are we having for ___?
+end|結束/末端|The movie will end soon.|🏁||The movie will ___oon.
+evening|傍晚/晚上|Good evening!|🌆||Good ___!
+lunch|午餐|I eat lunch at noon.|🍱||I eat ___ at noon.
+morning|早上|I wake up in the morning.|🌅||I wake up in the ___.
+night|晚上|I sleep at night.|🌙||I sleep at ___.
+today|今天|I have a lot to do today.|📅||I have a lot to do ___.
+year|年|I was born last year.|🗓️||I was born last ___.
+# Transportation 交通
+bus|公車|I take the bus to work.|🚌||I take the ___ to work.
+car|汽車|We drove here in my car.|🚗||We drove here in my ___.
+drive|駕駛|Can you drive a manual car?|🚗||Can you ___ a manual car?
+go|去/走|Where do you want to go?|🚶||Where do you want to ___?
+helicopter|直升機|A helicopter flew over the building.|🚁||A ___ flew over the building.
+truck|卡車（英式：lorry）|The truck delivered the packages.|🚚|lorry|The ___ delivered the packages.
+motorbike|摩托車|He rides a motorbike to college.|🏍️||He rides a ___ to college.
+plane|飛機|We traveled by plane.|✈️||We traveled by ___.
+right|右轉|Turn right at the corner.|➡️||Turn ___ at the corner.
+ship|船/艦|A large ship sailed away.|🚢||A large ___ailed away.
+start|開始|Let's start the meeting now.|🏁||Let's ___ the meeting now.
+stop|停止|Please stop talking.|🛑||Please ___ talking.
+train|火車|I took the train to the city.|🚆||I took the ___ to the city.
+# Verbs (additional) 動詞
+choose|選擇|Choose the best option.|👆||___ the best option.
+clap|拍手|The audience began to clap.|👏||The audience began to ___.
+close|關閉|Please close the door quietly.|🚪||Please ___ the door quietly.
+come|來|Come here and sit down.|👋||___ here and sit down.
+complete|完成|Complete your homework before watching TV.|||___ your homework before watching TV.
+cross|跨越/穿過|Cross the road carefully.|🚸||___ the road carefully.
+eat|吃|What do you want to eat?|🍽️||What do you want to ___?
+find|找到|Can you find my keys?|🔍||Can you ___ my keys?
+fly|飛|Birds can fly high in the sky.|🕊️||Birds can ___ high in the sky.
+get|得到/取得|I need to get a new passport.|||I need to ___ a new passport.
+give|給|Give me the book.|🎁||___ me the book.
+have|有|I have two brothers.|||I ___ two brothers.
+have got|有 (英式)|I have got a new car.|||I ___ a new car.
+hold|握住/抱著|Hold my hand.|🤲||___ my hand.
+know|知道|I know the answer.|💡||I ___ the answer.
+like|喜歡|I like to read books.|👍||I ___ to read books.
+live|居住|I live in a small town.|🏠||I ___ in a small town.
+make|製造/做|Can you make a cake?|🛠️||Can you ___ a cake?
+put|放置|Put the plate on the table.|📥||___ the plate on the table.
+say|說|What did you say?|💬||What did you ___?
+see|看見|Did you see the movie?|👀||Did you ___ the movie?
+show|顯示/展示|Show me your new toy.|🎪||___ me your new toy.
+sleep|睡覺|I need eight hours of sleep.|😴||I need eight hours of ___.
+stand|站立|Please stand up.|🧍||Please ___ up.
+tell|告訴|Please tell me the truth.|🗣️||Please ___ me the truth.
+try|嘗試|You should try to eat more vegetables.|💪||You should ___ to eat more vegetables.
+want|想要|I want to go home now.|🙏||I ___ to go home now.
+wave|揮手|She began to wave goodbye.|👋||She began to ___ goodbye.
+would like|想要 (更禮貌)|I would like a cup of coffee.|🙏||I ___ a cup of coffee.`},
+{id:'wtk2',title:'Words to Know 2',sub:'第二冊・Foundation Words 第二級',color:'#59b97a',ink:'#0f2a19',raw:`# Adjectives 形容詞
+afraid|害怕的|I'm afraid of spiders.|😨||I'm ___ of spiders.
+bad|壞的/糟的|He made a bad mistake.|👎||He made a ___ mistake.
+best|最好的|This is the best movie ever.|🥇||This is the ___ movie ever.
+better|更好的|I feel better today than yesterday.|📈||I feel ___ today than yesterday.
+boring|無聊的|The class was boring.|🥱||The class was ___.
+brave|勇敢的|The knight was brave.|🦸||The knight was ___.
+brilliant|聰明的/優秀的|That is a brilliant idea!|🌟||That is a ___ idea!
+busy|忙碌的|I'm too busy to talk right now.|🏃||I'm too ___ to talk right now.
+careful|小心的|Be careful when you cross the road.|⚠️||Be ___ when you cross the road.
+cloudy|多雲的|It was a cloudy day yesterday.|☁️||It was a ___ day yesterday.
+curly|捲曲的|She has long curly hair.|➰||She has long ___ hair.
+different|不同的|We all have different opinions.|🔀||We all have ___ opinions.
+difficult|困難的|The test was very difficult.|🧗||The test was very ___.
+easy|簡單的|This question is easy.|👌||This question is ___.
+hungry|飢餓的|I'm so hungry; let's eat.|😋||I'm so ___; let's eat.
+little|小的/少量的|I saw a little bird outside.|🐜||I saw a ___ bird outside.
+loud|大聲的|Please don't play music so loud.|📢||Please don't play music so ___.
+nice|好的/友善的|She is a very nice person.|||She is a very ___ person.
+opposite|相反的|Cold is the opposite of hot.|↔️||Cold is the ___ of hot.
+pretty|漂亮的|She wore a pretty dress.|🌸||She wore a ___ dress.
+quick|快速的|The car was very quick.|⚡||The car was very ___.
+quiet|安靜的|Please be quiet in the library.|🤫||Please be ___ in the library.
+round|圓形的|The ball is round.|⚪||The ball is ___.
+slow|慢的|Snails are very slow animals.|🐢||Snails are very ___ animals.
+surprised|驚訝的|I was surprised by the gift.|😲||I was ___ by the gift.
+tall|高的|He is tall for his age.|🦒||He is ___ for his age.
+thirsty|口渴的|I'm thirsty. I need some water.|🥵||I'm ___. I need some water.
+wet|濕的|My clothes are wet from the rain.|💦||My clothes are ___ from the rain.
+# Adverbs 副詞
+always|總是|She always goes to bed early.|🔁||She ___ goes to bed early.
+badly|糟糕地/嚴重地|He hurt his leg badly.|👎||He hurt his leg ___.
+carefully|小心地|Drive carefully in the snow.|⚠️||Drive ___ in the snow.
+excitingly|興奮地|The children shouted excitingly.|||The children shouted ___.
+fair|公平的 (形容詞)|It's not fair to blame her.|⚖️||It's not ___ to blame her.
+fine|好的/沒事的 (形容詞/副詞)|I'm fine, thank you.|👌||I'm ___, thank you.
+frightened|受驚嚇的 (形容詞)|The sudden noise made her feel frightened.|😱||The sudden noise made her feel ___.
+loudly|大聲地|Please speak loudly so I can hear.|📢||Please speak ___o I can hear.
+never|從不|I never eat meat.|🚫||I ___ eat meat.
+only|只有/僅僅|I have only one sister.|☝️||I have ___ one sister.
+quickly|快速地|Finish your work quickly.|⚡||Finish your work ___.
+quietly|安靜地|She entered the room quietly.|🤫||She entered the room ___.
+safe|安全的 (形容詞)|Stay safe at home.|🦺||Stay ___ at home.
+slowly|慢慢地|The car moved slowly up the hill.|🐢||The car moved ___ up the hill.
+windy|多風的 (形容詞)|It's windy outside today.|🌬️||It's ___ outside today.
+worse|更糟的 (形容詞/副詞)|The situation got worse.|📉||The situation got ___.
+worst|最糟的 (形容詞/副詞)|That was the worst day of my life.|👎||That was the ___ day of my life.
+# Animals 動物
+cage|籠子|The bird is in a cage.|🐦||The bird is in a ___.
+dolphin|海豚|Dolphin s are very smart animals.|🐬||___ are very smart animals.
+fish|魚|I have a pet fish in a tank.|🐟||I have a pet ___ in a tank.
+kangaroo|袋鼠|Kangaroo s live in Australia.|🦘||___ live in Australia.
+kitten|小貓|We adopted a small kitten.|🐱||We adopted a small ___.
+lion|獅子|The lion is the king of the jungle.|🦁||The ___ is the king of the jungle.
+net|網子|He caught a butterfly in a net.|🥅||He caught a butterfly in a ___.
+panda|熊貓|Panda s eat bamboo.|🐼||___ eat bamboo.
+parrot|鸚鵡|My parrot can talk!|🦜||My ___ can talk!
+penguin|企鵝|Penguin s live in cold places.|🐧||___ live in cold places.
+puppy|小狗|The puppy is very playful.|🐶||The ___ is very playful.
+rabbit|兔子|The rabbit hopped across the field.|🐰||The ___ hopped across the field.
+shark|鯊魚|Be careful of shark s in the ocean.|🦈||Be careful of ___ in the ocean.
+snail|蝸牛|A snail moves very slowly.|🐌||A ___ moves very slowly.
+whale|鯨魚|The blue whale is the largest animal.|🐳||The blue ___ is the largest animal.
+# Clothes 衣服配件
+coat|外套/大衣|Put on your coat; it's cold.|🧥||Put on your ___; it's cold.
+dress up|裝扮/盛裝|We dress up for Halloween.|👸||We ___ for Halloween.
+get dressed|穿衣服|I get dressed before breakfast.|👕||I ___ before breakfast.
+get undressed|脫衣服|Get undressed and put on your pajamas.|🛁||___ and put on your pajamas.
+put on|穿上/戴上|Put on your shoes.|🧤||___ your shoes.
+scarf|圍巾|I wore a warm scarf around my neck.|🧣||I wore a warm ___ around my neck.
+sweater|毛衣|It's cold; wear a sweater.|🧶||It's cold; wear a ___.
+swimsuit|泳衣|Don't forget your swimsuit for the pool.|🩱||Don't forget your ___ for the pool.
+take off|脫下|Take off your hat when you go inside.|🎩||___ your hat when you go inside.
+towel|毛巾|I dried my hands with a towel.|🧻||I dried my hands with a ___.
+# Conversation 對話用語
+all right|好的/沒問題的|Are you all right?|👌||Are you ___?
+be called|被稱為/叫做|The dog is be called Buddy.|||The dog is ___ Buddy.
+come on!|來吧/快點！|Come on! We're going to be late!|🏃||"___! We're going to be late!"
+excuse me|抱歉/不好意思|Excuse me, where is the station?|🙋||___, where is the station?
+have to|必須（也可以說 have got to）|I have to finish my homework.||have got to|I ___ finish my homework.
+how|如何/怎樣|How was your holiday?|||___ was your holiday?
+how much|多少錢/多少量|How much is this shirt?|💰||___ is this shirt?
+how often|多久一次|How often do you go to the gym?|📆||___ do you go to the gym?
+must|必須|You must follow the rules.|||You ___ follow the rules.
+then|然後/在那時|I was living in Paris then.|||I was living in Paris ___.
+where|哪裡|Where is the nearest bus stop?|🗺️||___ is the nearest bus stop?
+which|哪一個|Which book do you want?|🤔||___ book do you want?
+who|誰|Who opened the window?|🧑||___ opened the window?
+why|為什麼|Why are you sad?|❓||___ are you sad?
+# Family 家人
+age|年齡|What is your age?|🎂||What is your ___?
+aunt|姑/姨/伯/嬸母|My aunt lives in Canada.|👩||My ___ lives in Canada.
+beard|鬍子|He has a long white beard.|🧔||He has a long white ___.
+blond|金色的 (頭髮)（女生常寫 blonde）|She has blond hair.|👱|blonde|She has ___ hair.
+clever|聰明的|The clever student solved the problem.|🧠||The ___tudent solved the problem.
+dangerous|危險的|The road is dangerous at night.|☠️||The road is ___ at night.
+daughter|女兒|They have one daughter and one son.|👧||They have one ___ and one son.
+fat|胖的|The fat cat sleeps a lot.|🐷||The ___ cat sleeps a lot.
+granddaughter|孫女/外孫女|My granddaughter is two years old.|👧||My ___ is two years old.
+grandparent|祖父母/外祖父母|I visit my grandparent s every summer.|👵||I visit my ___ every summer.
+grandson|孫子/外孫|He is my grandson.|👦||He is my ___.
+grown-up|成人|I can do that when I'm a grown-up.|🧑||I can do that when I'm a ___.
+invite|邀請|We should invite them to the party.|💌||We should ___ them to the party.
+kind|善良的/種類|She is very kind to animals.|💗||She is very ___ to animals.
+mean|刻薄的/意思是|Don't be mean to your sister.|😠||Don't be ___ to your sister.
+moustache|鬍子 (上唇的)|The man has a big moustache.|🥸||The man has a big ___.
+parent|父親/母親 (父母)|Talk to your parent s about it.|👨‍👩‍👧||Talk to your ___ about it.
+someone|某人|Someone knocked at the door.|👤||___ knocked at the door.
+son|兒子|My son is taller than me now.|👦||My ___ is taller than me now.
+strong|強壯的|He is strong enough to lift the box.|💪||He is ___ enough to lift the box.
+thin|瘦的|She is very thin and fit.|🦴||She is very ___ and fit.
+uncle|叔/伯/舅/姑/姨丈|My uncle works in a bank.|👨||My ___ works in a bank.
+# Food & Drinks 食物飲料
+bottle|瓶子|Please recycle the plastic bottle.|🍼||Please recycle the plastic ___.
+bowl|碗|I ate a bowl of soup.|🥣||I ate a ___ of soup.
+cheese|起司|I love to eat bread and cheese.|🧀||I love to eat bread and ___.
+coffee|咖啡|I drink a cup of coffee every morning.|☕||I drink a cup of ___ every morning.
+cup|杯子|Would you like a cup of tea?|🥤||Would you like a ___ of tea?
+ice|冰|I like ice in my soda.|🧊||I like ___ in my soda.
+milkshake|奶昔|I ordered a chocolate milkshake.|🥤||I ordered a chocolate ___.
+noodles|麵條|I ate a big bowl of noodles.|🍜||I ate a big bowl of ___.
+pancake|鬆餅|I had pancake s for breakfast.|🥞||I had ___ for breakfast.
+pasta|義大利麵|We are having pasta for dinner.|🍝||We are having ___ for dinner.
+picnic|野餐|We are going on a picnic in the park.|🧺||We are going on a ___ in the park.
+salad|沙拉|She eats a fresh salad every day.|🥗||She eats a fresh ___ every day.
+sandwich|三明治|I made a ham sandwich for lunch.|🥪||I made a ham ___ for lunch.
+sauce|醬汁|This pasta has a delicious sauce.|🥫||This pasta has a delicious ___.
+soup|湯|I like hot soup in winter.|🍲||I like hot ___ in winter.
+sweet|甜的|This apple is very sweet.|🍭||This apple is very ___.
+tea|茶|Do you prefer coffee or tea?|🍵||Do you prefer coffee or ___?
+vegetable|蔬菜|Carrots and peas are vegetable s.|🥦||Carrots and peas are ___.
+# Health 健康
+cough|咳嗽|He has a bad cough.|😷||He has a bad ___.
+cry|哭泣|The baby started to cry.|😭||The baby started to ___.
+earache|耳痛|I have an earache today.|👂||I have an ___ today.
+headache|頭痛|I can't concentrate because of my headache.|🤕||I can't concentrate because of my ___.
+help|幫助|Can you help me with this box?|🆘||Can you ___ me with this box?
+hurt|疼痛/傷害|Did you hurt your knee?|🤕||Did you ___ your knee?
+ill|生病的|She is too ill to go to school.|🤒||She is too ___ to go to school.
+sick|生病的|I feel sick; I should lie down.|🤢||I feel ___; I should lie down.
+stomachache|胃痛/腹痛|Eating too much candy gave me a stomachache.|🤢||Eating too much candy gave me a ___.
+terrible|糟糕的/可怕的|I had a terrible day at work.|😫||I had a ___ day at work.
+tired|疲倦的|I am tired and need to sleep.|😴||I am ___ and need to sleep.
+toothache|牙痛|I have a toothache and need to see a dentist.|🦷||I have a ___ and need to see a dentist.
+weak|虛弱的|After the flu, I felt very weak.|😩||After the flu, I felt very ___.
+well|健康的|I hope you get well soon.|💪||I hope you get ___oon.
+# Miscellaneous 常用小字 1
+all|所有的|I ate all the cookies.|💯||I ate ___ the cookies.
+along|沿著|We walked along the beach.|||We walked ___ the beach.
+another|另一個|Can I have another piece of cake?|➕||Can I have ___ piece of cake?
+any|任何|Do you have any questions?|||Do you have ___ questions?
+app|應用程式|I downloaded a new app.|📱||I downloaded a new ___.
+at|在 (介係詞)|She is at at the park.|||She is ___ at the park.
+because|因為|I'm happy because it's Friday.|💡||I'm happy ___ it's Friday.
+both|兩者都|Both my parents are teachers.|✌️||___ my parents are teachers.
+by|藉由/在...旁邊|The book was written by by a famous author.|||The book was written ___ by a famous author.
+center|中心（英式：centre）|The meeting will be held in the city center.|🎯|centre|The meeting will be held in the city ___.
+could|可以 (can的過去式或表可能)|I could swim when I was five.|||I ___wim when I was five.
+difference|差異|What is the difference between the two?|🔀||What is the ___ between the two?
+every|每個|I go to school every day.|💯||I go to school ___ day.
+everyone|每個人|Everyone is welcome to the party.|👨‍👩‍👧‍👦||___ is welcome to the party.
+everything|每件事物|She packed everything she needed.|🌐||She packed ___he needed.
+into|進入...裡|He jumped into the pool.|📥||He jumped ___ the pool.
+matter|事情/重要|What's the matter?|❓||What's the ___?
+message|訊息|I sent him a text message.|💬||I sent him a text ___.
+more|更多|I want more time to finish.|➕||I want ___ time to finish.
+most|大部分/最|Most people agree with the plan.|||___ people agree with the plan.
+nothing|沒有東西|There is nothing in the box.|🈳||There is ___ in the box.
+shall|將要 (用於I/we的疑問句)|Shall we begin?|||___ we begin?
+# Miscellaneous 常用小字 2
+something|某物|There is something in my shoe.|🎁||There is ___ in my shoe.
+sometimes|有時候|I sometimes go fishing on weekends.|🔄||I ___ go fishing on weekends.
+than|比 (用於比較)|She is taller than him.|||She is taller ___ him.
+would|將會 (禮貌性請求/假設)|Would you like some help?|||___ you like some help?
+wrong|錯誤的|That answer is wrong.|❌||That answer is ___.
+idea|想法|That's a great idea.|💡||That's a great ___.
+internet|網際網路|I look up information on the internet.|🌐||I look up information on the ___.
+laptop|筆記型電腦|I brought my laptop to the cafe.|💻||I brought my ___ to the cafe.
+machine|機器|The washing machine is broken.|⚙️||The washing ___ is broken.
+mistake|錯誤|I made a small mistake in the test.|❌||I made a small ___ in the test.
+model|模型|He built a model airplane.|✈️||He built a ___ airplane.
+naughty|頑皮的|The naughty boy broke the vase.|😈||The ___ boy broke the vase.
+noise|噪音|Please stop making that noise.|🔊||Please stop making that ___.
+practice|練習（英式：practise）|Practice makes perfect.|🎹|practise|___ makes perfect.
+score|得分|What was the final score?|🔢||What was the final ___?
+seat|座位|Please take a seat.|💺||Please take a ___.
+shout|喊叫|Don't shout in the library.|📢||Don't ___ in the library.
+teach|教導|My mother used to teach English.|🧑‍🏫||My mother used to ___ English.
+text|簡訊/發簡訊|I'll text you when I arrive.|💬||I'll ___ you when I arrive.
+website|網站|Check the school website for news.|🌐||Check the school ___ for news.
+wrong|錯誤的|That answer is wrong.|❌||That answer is ___.
+# Names 人名
+Charlie|查理|Charlie is a character in the book.|||___ is a character in the book.
+Clare|克萊爾|Clare is going to the park.|||___ is going to the park.
+Daisy|黛西|Daisy is a kind girl.|||___ is a kind girl.
+Fred|佛瑞德|Fred is playing with a ball.|||___ is playing with a ball.
+Jack|傑克|Jack is my neighbor.|||___ is my neighbor.
+Jane|珍|Jane is a good swimmer.|||___ is a good swimmer.
+Jim|吉姆|Jim lives in a big city.|||___ lives in a big city.
+Julia|茱莉亞|Julia is wearing a blue dress.|||___ is wearing a blue dress.
+Lily|莉莉|Lily is a beautiful flower.|||___ is a beautiful flower.
+Mary|瑪莉|Mary is helping her mother.|||___ is helping her mother.
+Paul|保羅|Paul is riding his bike.|||___ is riding his bike.
+Peter|彼得|Peter is reading a comic book.|||___ is reading a comic book.
+Sally|莎莉|Sally is having a birthday party.|||___ is having a birthday party.
+Vicky|維琪|Vicky is taking a photo.|||___ is taking a photo.
+Zoe|柔伊|Zoe is playing the piano.|||___ is playing the piano.
+# Places 位置與地方
+building|建築物|That is a very tall building.|🏢||That is a very tall ___.
+café|咖啡店（也寫作：cafe）|Let's have a drink at the café.|☕|cafe|Let's have a drink at the ___.
+cinema|電影院|Let's meet at the cinema.|🎬||Let's meet at the ___.
+circus|馬戲團|We went to the circus last night.|🎪||We went to the ___ last night.
+elevator|電梯（英式：lift）|Take the elevator to the tenth floor.|🛗|lift|Take the ___ to the tenth floor.
+hospital|醫院|The doctor works at the hospital.|🏥||The doctor works at the ___.
+library|圖書館|I borrowed a book from the library.|📚||I borrowed a book from the ___.
+market|市場|I bought fresh fruit at the market.|🛒||I bought fresh fruit at the ___.
+shop|商店|The shop is closed on Sundays.|🏪||The ___ is closed on Sundays.
+shopping center|購物中心|We spent the afternoon at the shopping center.|🏬||We spent the afternoon at the ___.
+supermarket|超市|I need to buy groceries at the supermarket.|🛒||I need to buy groceries at the ___.
+swimming pool|游泳池|Let's go to the swimming pool.|🏊||Let's go to the ___.
+# Prepositions 介係詞
+above|在...上方|The plane flew above the clouds.|⬆️||The plane flew ___ the clouds.
+after|在...之後|I'll call you after dinner.|⏩||I'll call you ___ dinner.
+before|在...之前|Wash your hands before you eat.|⏪||Wash your hands ___ you eat.
+below|在...下方|The temperature dropped below zero.|⬇️||The temperature dropped ___ zero.
+bottom|底部|The key is at the bottom of the box.|⬇️||The key is at the ___ of the box.
+down|向下|Please sit down.|⬇️||Please sit ___.
+inside|在...裡面|It's raining, let's stay inside.|📦||It's raining, let's stay ___.
+near|在...附近|My house is near the school.|📍||My house is ___ the school.
+on|在...上/開著|The light is on.|🔛||The light is ___.
+out|在外/向外|The cat went out.|🚪||The cat went ___.
+out of|從...出來|She walked out of the room.|🚪||She walked ___ the room.
+place|地方/放置|Put the book back in its place.|📍||Put the book back in its ___.
+top|頂部|The book is on top of the shelf.|🔝||The book is on ___ of the shelf.
+up|向上|Stand up when the teacher enters.|⬆️||Stand ___ when the teacher enters.
+# School 學校
+bus|公車|We took the bus to school.|🚌||We took the ___ to school.
+circle|圓圈|Draw a circle on the paper.|⭕||Draw a ___ on the paper.
+e-book|電子書|I read the novel on my e-book.|📱||I read the novel on my ___.
+excuse|藉口/原諒|What is your excuse for being late?|🙇||What is your ___ for being late?
+funfair|遊樂場/嘉年華|We went to the funfair last weekend.|🎡||We went to the ___ last weekend.
+homework|家庭作業|I have a lot of homework tonight.|📝||I have a lot of ___ tonight.
+# Shapes 形狀
+around|圍繞/在周圍|We walked around the lake.|🔄||We walked ___ the lake.
+shape|形狀|What shape is the table?|🔷||What ___ is the table?
+square|正方形|A box is usually square.|🟥||A box is usually ___.
+# Sports & Leisure 運動休閒
+band|樂隊|They played in a rock band.|🎸||They played in a rock ___.
+bat|球棒|He hit the ball with the bat.|🏏||He hit the ball with the ___.
+comic|漫畫|I love reading comic books.|💥||I love reading ___ books.
+comic book|漫畫書|He spends his free time reading comic books.|📚|comic books|He spends his free time reading ___s.
+dance|跳舞|I love to dance to music.|💃||I love to ___ to music.
+email|電子郵件|I sent her an email this morning.|📧||I sent her an ___ this morning.
+famous|著名的|He is a famous singer.|🌟||He is a ___inger.
+go shopping|去購物|We go shopping every Saturday.|🛍️||We ___ every Saturday.
+goal|球門/目標/進球|He scored a fantastic goal.|🥅||He scored a fantastic ___.
+holiday|假期|I'm looking forward to my summer holiday.|🏝️||I'm looking forward to my summer ___.
+ice skates|冰鞋|Put on your ice skates.|⛸️||Put on your ___.
+ice skating|溜冰|Ice skating is a popular winter activity.|⛸️||___ is a popular winter activity.
+laugh|笑|She started to laugh loudly.|😂||She started to ___ loudly.
+off|離開/關閉|Turn off the light.|📴||Turn ___ the light.
+party|派對|I'm going to a birthday party.|🎉||I'm going to a birthday ___.
+player|選手/玩家|He is a good soccer player.|⛹️||He is a good soccer ___.
+pool|水池/泳池|The water in the pool is cold.|🏊||The water in the ___ is cold.
+ride|騎乘/搭乘|Let's go for a bike ride.|🚴||Let's go for a bike ___.
+roller skates|溜冰鞋 (輪滑)|She put on her roller skates.|🛼||She put on her ___.
+roller skating|溜冰 (輪滑)|Roller skating is fun in the park.|🛼||___ is fun in the park.
+shopping|購物|I love to go shopping.|🛍️||I love to go ___.
+skate|溜冰/滑冰|Can you skate on the ice?|⛸️||Can you ___ on the ice?
+skip|跳過/跳繩|The children skipped in the playground.|🪢||The children ___ped in the playground.
+sports|運動|What sports do you play?|🏅||What ___ do you play?
+sports center|體育中心|I exercise at the sports center.|🏟️||I exercise at the ___.
+swim|游泳|We swim in the ocean.|🏊||We ___ in the ocean.
+ticket|票|I need to buy a ticket for the concert.|🎟️||I need to buy a ___ for the concert.
+travel|旅行|I like to travel to new countries.|🧳||I like to ___ to new countries.
+trip|旅遊/旅行|We went on a school trip.|🗺️||We went on a school ___.
+video|影片|I watched a funny video online.|📹||I watched a funny ___ online.
+# The Body 身體
+back|背部|I have a pain in my back.|🔙||I have a pain in my ___.
+kick|踢|The horse might kick you.|🦵||The horse might ___ you.
+neck|脖子|She is wearing a scarf around her neck.|🦒||She is wearing a scarf around her ___.
+shoulder|肩膀|He carried the bag on his shoulder.|💪||He carried the bag on his ___.
+stomach|肚子/胃|My stomach hurts from laughing.|🫃||My ___ hurts from laughing.
+tooth|牙齒/多顆牙齒（複數：teeth）|I brush my teeth twice a day.|🦷|teeth|I brush my ___ twice a day.
+# The Home 家裡
+address|地址|What is your current address?|📮||What is your current ___?
+balcony|陽台|We had breakfast on the balcony.|🏢||We had breakfast on the ___.
+basement|地下室|We store old things in the basement.|🏚️||We store old things in the ___.
+blanket|毯子|I covered myself with a warm blanket.|🛌||I covered myself with a warm ___.
+CD|光碟|She is listening to music on a CD.|💿||She is listening to music on a ___.
+cook|煮飯/廚師|He likes to cook dinner.|🧑‍🍳||He likes to ___ dinner.
+downstairs|樓下|The kitchen is downstairs.|⬇️||The kitchen is ___.
+DVD|數位影音光碟|Let's watch a movie on DVD.|📀||Let's watch a movie on ___.
+floor|樓層|We live on the second floor.|🏢||We live on the second ___.
+get up|起床|I get up early every morning.|⏰||I ___ early every morning.
+glass|玻璃/玻璃杯|Be careful not to break the glass.|🥛||Be careful not to break the ___.
+plate|盤子|Put the food on the plate.|🍽️||Put the food on the ___.
+roof|屋頂|The cat is on the roof.|🏠||The cat is on the ___.
+shower|淋浴|I take a shower in the morning.|🚿||I take a ___ in the morning.
+stairs|樓梯|Be careful going down the stairs.|🪜|stair|Be careful going down the ___.
+toothbrush|牙刷|I need a new toothbrush.|🪥||I need a new ___.
+toothpaste|牙膏|Put toothpaste on your brush.|🪥||Put ___ on your brush.
+upstairs|樓上|My bedroom is upstairs.|⬆️||My bedroom is ___.
+# The World 大自然
+city|城市|London is a very big city.|🏙️||London is a very big ___.
+city center|市中心（也可以說 town center）|The shops are in the city center.|🏙️|town center/city centre/town centre|The shops are in the ___.
+country|國家/鄉下|Which country are you from?|🗺️||Which ___ are you from?
+countryside|鄉下/郊區|I prefer living in the countryside.|🌾||I prefer living in the ___.
+farm|農場|The farm has many animals.|🚜||The ___ has many animals.
+field|田野/場地|The cows are in the field.|🌾||The cows are in the ___.
+forest|森林|The trees in the forest are tall.|🌲||The trees in the ___ are tall.
+grass|草|The grass is green and soft.|🌱||The ___ is green and soft.
+ground|地面|The ball fell to the ground.|🟫||The ball fell to the ___.
+island|島嶼|Taiwan is a beautiful island.|🏝️||Taiwan is a beautiful ___.
+jungle|叢林|Tigers live in the jungle.|🌴||Tigers live in the ___.
+lake|湖|We went swimming in the lake.|🏞️||We went swimming in the ___.
+leaf|葉子/樹葉（複數：leaves）|The leaves change color in autumn.|🍃|leaves|The ___ change color in autumn.
+map|地圖|Can you show me on the map?|🗺️||Can you show me on the ___?
+moon|月亮|The moon is full tonight.|🌙||The ___ is full tonight.
+mountain|山|We climbed to the top of the mountain.|⛰️||We climbed to the top of the ___.
+outside|在外面|Let's play outside.|🌳||Let's play ___.
+plant|植物|She has many plant s in her house.|🪴||She has many ___ in her house.
+rainbow|彩虹|I saw a beautiful rainbow after the rain.|🌈||I saw a beautiful ___ after the rain.
+river|河流|We went fishing in the river.|🏞️||We went fishing in the ___.
+road|道路|Be careful when crossing the road.|🛣️||Be careful when crossing the ___.
+rock|岩石|The bird landed on the large rock.|🪨||The bird landed on the large ___.
+sky|天空|Look at the stars in the sky.|🌌||Look at the stars in the ___.
+star|星星|I wish upon a star.|⭐||I wish upon a ___.
+town|鎮/小城|I live in a small town.|🏘️||I live in a small ___.
+treasure|寶藏|They searched for buried treasure.|💰||They searched for buried ___.
+village|村莊|He grew up in a quiet village.|🏡||He grew up in a quiet ___.
+water|水|The ocean water is blue.|💧||The ocean ___ is blue.
+waterfall|瀑布|We saw a huge waterfall in the forest.|🌊||We saw a huge ___ in the forest.
+wave|波浪|The wave s were very high today.|🌊||The ___ were very high today.
+world|世界|The world is a big place.|🌍||The ___ is a big place.
+# Time 時間
+last|上一個/持續|What did you do last weekend?|🏁||What did you do ___ weekend?
+o'clock|點鐘|It's three o'clock now.|🕒||It's three ___ now.
+often|經常|How often do you visit?|🔁||How ___ do you visit?
+present|禮物/現在|This is a present for you.|🎁||This is a ___ for you.
+third|第三|He came third in the race.|🥉||He came ___ in the race.
+week|週/星期|There are seven days in a week.|📅||There are seven days in a ___.
+weekend|週末|I relax on the weekend.|🎉||I relax on the ___.
+when|何時|When did you arrive?|⏰||___ did you arrive?
+yesterday|昨天|I finished my homework yesterday.|📆||I finished my homework ___.
+# Transportation 交通
+bus station|公車站 (總站)|The bus station is very crowded.|🚏||The ___ is very crowded.
+bus stop|公車站 (單站)|Wait for the bus at the bus stop.|🚏||Wait for the bus at the ___.
+car park|停車場|I couldn't find a spot in the car park.|🅿️||I couldn't find a spot in the ___.
+get off|下車|Get off the bus at the next stop.|🚌||___ the bus at the next stop.
+get on|上車|Get on the train quickly.|🚌||___ the train quickly.
+helmet|安全帽|Always wear a helmet when riding a bike.|⛑️||Always wear a ___ when riding a bike.
+station|車站/總站|We waited at the train station.|🚉||We waited at the train ___.
+tractor|拖拉機|The farmer drives a tractor.|🚜||The farmer drives a ___.
+# Verbs (additional) 動詞
+awake|醒著的 (形容詞)|I was still awake at midnight.|👀||I was still ___ at midnight.
+bring|帶來|Please bring your book to class.|🎁||Please ___ your book to class.
+build|建造|They will build a new house.|🏗️||They will ___ a new house.
+buy|買|I need to buy some food.|🛒||I need to ___ome food.
+call|呼叫/打電話|Please call me tonight.|📞||Please ___ me tonight.
+carry|搬運|Can you carry this bag for me?|📦||Can you ___ this bag for me?
+catch|抓住/趕上|Catch the ball!|🤾||___ the ball!
+change|改變|The weather change s quickly here.|🔄||The weather ___ quickly here.
+climb|攀爬|Monkeys can climb trees easily.|🧗||Monkeys can ___ trees easily.
+dream|夢|I had a strange dream last night.|💭||I had a strange ___ last night.
+drive|駕駛|He drive s to work every day.|🚗||He ___ to work every day.
+drop|掉落|Be careful not to drop the glass.|💧||Be careful not to ___ the glass.
+fall|跌倒/落下|Leaves fall from the trees in autumn.|🍂||Leaves ___ from the trees in autumn.
+feed|餵食|Please feed the dog.|🍼||Please ___ the dog.
+fix|修理|I need to fix my broken computer.|🔧||I need to ___ my broken computer.
+fly|飛|The bird fly away.|🕊️||The bird ___ away.
+grow|生長/成長|Children grow very fast.|🌱||Children ___ very fast.
+hide|躲藏|Let's hide behind the curtain.|🙈||Let's ___ behind the curtain.
+hop|單腳跳/跳躍|The rabbit hop ped across the grass.|🐇||The rabbit ___ ped across the grass.
+look for|尋找|I need to look for my keys.|🔍||I need to ___ my keys.
+lose|失去/輸掉|Don't lose your ticket.|😞||Don't ___ your ticket.
+move|移動|Don't move the chair.|📦||Don't ___ the chair.
+need|需要|I need to go now.|🙏||I ___ to go now.
+sail|航行|We went sail on a small boat.|⛵||We went ___ on a small boat.
+send|寄送|I send a postcard to my friend.|📤||I ___ a postcard to my friend.
+take|拿/帶|Take your umbrella with you.|✋||___ your umbrella with you.
+think|想|What do you think about this idea?|🤔||What do you ___ about this idea?
+wait|等待|Please wait here for me.|⏳||Please ___ here for me.
+wake up|醒來|I wake up at 7 am.|⏰|wake|I ___ at 7 am.
+walk|走路|Let's walk to the store.|🚶||Let's ___ to the store.
+wash|清洗|I need to wash my car.|🧼||I need to ___ my car.
+# Weather 天氣
+cloud|雲|There are many white cloud s in the sky.|☁️||There are many white ___ in the sky.
+cold|冷的|It's cold outside today.|🥶||It's ___ outside today.
+dry|乾燥的|The clothes are dry now.|🏜️||The clothes are ___ now.
+hot|熱的|It is a very hot summer day.|🥵||It is a very ___ummer day.
+rain|雨|We need rain for the plants.|🌧️||We need ___ for the plants.
+snow|雪|It might snow tomorrow.|❄️||It might ___ tomorrow.
+sunny|晴朗的|We had a sunny day at the beach.|☀️||We had a ___ day at the beach.
+temperature|溫度|What is the temperature today?|🌡️||What is the ___ today?
+weather|天氣|The weather is perfect for a walk.|🌦️||The ___ is perfect for a walk.
+wind|風|The wind blew my hat off.|🌬️||The ___ blew my hat off.
+# Work 職業
+clown|小丑|The clown made the children laugh.|🤡||The ___ made the children laugh.
+dentist|牙醫|I need to see the dentist for my toothache.|🦷||I need to see the ___ for my toothache.
+doctor|醫生|The doctor gave me some medicine.|👩‍⚕️||The ___ gave me some medicine.
+driver|司機|The bus driver was very friendly.|🚕||The bus ___ was very friendly.
+farmer|農夫|The farmer grows corn in the field.|🧑‍🌾||The ___ grows corn in the field.
+nurse|護士|The nurse took my temperature.|👩‍⚕️||The ___ took my temperature.
+painter|畫家/油漆工|The painter is coloring the wall.|🧑‍🎨||The ___ is coloring the wall.
+pop star|流行歌星|She wants to be a pop star.|🎤||She wants to be a ___.`},
+{id:'wtk3',title:'Words to Know 3',sub:'第三冊・Foundation Words 第三級',color:'#e8735a',ink:'#33120a',raw:`# Adjectives 形容詞 1
+alone|獨自的|She likes to study alone.|🧍||She likes to study ___.
+amazing|令人驚訝的|That was an amazing performance.|🤩||That was an ___ performance.
+bored|無聊的|I feel bored when I have nothing to do.|🥱||I feel ___ when I have nothing to do.
+broken|壞掉的|My phone screen is broken.|💔||My phone screen is ___.
+cheap|便宜的|This shirt was very cheap.|🏷️||This shirt was very ___.
+dark|黑暗的|It gets dark early in winter.|🌑||It gets ___ early in winter.
+deep|深的|The pool is too deep for me.|🌊||The pool is too ___ for me.
+delicious|美味的|This cake is delicious.|😋||This cake is ___.
+empty|空的|The bottle is empty.|🫙||The bottle is ___.
+enormous|巨大的|The elephant is an enormous animal.|🐘||The elephant is an ___ animal.
+excellent|極好的|You gave an excellent answer.|💯||You gave an ___ answer.
+excited|興奮的|The children were excited about the trip.|🤩||The children were ___ about the trip.
+expensive|昂貴的|That car is very expensive.|💎||That car is very ___.
+fast|快的；快速地|He can run very fast.|⚡||He can run very ___.
+feel|感覺|I feel cold today.|🤗||I ___ cold today.
+foggy|多霧的|It was a foggy morning; I couldn't see well.|🌫️||It was a ___ morning; I couldn't see well.
+friendly|友善的|She has a friendly smile.|😊||She has a ___mile.
+frightening|令人害怕的|It was a frightening storm.|😱||It was a ___torm.
+full|滿的|The glass is full.|🥛||The glass is ___.
+furry|毛茸茸的|I have a furry cat.|🐻||I have a ___ cat.
+hard|困難的/硬的|That math problem is very hard.|🪨||That math problem is very ___.
+heavy|重的|This box is too heavy to lift.|🏋️||This box is too ___ to lift.
+high|高的|The airplane flew very high.|🏔️||The airplane flew very ___.
+horrible|可怕的/糟糕的|The food tasted horrible.|🤢||The food tasted ___.
+important|重要的|It is important to eat vegetables.|❗||It is ___ to eat vegetables.
+interesting|有趣的|I read an interesting book.|🤔||I read an ___ book.
+kind|善良的/種類|He is a kind person.|💗||He is a ___ person.
+large|大的|They bought a large house.|🐘||They bought a ___ house.
+lazy|懶惰的|The lazy dog slept all day.|🦥||The ___ dog slept all day.
+light|輕的/光線/淺色|The suitcase is surprisingly light.|🪶||The suitcase is surprisingly ___.
+# Adjectives 形容詞 2
+lovely|可愛的/美好的|We had a lovely time at the park.|🥰||We had a ___ time at the park.
+low|低的|The fence is too low to jump over.|⬇️||The fence is too ___ to jump over.
+lucky|幸運的|I felt lucky to find my keys.|🍀||I felt ___ to find my keys.
+mess|混亂|Please clean up this mess.|🌪️||Please clean up this ___.
+metal|金屬|The spoon is made of metal.|🔩||The spoon is made of ___.
+missing|遺失的/失蹤的|One page of the book is missing.|❓||One page of the book is ___.
+much|很多|I don't have much money.|||I don't have ___ money.
+plastic|塑膠的|We need to recycle plastic bottles.|🥤||We need to recycle ___ bottles.
+pleased|高興的/滿意的|The boss was pleased with my work.|😊||The boss was ___ with my work.
+poor|貧窮的/可憐的|The poor man had no home.|🥺||The ___ man had no home.
+popular|受歡迎的|That restaurant is very popular.|🌟||That restaurant is very ___.
+ready|準備好的|Are you ready to go?|👍||Are you ___ to go?
+rich|富有的|He became rich after starting a business.|💰||He became ___ after starting a business.
+right|正確的/右邊|That is the right answer.|✅||That is the ___ answer.
+same|相同的|We are wearing the same shoes.|👯||We are wearing the ___hoes.
+several|幾個|I have several friends at school.|||I have ___ friends at school.
+smart|聰明的|The little girl is very smart.|🧠||The little girl is very ___.
+soft|柔軟的|My pillow is very soft.|🧸||My pillow is very ___.
+special|特別的|Today is a special day.|🌟||Today is a ___ day.
+spotted|有斑點的|The dog has a spotted coat.|🐆||The dog has a ___ coat.
+straight on|直走|Go straight on and turn left at the bank.|⬆️||Go ___ and turn left at the bank.
+strange|奇怪的|I heard a strange noise last night.|👽||I heard a ___ noise last night.
+striped|有條紋的|The zebra has a striped body.|🦓||The zebra has a ___ body.
+sure|確定的|Are you sure the door is locked?|👍||Are you ___ the door is locked?
+surprised|驚訝的|I was surprised to see a gift on my desk.|😲||I was ___ to see a gift on my desk.
+tidy|整潔的|Please keep your room tidy.|🧹||Please keep your room ___.
+unfriendly|不友善的|The unfriendly cat hissed at me.|😾||The ___ cat hissed at me.
+unhappy|不開心的|He was unhappy because it rained.|😞||He was ___ because it rained.
+unkind|不友善的|It is unkind to laugh at others.|😠||It is ___ to laugh at others.
+untidy|不整潔的|My brother's room is very untidy.|🌪️||My brother's room is very ___.
+# Adjectives 形容詞 3
+unusual|不尋常的|It is unusual to see snow in Taiwan.|🦄||It is ___ to see snow in Taiwan.
+wonderful|美好的|We had a wonderful time at the beach.|🌈||We had a ___ time at the beach.
+worried|擔心的|Mom is worried because I am late.|😟||Mom is ___ because I am late.
+accurate|準確的|The clock is very accurate.|🎯||The clock is very ___.
+angry|生氣的|My teacher was angry because I was late.|😠||My teacher was ___ because I was late.
+fantastic|極好的|That was a fantastic party!|🤩||That was a ___ party!
+bad|壞的/糟的|Don't make a bad decision.|👎||Don't make a ___ decision.
+good|好的|She is a good singer.|👍||She is a ___inger.
+best|最好的；最好地|She sings the best out of everyone.|🥇||She sings the ___ out of everyone.
+great|很棒的|We had a great time at the beach.|🌟||We had a ___ time at the beach.
+better|更好的；更好地|Try to do better next time.|📈||Try to do ___ next time.
+happy|快樂的|She looked happy to see us.|😄||She looked ___ to see us.
+boring|無聊的|The book was very boring.|🥱||The book was very ___.
+brave|勇敢的|The brave soldier saved the child.|🦸||The ___oldier saved the child.
+brilliant|聰明的/優秀的|That is a brilliant idea!|💡||That is a ___ idea!
+nice|好的/友善的|He is a very nice person.|😊||He is a very ___ person.
+busy|忙碌的|I'm too busy to talk right now.|🏃||I'm too ___ to talk right now.
+clever|聰明的|She is a very clever student.|🧠||She is a very ___tudent.
+cold|冷的|It's cold outside today.|🥶||It's ___ outside today.
+pretty|漂亮的|She wore a pretty dress.|🌸||She wore a ___ dress.
+cool|涼爽的/酷的|The weather is cool today.|😎||The weather is ___ today.
+correct|正確的|All of your answers are correct.|✅||All of your answers are ___.
+sad|難過的|He was sad when his dog ran away.|😢||He was ___ when his dog ran away.
+dangerous|危險的|The road is dangerous in the snow.|☠️||The road is ___ in the snow.
+scary|可怕的|I watched a scary movie last night.|👻||I watched a ___ movie last night.
+difficult|困難的|This math problem is difficult.|🧗||This math problem is ___.
+terrible|糟糕的/可怕的|The headache was terrible.|😫||The headache was ___.
+easy|容易的|The test was very easy.|👌||The test was very ___.
+# Adverbs 副詞 1
+actually|實際上|I actually saw the whole thing.|||I ___aw the whole thing.
+already|已經|I have already finished my homework.|||I have ___ finished my homework.
+also|也|She likes tea, and I also like it.|||She likes tea, and I ___ like it.
+as|當…時|She sang as she walked.|||She sang ___he walked.
+as...as|和…一樣|My dog is as big as a horse.||as as/as ... as|My dog is ___ big ___ a horse.
+at the moment|此刻|I am busy at the moment.|||I am busy ___.
+away|離開|The bird flew away.|🕊️||The bird flew ___.
+by myself|獨自地|I can tie my shoes by myself.|||I can tie my shoes ___.
+by yourself|你自己|Can you do it by yourself?|||Can you do it ___?
+else|其他的；其他|What else do you need?|||What ___ do you need?
+ever|曾經|Have you ever been to Paris?|||Have you ___ been to Paris?
+everywhere|到處|I looked everywhere for my keys.|🌍||I looked ___ for my keys.
+instead|代替|I don't like milk, so I drink juice instead.|||I don't like milk, so I drink juice ___.
+just|剛剛/只是；剛才/僅僅|I just arrived five minutes ago.|||I ___ arrived five minutes ago.
+later|稍後|I will call you later.|⏰||I will call you ___.
+nowhere|無處|The cat is nowhere to be found.|||The cat is ___ to be found.
+of course|當然|Of course I can help you with that!|||___ I can help you with that!
+once|一次|I have only met him once.|||I have only met him ___.
+perhaps|或許|Perhaps it will rain tomorrow.|||___ it will rain tomorrow.
+quite|相當|It's quite warm today.|||It's ___ warm today.
+somewhere|某處|I left my book somewhere in the house.|||I left my book ___ in the house.
+soon|很快；很快地|I hope to see you soon.|⏳||I hope to see you ___.
+still|仍然|It is still raining.|||It is ___ raining.
+# Adverbs 副詞 2
+suddenly|突然；突然地|The lights went out suddenly.|||The lights went out ___.
+together|一起|We should work together.|🤝||We should work ___.
+usually|通常|I usually eat breakfast at 8 am.|||I ___ eat breakfast at 8 am.
+yet|還沒/然而；尚/還沒|Have you finished your dinner yet?|||Have you finished your dinner ___?
+always|總是|I always drink coffee in the morning.|🔁||I ___ drink coffee in the morning.
+badly|糟地/嚴重地|He hurt his leg badly.|||He hurt his leg ___.
+loudly|大聲地|He spoke loudly into the microphone.|📢||He spoke ___ into the microphone.
+never|從不|I never eat seafood.|🚫||I ___ eat seafood.
+now|現在|I need to leave now.|⏰||I need to leave ___.
+carefully|小心地|Drive carefully on the wet roads.|⚠️||Drive ___ on the wet roads.
+excitingly|興奮地|The children shouted excitingly.|||The children shouted ___.
+only|僅僅|I have only one brother.|||I have ___ one brother.
+quickly|快速地|Please finish the work quickly.|⚡||Please finish the work ___.
+quietly|安靜地|Walk quietly in the library.|🤫||Walk ___ in the library.
+really|真的|I really enjoyed the movie.|||I ___ enjoyed the movie.
+safe|安全地|The children are safe at home.|||The children are ___ at home.
+slowly|慢慢地|The turtle walked slowly.|🐢||The turtle walked ___.
+sometimes|有時候|I sometimes go running in the park.|🔄||I ___ go running in the park.
+very|非常|It is a very good book.|||It is a ___ good book.
+well|好地|She plays the piano well.|||She plays the piano ___.
+worse|更糟地|He did worse on the second test.|||He did ___ on the second test.
+worst|最糟地|That was the worst performance of the night.|||That was the ___ performance of the night.
+# Animals 動物
+beetle|甲蟲|A small black beetle is on the leaf.|🪲||A small black ___ is on the leaf.
+butterfly|蝴蝶|A butterfly has pretty wings.|🦋||A ___ has pretty wings.
+camel|駱駝|A camel can walk in the desert.|🐫||A ___ can walk in the desert.
+caterpillar|毛毛蟲|A caterpillar turns into a butterfly.|🐛||A ___ turns into a butterfly.
+dinosaur|恐龍|The dinosaur lived a long time ago.|🦕||The ___ lived a long time ago.
+eagle|老鷹|An eagle flies high in the sky.|🦅||An ___ flies high in the sky.
+swan|天鵝|A white swan swims on the lake.|🦢||A white ___wims on the lake.
+extinct|絕種的|Dinosaurs are extinct.|🦖||Dinosaurs are ___.
+fur|毛皮|My cat has soft fur.|🐻||My cat has soft ___.
+insect|昆蟲|An ant is a small insect.|🐜||An ant is a small ___.
+interested|感興趣的|I am interested in animals.|🤔||I am ___ in animals.
+nest|巢|The bird made a nest in the tree.|🪺||The bird made a ___ in the tree.
+octopus|章魚|An octopus has eight arms.|🐙||An ___ has eight arms.
+pet|寵物|My pet is a little dog.|🐕||My ___ is a little dog.
+tortoise|烏龜|The tortoise walks very slowly.|🐢||The ___ walks very slowly.
+wild|野生的|Lions are wild animals.|🦁||Lions are ___ animals.
+wing|翅膀|The bird hurt its wing.|🪽||The bird hurt its ___.
+wool|羊毛|My sweater is made of wool.|🐑||My sweater is made of ___.
+worm|蠕蟲|The bird ate a worm.|🪱||The bird ate a ___.
+# Calendar 日期月份
+April|四月|My birthday is in April.|🌷||My birthday is in ___.
+August|八月|It is very hot in August.|🏖️||It is very hot in ___.
+autumn|秋天|Leaves fall in autumn.|🍂||Leaves fall in ___.
+calendar|日曆|Look at the calendar to find the date.|📅||Look at the ___ to find the date.
+date|日期|What is the date today?|📅||What is the ___ today?
+December|十二月|Christmas is in December.|🎄||Christmas is in ___.
+fall|秋天（英式：autumn）|Leaves turn red in the fall.|🍂|autumn|Leaves turn red in the ___.
+February|二月|February is a short month.|❤️||___ is a short month.
+festival|節慶|We went to a music festival.|🎆||We went to a music ___.
+first|第一|January is the first month of the year.|🥇||January is the ___ month of the year.
+Friday|星期五|We have art class on Friday.|📅||We have art class on ___.
+second|第二|February is the second month of the year.|🥈||February is the ___ month of the year.
+January|一月|The new year starts in January.|🎍||The new year starts in ___.
+September|九月|School starts in September.|🏫||School starts in ___.
+July|七月|We go swimming in July.|☀️||We go swimming in ___.
+spring|春天|Flowers grow in spring.|🌸||Flowers grow in ___.
+June|六月|June comes after May.|🌞||___ comes after May.
+summer|夏天|It is hot in summer.|🏖️||It is hot in ___.
+March|三月|March comes after February.|🌱||___ comes after February.
+Sunday|星期日|We go to the park on Sunday.|📅||We go to the park on ___.
+May|五月；可能/可以|May I open the window?|||___ I open the window?
+third|第三|March is the third month of the year.|🥉||March is the ___ month of the year.
+Monday|星期一|Monday is the first school day of the week.|📅||___ is the first school day of the week.
+Thursday|星期四|Thursday comes after Wednesday.|📅||___ comes after Wednesday.
+month|月份|There are twelve months in a year.|🗓️||There are twelve ___s in a year.
+Tuesday|星期二|I have piano class on Tuesday.|📅||I have piano class on ___.
+November|十一月|November comes before December.|🍁||___ comes before December.
+Wednesday|星期三|Wednesday is in the middle of the week.|📅||___ is in the middle of the week.
+October|十月|Halloween is in October.|🎃||Halloween is in ___.
+winter|冬天|It is cold in winter.|⛄||It is cold in ___.
+Saturday|星期六|I don't go to school on Saturday.|📅||I don't go to school on ___.
+# Clothes & Colors 衣服與顏色
+belt|皮帶|Dad wears a black belt.|🪢||Dad wears a black ___.
+suitcase|行李箱|Put your clothes in the suitcase.|🧳||Put your clothes in the ___.
+bracelet|手鐲|She wears a gold bracelet on her wrist.|📿||She wears a gold ___ on her wrist.
+sunglasses|太陽眼鏡|I wear sunglasses on sunny days.|🕶️||I wear ___ on sunny days.
+costume|服裝|I wore a pirate costume to the party.|🦸||I wore a pirate ___ to the party.
+glove|手套|I lost my left glove.|🧤||I lost my left ___.
+necklace|項鍊|Mom wears a pretty necklace.|📿||Mom wears a pretty ___.
+pocket|口袋|I have a coin in my pocket.|👖||I have a coin in my ___.
+gold|金色|She won a gold medal.|🥇||She won a ___ medal.
+silver|銀色|Grandma has a silver ring.|🥈||Grandma has a ___ ring.
+# Conversation 對話用語
+go away!|走開！|The dog barked at the stranger and told him to go away!|👋||The dog barked at the stranger and told him to ___!
+in a minute!|等一下！|"Come and eat!" "In a minute!"|⏱️||"Come and eat!" "___"
+if you want!|如果你想！|"Can I play too?" "Sure, if you want!"|👌||"Can I play too?" "Sure, ___"
+no problem!|沒問題！|"Thank you for your help." "No problem!"|👌||"Thank you for your help." "___"
+Thank you!|謝謝你！|Thank you! for the lovely present.|🙏||___ for the lovely present.
+all right|沒問題/好的|"Can you help me?" "All right."||alright|"Can you help me?" "___."
+excuse me|抱歉/借過|Excuse me, is this seat free?|🙋||___, is this seat free?
+please|請|Can I have a glass of water, please?|🙏||Can I have a glass of water, ___?
+sorry|抱歉|I'm sorry I broke your pen.|🙇||I'm ___ I broke your pen.
+have to|必須（也可以說 have got to）|I have to leave now.||have got to|I ___ leave now.
+how|如何/怎麼樣；如何|Tell me how to fix it.|||Tell me ___ to fix it.
+what|什麼|What is your name?|❓||___ is your name?
+how much|多少錢/多少量|How much does this shirt cost?|💰||___ does this shirt cost?
+when|何時|When does the movie start?|⏰||___ does the movie start?
+how many|多少個|How many students are in the class?|🔢||___tudents are in the class?
+where|在哪裡|Where do you live?|🗺️||___ do you live?
+how often|多常|How often do you go to the gym?|📆||___ do you go to the gym?
+which|哪一個|Which color do you prefer?|🤔||___ color do you prefer?
+how old|多老/幾歲|How old are you?|🎂||___ are you?
+who|誰|Who is that person?|🧑||___ is that person?
+let's|讓我們|Let's go to the park now.|||___ go to the park now.
+why|為什麼|Why are you running?|❓||___ are you running?
+must|必須|You must wear a seatbelt.|||You ___ wear a seatbelt.
+would|將會/願意|Would you mind helping me?|||___ you mind helping me?
+# Countries 國家
+America|美國|New York is in America.|🇺🇸||New York is in ___.
+Canada|加拿大|Canada is a big, cold country.|🇨🇦||___ is a big, cold country.
+Australia|澳洲|Kangaroos live in Australia.|🇦🇺||Kangaroos live in ___.
+China|中國|The Great Wall is in China.|🇨🇳||The Great Wall is in ___.
+Brazil|巴西|People in Brazil love soccer.|🇧🇷||People in ___ love soccer.
+Egypt|埃及|There are pyramids in Egypt.|🇪🇬||There are pyramids in ___.
+England|英國|London is in England.|🏴󠁧󠁢󠁥󠁮󠁧󠁿||London is in ___.
+Japan|日本|Tokyo is in Japan.|🇯🇵||Tokyo is in ___.
+flag|國旗|Our class has a red flag.|🚩||Our class has a red ___.
+Mexico|墨西哥|Tacos come from Mexico.|🇲🇽||Tacos come from ___.
+Germany|德國|Berlin is in Germany.|🇩🇪||Berlin is in ___.
+Russia|俄羅斯|Russia is a very big country.|🇷🇺||___ is a very big country.
+India|印度|The Taj Mahal is in India.|🇮🇳||The Taj Mahal is in ___.
+Taiwan|台灣|I live in Taiwan.|🇹🇼||I live in ___.
+Italy|義大利|Pizza comes from Italy.|🇮🇹||Pizza comes from ___.
+Thailand|泰國|Bangkok is in Thailand.|🇹🇭||Bangkok is in ___.
+# People & Family 人物與家人
+husband|丈夫|He is her husband.|🤵||He is her ___.
+surname|姓氏|My surname is Wang.|📛||My ___ is Wang.
+son|兒子|They have one son and one daughter.|👦||They have one ___ and one daughter.
+wife|妻子|She is his wife.|👰||She is his ___.
+meeting|會議|The team had a daily meeting.|👥||The team had a daily ___.
+manager|經理|The manager of the store is very kind.|👔||The ___ of the store is very kind.
+member|成員|He is a member of the soccer team.|🧑‍🤝‍🧑||He is a ___ of the soccer team.
+photographer|攝影師|The photographer took pictures of the wedding.|📸||The ___ took pictures of the wedding.
+pilot|飛行員|The pilot flew the plane safely.|🧑‍✈️||The ___ flew the plane safely.
+police officer|警官|A police officer helped us find our way.|👮||A ___ helped us find our way.
+project|專案/計畫|We are working on a new school project.|📋||We are working on a new school ___.
+queen|女王|The queen lives in a castle.|👸||The ___ lives in a castle.
+reporter|記者|A reporter interviewed the famous actor.|🎙️||A ___ interviewed the famous actor.
+singer|歌手|She is a talented singer.|🎤||She is a talented ___.
+thief|小偷|The thief stole the jewels.|🦹||The ___tole the jewels.
+trainers|運動鞋/訓練者|I bought a new pair of trainers.|👟||I bought a new pair of ___.
+waiter|服務生（女服務生：waitress）|The waiter brought us our food.|🧑‍🍳|waitress|The ___ brought us our food.
+Wi-Fi|無線網路|I need the Wi-Fi password.|📶||I need the ___ password.
+# Food & Drinks 食物飲料
+bean|豆子|I planted a bean in a cup.|🫘||I planted a ___ in a cup.
+cereal|穀片|I eat cereal with milk for breakfast.|🥣||I eat ___ with milk for breakfast.
+butter|奶油|I put butter on my toast.|🧈||I put ___ on my toast.
+cookie|餅乾|Can I have a chocolate cookie?|🍪||Can I have a chocolate ___?
+candy|糖果|Too much candy is bad for your teeth.|🍬||Too much ___ is bad for your teeth.
+jam|果醬|I put strawberry jam on my bread.|🍓||I put strawberry ___ on my bread.
+meal|餐 / 一頓飯|Breakfast is my favorite meal.|🍽️||Breakfast is my favorite ___.
+strawberry|草莓|This strawberry is red and sweet.|🍓||This ___ is red and sweet.
+olives|橄欖|There are olives on the pizza.|🫒||There are ___ on the pizza.
+taste|味道；嚐起來|This soup tastes delicious.|👅||This soup ___s delicious.
+pepper|胡椒|Add salt and pepper to the soup.|🌶️||Add salt and ___ to the soup.
+yoghurt|優格（美式：yogurt）|I eat yoghurt with fruit.|🥛|yogurt|I eat ___ with fruit.
+pizza|披薩|We ate pizza for dinner.|🍕||We ate ___ for dinner.
+sugar|糖|I put sugar in my tea.|🍬||I put ___ in my tea.
+snack|點心|I have a snack after school.|🍿||I have a ___ after school.
+# Body & Health 身體與健康
+ambulance|救護車|The ambulance took the man to the hospital.|🚑||The ___ took the man to the hospital.
+sore|痠痛的|I have a Sore throat.|🤒||I have a ___ throat.
+bandage|繃帶|The nurse put a bandage on my knee.|🩹||The nurse put a ___ on my knee.
+X-ray|X光|The doctor looked at the X-ray of my arm.|🩻||The doctor looked at the ___ of my arm.
+medicine|藥|Take your medicine after dinner.|💊||Take your ___ after dinner.
+finger|手指|He pointed with his finger.|☝️||He pointed with his ___.
+knee|膝蓋|I scraped my knee when I fell.|🦵||I scraped my ___ when I fell.
+mouth|嘴巴|Please close your mouth when you chew.|👄||Please close your ___ when you chew.
+toe|腳趾|He wiggled his toes in the sand.|🦶||He wiggled his ___s in the sand.
+brush|刷子/刷|You need to brush your hair.|🪥||You need to ___ your hair.
+# Miscellaneous 常用小字 1
+agree|同意|I agree with your decision.|🤝||I ___ with your decision.
+bit|一點點|I only ate a little bit of food.|🤏||I only ate a little ___ of food.
+believe|相信|I believe everything she told me.|🙏||I ___ everything she told me.
+corner|角落|The lamp is in the corner of the room.|📐||The lamp is in the ___ of the room.
+enough|足夠的|Do we have enough food?|✋||Do we have ___ food?
+far|遠的|The school is not far from my house.|🔭||The school is not ___ from my house.
+for|為了；為了/給|This gift is for you.|||This gift is ___ you.
+if|如果|Call me if you need help.|||Call me ___ you need help.
+no one|沒有人|No one was at home.|🈳||___ was at home.
+so|所以；如此/很|It was so cold outside.|||It was ___ cold outside.
+a|一個/一|I saw a dog in the park.|||I saw ___ dog in the park.
+and|和|I like apples and bananas.|||I like apples ___ bananas.
+about|關於|Tell me about your day.|||Tell me ___ your day.
+another|另一個|I need another pen.|||I need ___ pen.
+any|任何|Do you have any questions?|||Do you have ___ questions?
+all|所有|All the students passed the test.|||___ the students passed the test.
+at|在|She is at school.|||She is ___chool.
+because|因為|I am happy because it is the weekend.|||I am happy ___ it is the weekend.
+everyone|每個人|Everyone is invited to the party.|||___ is invited to the party.
+everything|所有事物|Everything is ready for the trip.|||___ is ready for the trip.
+both|兩者都|Both parents came to the meeting.|||___ parents came to the meeting.
+but|但是|I like cake but I don't like pie.|||I like cake ___ I don't like pie.
+by|藉由/在...旁邊|The book was written by a famous author.|||The book was written ___ a famous author.
+in|在...裡面|The keys are in the drawer.|||The keys are ___ the drawer.
+can|能夠|I can speak three languages.|||I ___peak three languages.
+# Miscellaneous 常用小字 2
+into|進入|He walked into the room.|||He walked ___ the room.
+could|可以|Could you pass me the salt?|||___ you pass me the salt?
+know|知道|I know his name.|||I ___ his name.
+do|做|I do my homework after school.|||I ___ my homework after school.
+lot|很多|She has a lot of friends.|||She has a ___ of friends.
+lot of|很多的|We have a lot of work to do.|||We have a ___ work to do.
+lots|許多|I have lots of books.|||I have ___ of books.
+every|每個|Every day is a new start.|||___ day is a new start.
+lots of|許多的|We saw lots of birds outside.|||We saw ___ birds outside.
+the|這個/那個|Please close the door.|||Please close ___ door.
+many|許多|There are many people here.|||There are ___ people here.
+then|然後|I finished eating, then I left.|||I finished eating, ___ I left.
+matter|事情/重要|What's the matter?|||What's the ___?
+too|也/太|This coffee is too hot.|||This coffee is ___ hot.
+more|更多|Can I have some more water?|||Can I have some ___ water?
+most|大部分|Most people agree with the idea.|||___ people agree with the idea.
+with|和...一起|I went to the movies with my friend.|||I went to the movies ___ my friend.
+not|不|I am not going to the party.|||I am ___ going to the party.
+nothing|沒有事物|There is nothing in the box.|||There is ___ in the box.
+or|或|Do you want coffee or tea?|||Do you want coffee ___ tea?
+shall|將要/應該|Shall we start the meeting now?|||___ we start the meeting now?
+some|一些|Can I have some water?|||Can I have ___ water?
+someone|某人|Someone is at the door.|||___ is at the door.
+something|某事物|I need something to drink.|||I need ___ to drink.
+than|比|He is taller than me.|||He is taller ___ me.
+# Names 人名
+Betty|貝蒂（人名）|Betty likes to sing.|||___ likes to sing.
+Katy|凱蒂（人名）|Katy has a red bike.|||___ has a red bike.
+David|大衛（人名）|David plays basketball.|||___ plays basketball.
+Michael|麥可（人名）|Michael is my classmate.|||___ is my classmate.
+Emma|艾瑪（人名）|Emma is reading a book.|||___ is reading a book.
+Oliver|奧利佛（人名）|Oliver has a big dog.|||___ has a big dog.
+Frank|法蘭克（人名）|Frank likes to draw.|||___ likes to draw.
+Richard|理查（人名）|Richard lives next door.|||___ lives next door.
+George|喬治（人名）|George is good at math.|||___ is good at math.
+Robert|羅伯特（人名）|Robert plays the piano.|||___ plays the piano.
+Harry|哈利（人名）|Harry is my best friend.|||___ is my best friend.
+Sarah|莎拉（人名）|Sarah has long hair.|||___ has long hair.
+Helen|海倫（人名）|Helen is a teacher.|||___ is a teacher.
+Sophia|蘇菲亞（人名）|Sophia likes ice cream.|||___ likes ice cream.
+Holly|荷莉（人名）|Holly has a pet cat.|||___ has a pet cat.
+William|威廉（人名）|William runs very fast.|||___ runs very fast.
+# Nouns & Numbers 名詞與數字
+creature|生物|A fish is a sea creature.|🐾||A fish is a sea ___.
+secret|秘密|Can you keep a secret?|🤫||Can you keep a ___?
+crown|皇冠|The king wears a gold crown.|👑||The king wears a gold ___.
+sound|聲音|I heard a loud sound.|🔊||I heard a loud ___.
+diary|日記|I write in my diary every night.|📔||I write in my ___ every night.
+spot|斑點 / 地點|The ladybug has black spots.|🔴||The ladybug has black ___s.
+future|未來|I want to be a doctor in the future.|🔮||I want to be a doctor in the ___.
+step|步驟|Watch your step on the stairs.|👣||Watch your ___ on the stairs.
+hole|洞|The dog dug a hole in the garden.|🕳️||The dog dug a ___ in the garden.
+stripe|條紋|The flag has a red stripe.|🦓||The flag has a red ___.
+magazine|雜誌|Mom is reading a magazine.|📰||Mom is reading a ___.
+tune|曲調|She hummed a happy tune.|🎵||She hummed a happy ___.
+piece|一片 / 一塊|Can I have a piece of cake?|🍰||Can I have a ___ of cake?
+view|景色|The view from the mountain is beautiful.|🏞️||The ___ from the mountain is beautiful.
+postcard|明信片|I sent Grandma a postcard.|💌||I sent Grandma a ___.
+wish|願望；希望/祝願|I wish you good luck.|🌠||I ___ you good luck.
+problem|問題|Can you help me with this problem?|❓||Can you help me with this ___?
+thousand|一千|There are a thousand books in the library.|🔢||There are a ___ books in the library.
+zero|零|One minus one is zero.|0️⃣||One minus one is ___.
+# Places 位置與地方
+airport|機場|We took a plane at the airport.|🛫||We took a plane at the ___.
+museum|博物館|We saw dinosaur bones at the museum.|🏛️||We saw dinosaur bones at the ___.
+anywhere|任何地方|I can't find my pen anywhere.|||I can't find my pen ___.
+north|北方|It is cold in the north.|🧭||It is cold in the ___.
+bank|銀行|Dad puts money in the bank.|🏦||Dad puts money in the ___.
+office|辦公室|Mom works in an office.|🏢||Mom works in an ___.
+bookshop|書店|I bought a book at the bookshop.|📚||I bought a book at the ___.
+police station|警察局|The police officer works at the police station.|🚓||The police officer works at the ___.
+castle|城堡|The king lives in a castle.|🏰||The king lives in a ___.
+post office|郵局|I sent a letter at the post office.|🏤||I sent a letter at the ___.
+cave|洞穴|Bats live in a dark cave.|🦇||Bats live in a dark ___.
+restaurant|餐廳|We had dinner at a restaurant.|🍽️||We had dinner at a ___.
+club|俱樂部|I joined the art club.|🎨||I joined the art ___.
+skyscraper|摩天大樓|Taipei 101 is a tall skyscraper.|🏙️||Taipei 101 is a tall ___.
+east|東方|The sun comes up in the east.|🌅||The sun comes up in the ___.
+south|南方|Birds fly south in winter.|🧭||Birds fly ___ in winter.
+fire station|消防局|The fire truck is at the fire station.|🚒||The fire truck is at the ___.
+west|西方|The sun goes down in the west.|🌇||The sun goes down in the ___.
+# Prepositions 介係詞 1
+across|穿過；橫越|She walked across the street.|🚸||She walked ___ the street.
+after|在…之後；在...之後|I will go to the park after lunch.|||I will go to the park ___ lunch.
+before|在…之前；之前；在...之前|Please finish your work before 5 pm.|||Please finish your work ___ 5 pm.
+during|在…期間；在...期間|I was quiet during the movie.|||I was quiet ___ the movie.
+next to|在…旁邊；在...旁邊|The library is next to the school.|↔️||The library is ___ the school.
+over|在…之上；越過/在...上方|The bird flew over the fence.|🪽||The bird flew ___ the fence.
+since|自從|I have been here since 9 am.|||I have been here ___ 9 am.
+through|穿過|We drove through the tunnel.|🚇||We drove ___ the tunnel.
+until|直到|I will wait until 5 o'clock.|||I will wait ___ 5 o'clock.
+without|沒有 / 不含；沒有|I can't live without music.|||I can't live ___ music.
+above|在...上方|The plane flew above the clouds.|⬆️||The plane flew ___ the clouds.
+along|沿著|We walked along the river.|🛤️||We walked ___ the river.
+around|圍繞/在...周圍|We walked around the lake.|🔄||We walked ___ the lake.
+behind|在...後面|The dog is hiding behind the sofa.|🔙||The dog is hiding ___ the sofa.
+below|在...下方|The temperature is below zero.|⬇️||The temperature is ___ zero.
+between|在...之間|The store is between the bank and the post office.|↔️||The store is ___ the bank and the post office.
+down|向下|He walked down the stairs.|⬇️||He walked ___ the stairs.
+from|從|I received a letter from my friend.|||I received a letter ___ my friend.
+# Prepositions 介係詞 2
+here|這裡|Please come here.|||Please come ___.
+in front of|在...前面|The car is parked in front of the house.|⬆️||The car is parked ___ the house.
+inside|在...裡面|It's raining, so let's stay inside.|🏠||It's raining, so let's stay ___.
+near|在...附近|I live near the park.|📍||I live ___ the park.
+of|...的|The color of the sky is blue.|||The color ___ the sky is blue.
+off|離開/脫離|The cat jumped off the table.|⬇️||The cat jumped ___ the table.
+on|在...上面|The book is on the table.|🔛||The book is ___ the table.
+out|出去|I threw the trash out.|🚪||I threw the trash ___.
+out of|從...出來|He walked out of the room.|🚪||He walked ___ the room.
+that|那個|That is my car.|||___ is my car.
+there|那裡|I will meet you there.|||I will meet you ___.
+these|這些|These are my new shoes.|||___ are my new shoes.
+this|這個|This is a pen.|||___ is a pen.
+those|那些|Those books belong to the library.|||___ books belong to the library.
+to|到|I'm going to the store.|||I'm going ___ the store.
+under|在...下面|The ball is under the bed.|⬇️||The ball is ___ the bed.
+up|向上|He walked up the stairs.|⬆️||He walked ___ the stairs.
+# Pronouns 代名詞
+anyone|任何人|Can anyone answer this question?|||Can ___ answer this question?
+each|每個|Each of them got a gift.|||___ of them got a gift.
+anything|任何事物|Did you bring anything to eat?|||Did you bring ___ to eat?
+other|其他的|What other things do you need?|||What ___ things do you need?
+I|我|I am happy today.|🙋||___ am happy today.
+their|他們的|Their house is very big.|||___ house is very big.
+him|他 (受格)|I saw him at the park.|||I saw ___ at the park.
+theirs|他們的 (所有格代名詞)|That book is theirs.|||That book is ___.
+his|他的|His car is red.|||___ car is red.
+them|他們 (受格)|Give the books to them.|||Give the books to ___.
+her|她的/她 (受格)|Her name is Sarah.|||___ name is Sarah.
+they|他們|They are playing outside.|👥||___ are playing outside.
+hers|她的 (所有格代名詞)|Is this coat hers?|||Is this coat ___?
+us|我們 (受格)|Please help us.|||Please help ___.
+it|它|It is a sunny day.|||___ is a sunny day.
+we|我們|We are going to the cinema.|👨‍👩‍👧||___ are going to the cinema.
+its|它的|The dog chased its tail.|||The dog chased ___ tail.
+you|你/你們|You are a good friend.|👉||___ are a good friend.
+me|我 (受格)|Can you help me?|🙋||Can you help ___?
+your|你的/你們的|What is your name?|||What is ___ name?
+mine|我的 (所有格代名詞)|That phone is mine.|||That phone is ___.
+yours|你的/你們的 (所有格代名詞)|This bag is yours.|||This bag is ___.
+my|我的|My car is old.|||___ car is old.
+ourselves|我們自己|We built the house ourselves.|🪞||We built the house ___.
+our|我們的|Our team won the game.|||___ team won the game.
+myself|我自己|I taught myself how to play guitar.|🪞||I taught ___ how to play guitar.
+ours|我們的 (所有格代名詞)|The large boat is ours.|||The large boat is ___.
+himself|他自己|He cut himself while cooking.|🪞||He cut ___ while cooking.
+she|她|She is a doctor.|👧||___ is a doctor.
+herself|她自己|She made the cake herself.|🪞||She made the cake ___.
+he|他|He is my father.|👦||___ is my father.
+itself|它自己|The cat washed itself.|🪞||The cat washed ___.
+themselves|他們自己|They paid for the meal themselves.|🪞||They paid for the meal ___.
+# School 學校 1
+adventure|冒險|We went on a great adventure in the forest.|🗺️||We went on a great ___ in the forest.
+backpack|背包|Put your books in your backpack.|🎒||Put your books in your ___.
+art|藝術/美術|She is good at art and drawing.|🎨||She is good at ___ and drawing.
+card|卡片|I sent a birthday card to my friend.|💌||I sent a birthday ___ to my friend.
+college|大學/學院|After high school, he will go to college.|🎓||After high school, he will go to ___.
+pop music|流行音樂|She loves listening to pop music.|🎤||She loves listening to ___.
+competition|競賽/比賽|They won the dance competition.|🏆||They won the dance ___.
+program|程式/節目/課程|He wrote a program for the computer.|💻||He wrote a ___ for the computer.
+dictionary|字典|Look up the word in the dictionary.|📖||Look up the word in the ___.
+puzzle|拼圖/謎題|Can you solve this difficult puzzle?|🧩||Can you solve this difficult ___?
+exam|考試|She is studying hard for the final exam.|📝||She is studying hard for the final ___.
+quiz|小考/測驗|We had a short quiz in English class.|📝||We had a short ___ in English class.
+follow|跟隨|Follow me to the exit.|👣||___ me to the exit.
+repeat|重複|Please repeat what I said.|🔁||Please ___ what I said.
+geography|地理|We studied world maps in geography.|🌍||We studied world maps in ___.
+science|科學|My favorite science class is physics.|🔬||My favorite ___ class is physics.
+glue|膠水|Use glue to stick the paper together.|🧴||Use ___ to stick the paper together.
+scissors|剪刀|I need a pair of scissors to cut this.|✂️||I need a pair of ___ to cut this.
+# School 學校 2
+group|團體|We worked in a small group on the project.|👥||We worked in a small ___ on the project.
+score|分數/得分|What was the final score of the game?|🔢||What was the final ___ of the game?
+history|歷史|We learned about ancient Greece in history.|🏛️||We learned about ancient Greece in ___.
+screen|螢幕|Look at the computer screen.|🖥️||Look at the computer ___.
+language|語言|English is an international language.|🗣️||English is an international ___.
+search|搜尋|I will search online for more information.|🔍||I will ___ online for more information.
+letter|信件/字母|She wrote a letter to her grandmother.|✉️||She wrote a ___ to her grandmother.
+speak|說話|Can you speak louder?|🗣️||Can you ___ louder?
+math|數學|Math is my hardest subject.|➗||___ is my hardest subject.
+stadium|體育場|The concert will be held at the stadium.|🏟️||The concert will be held at the ___.
+mistake|錯誤|I made a silly mistake on the test.|❌||I made a silly ___ on the test.
+stage|舞台|The singer walked onto the stage.|🎭||The singer walked onto the ___.
+student|學生|She is a university student.|🧑‍🎓||She is a university ___.
+study|學習|I must study for my test.|📚||I must ___ for my test.
+subject|科目|What is your favorite school subject?|📚||What is your favorite school ___?
+uniform|制服|All students must wear a school uniform.|👔||All students must wear a school ___.
+university|大學|He got into a famous university.|🎓||He got into a famous ___.
+# Sports & Leisure 運動休閒 1
+bicycle|自行車|I ride my bicycle to school every day.|🚲||I ride my ___ to school every day.
+free time|空閒時間|What do you do in your free time?|🛋️||What do you do in your ___?
+camp|露營|We went to a summer camp last year.|🏕️||We went to a summer ___ last year.
+fun|樂趣|We had fun playing games.|🎢||We had ___ playing games.
+cartoon|卡通|My younger brother watches cartoons every morning.|📺||My younger brother watches ___s every morning.
+golf|高爾夫球|My dad likes to play golf on weekends.|⛳||My dad likes to play ___ on weekends.
+channel|頻道|Which TV channel is the movie on?|📺||Which TV ___ is the movie on?
+gym|健身房|I go to the gym to exercise.|🏋️||I go to the ___ to exercise.
+chess|國際象棋|Do you know how to play chess?|♟️||Do you know how to play ___?
+hotel|飯店/旅館|We stayed in a nice hotel near the sea.|🏨||We stayed in a nice ___ near the sea.
+concert|演唱會|We bought tickets for the rock concert.|🎤||We bought tickets for the rock ___.
+instrument|樂器|The guitar is a musical instrument.|🎻||The guitar is a musical ___.
+drum|鼓|He plays the drums in a band.|🥁||He plays the ___s in a band.
+joke|笑話|He told a funny joke and everyone laughed.|😂||He told a funny ___ and everyone laughed.
+fetch|拿來/取回；取回|The dog was trained to fetch the stick.|🐕||The dog was trained to ___ the stick.
+money|錢|I need to save some money for a new phone.|💰||I need to save some ___ for a new phone.
+flute|長笛|She can play the flute beautifully.|🪈||She can play the ___ beautifully.
+news|新聞|I watch the news every evening.|📰||I watch the ___ every evening.
+newspaper|報紙|I read the newspaper while drinking coffee.|📰||I read the ___ while drinking coffee.
+team|隊伍|He is the captain of the football team.|⚽||He is the captain of the football ___.
+prize|獎品/獎金|The winner received a big prize.|🏆||The winner received a big ___.
+tent|帳篷|We slept in a tent while camping.|⛺||We slept in a ___ while camping.
+# Sports & Leisure 運動休閒 2
+race|賽跑/競賽|Who won the running race?|🏃||Who won the running ___?
+theater|劇院|We watched a play at the theater.|🎭||We watched a play at the ___.
+racing|賽車/競速|He loves car racing.|🏎️||He loves car ___.
+timetable|時刻表|Check the timetable for the train times.|🗓️||Check the ___ for the train times.
+rock music|搖滾樂|He prefers rock music to pop.|🎸||He prefers ___ to pop.
+tour|旅遊/參觀|We went on a walking tour of the city.|🗺️||We went on a walking ___ of the city.
+ski|滑雪|I like to ski in the winter.|⛷️||I like to ___ in the winter.
+trumpet|喇叭|He can play a loud trumpet.|🎺||He can play a loud ___.
+sledge|雪橇|The children rode the sledge down the hill.|🛷||The children rode the ___ down the hill.
+turn off|關掉|Turn off the TV when you leave.|📴||___ the TV when you leave.
+turn on|打開|Turn on the radio, please.|💡||___ the radio, please.
+violin|小提琴|She plays the violin in the orchestra.|🎻||She plays the ___ in the orchestra.
+snowboard|滑雪板|He tried to ride a snowboard for the first time.|🏂||He tried to ride a ___ for the first time.
+snowboarding|滑雪(單板)|Snowboarding is a popular winter sport.|🏂||___ is a popular winter sport.
+volleyball|排球|They played volleyball on the beach.|🏐||They played ___ on the beach.
+snowman|雪人|We built a big snowman in the garden.|⛄||We built a big ___ in the garden.
+win|贏|Our team win the game.|🏆||Our team ___ the game.
+winner|贏家|The winner gets a gold medal.|🥇||The ___ gets a gold medal.
+swimming|游泳|We go swimming every Saturday.|🏊||We go ___ every Saturday.
+swing|鞦韆/擺動|The child was playing on the swing.|🎠||The child was playing on the ___.
+elbow|手肘|I hit my elbow on the table.|💪||I hit my ___ on the table.
+# The Home 家裡
+chopsticks|筷子|We use chopsticks to eat rice.|🥢||We use ___ to eat rice.
+comb|梳子/梳|I can't find my hair comb.|🪮||I can't find my hair ___.
+cooker|爐灶/炊具|The new gas cooker is very efficient.|🍳||The new gas ___ is very efficient.
+cushion|墊子|I put a soft cushion on the chair.|🛋️||I put a soft ___ on the chair.
+engine|引擎；工程師|The car's engine is making a strange noise.|⚙️||The car's ___ is making a strange noise.
+fan|風扇/迷|It's hot, so please turn on the fan.|🌀||It's hot, so please turn on the ___.
+fire|火/火災|Be careful not to start a fire.|🔥||Be careful not to start a ___.
+flashlight|手電筒（英式：torch）|Use the flashlight to see in the dark.|🔦|torch|Use the ___ to see in the dark.
+flour|麵粉|We need flour to bake a cake.|🌾||We need ___ to bake a cake.
+fork|叉子|Please eat your salad with a fork.|🍴||Please eat your salad with a ___.
+fridge|冰箱|The milk is kept cold in the fridge.|🧊||The milk is kept cold in the ___.
+glass|玻璃/玻璃杯|I drank a glass of water.|🥛||I drank a ___ of water.
+home|家|I am going home now.|🏠||I am going ___ now.
+# Verbs 動詞 1
+add|添加|Please add some salt to the soup.|➕||Please ___ome salt to the soup.
+have got|有|I have got a new bicycle.|||I ___ a new bicycle.
+help|幫助|Can you help me with my homework?|🆘||Can you ___ me with my homework?
+ask|詢問|She will ask a question.|🙋||She will ___ a question.
+hide|躲藏|The children love to hide and seek.|🙈||The children love to ___ and seek.
+be|是|Please be quiet in the library.|||Please ___ quiet in the library.
+hit|打擊|He accidentally hit the ball over the fence.|🏏||He accidentally ___ the ball over the fence.
+be called|被稱為|The new puppy will be called Max.|||The new puppy will ___ Max.
+hold|握住|Please hold my hand.|🤲||Please ___ my hand.
+become|成為|She wants to become a doctor.|🦋||She wants to ___ a doctor.
+hop|單腳跳|The frog can hop very high.|🐇||The frog can ___ very high.
+begin|開始|The movie will begin soon.|🏁||The movie will ___oon.
+hurt|傷害|I hurt my arm playing sports.|🤕||I ___ my arm playing sports.
+jump|跳躍|The cat can jump onto the roof.|🦘||The cat can ___ onto the roof.
+bring|帶來|Please bring your book tomorrow.|🎁||Please ___ your book tomorrow.
+kick|踢|He can kick the soccer ball far.|🦵||He can ___ the soccer ball far.
+build|建造|They will build a new house.|🏗️||They will ___ a new house.
+laugh|笑|The audience laughed at the joke.|😂||The audience ___ed at the joke.
+buy|買|I need to buy some groceries.|🛒||I need to ___ome groceries.
+learn|學習|I want to learn how to cook.|🧠||I want to ___ how to cook.
+call|打電話/叫|Please call me when you arrive.|📞||Please ___ me when you arrive.
+like|喜歡|I like to read books.|👍||I ___ to read books.
+listen|傾聽|Please listen to the teacher.|👂||Please ___ to the teacher.
+carry|搬運|I can carry two bags at once.|📦||I can ___ two bags at once.
+live|居住|Where do you live?|🏠||Where do you ___?
+catch|抓住|Catch the ball!|🤾||___ the ball!
+look|看|Look at the beautiful sunset.|👀||___ at the beautiful sunset.
+change|改變|The weather might change later.|🔄||The weather might ___ later.
+look at|看著|Look at the picture on the wall.|👀||___ the picture on the wall.
+# Verbs 動詞 2
+choose|選擇|Please choose one item from the menu.|👆||Please ___ one item from the menu.
+look for|尋找|I need to look for my keys.|🔍||I need to ___ my keys.
+clap|拍手|The audience clapped after the performance.|👏||The audience ___ped after the performance.
+lose|失去/輸|Don't lose your ticket.|😞||Don't ___ your ticket.
+climb|攀爬|Monkeys can climb trees.|🧗||Monkeys can ___ trees.
+love|愛|I love spending time with my family.|❤️||I ___pending time with my family.
+close|關閉|Please close the door.|🚪||Please ___ the door.
+make|製造/做|Can you make a cake?|🛠️||Can you ___ a cake?
+come|來|Come here and sit down.|👋||___ here and sit down.
+complete|完成|Complete the sentence with the correct word.|✅||___ the sentence with the correct word.
+move|移動|Please move the chair closer.|📦||Please ___ the chair closer.
+cook|煮飯|I will cook dinner tonight.|🧑‍🍳||I will ___ dinner tonight.
+need|需要|I need to buy some new shoes.|🙏||I ___ to buy some new shoes.
+count|計數|Count the number of apples in the basket.|🔢||___ the number of apples in the basket.
+open|打開|Open the window for fresh air.|📖||___ the window for fresh air.
+cross|跨越|Be careful when you cross the road.|🚸||Be careful when you ___ the road.
+paint|繪畫/油漆|I will paint the wall blue.|🖌️||I will ___ the wall blue.
+cry|哭|The baby started to cry loudly.|😭||The baby started to ___ loudly.
+pick up|撿起|Please pick up the trash.|🫳||Please ___ the trash.
+dance|跳舞|Let's dance to the music.|💃||Let's ___ to the music.
+play|玩/演奏|Let's play a game of chess.|🎮||Let's ___ a game of chess.
+point|指向|He pointed at the mountain.|👉||He ___ed at the mountain.
+draw|繪畫|Can you draw a picture of a house?|✏️||Can you ___ a picture of a house?
+practice|練習（英式：practise）|You should practice the piano every day.|🎹|practise|You should ___ the piano every day.
+dream|夢|I dreamed of flying last night.|💭||I ___ed of flying last night.
+put|放置|Put the book on the shelf.|📥||___ the book on the shelf.
+drive|駕駛|I will drive you to the station.|🚗||I will ___ you to the station.
+read|閱讀|I like to read books.|📖||I like to ___ books.
+drop|掉落|Be careful not to drop your phone.|💧||Be careful not to ___ your phone.
+# Verbs 動詞 3
+eat|吃|What do you want to eat for dinner?|🍽️||What do you want to ___ for dinner?
+ride|騎乘|Can you ride a bicycle?|🚴||Can you ___ a bicycle?
+end|結束|The movie will end at 10 pm.|🏁||The movie will ___ at 10 pm.
+run|跑|She can run very fast.|🏃||She can ___ very fast.
+enjoy|享受|I enjoy watching movies.|😊||I ___ watching movies.
+sail|航行|We watched the boats sail on the sea.|⛵||We watched the boats ___ on the sea.
+fall|跌倒|Be careful not to fall on the ice.|🍂||Be careful not to ___ on the ice.
+say|說|What did he say?|💬||What did he ___?
+feed|餵食|Please feed the dog.|🍼||Please ___ the dog.
+see|看見|Did you see the cat?|👀||Did you ___ the cat?
+send|寄送|I will send you an email.|📤||I will ___ you an email.
+find|找到|Can you find my keys?|🔍||Can you ___ my keys?
+shout|喊叫|Don't shout in the library.|📢||Don't ___ in the library.
+fix|修理|I need to fix my broken chair.|🔧||I need to ___ my broken chair.
+show|展示|Can you show me how to do it?|🎪||Can you ___ me how to do it?
+fly|飛|Birds fly south in the winter.|🕊️||Birds ___outh in the winter.
+sing|唱歌|She loves to sing in the shower.|🎤||She loves to ___ in the shower.
+sit|坐|Please sit down here.|🪑||Please ___ down here.
+get|得到/取得|I need to get a new passport.|🎁||I need to ___ a new passport.
+skate|溜冰|I learned to skate last year.|⛸️||I learned to ___ last year.
+get dressed|穿衣服|I get dressed before breakfast.|👕||I ___ before breakfast.
+skip|跳過/跳繩|I like to skip rope for exercise.|🪢||I like to ___ rope for exercise.
+get off|下車|I get off the bus at the next stop.|🚌||I ___ the bus at the next stop.
+sleep|睡覺|I try to sleep eight hours a night.|😴||I try to ___ eight hours a night.
+get on|上車|We need to get on the train now.|🚌||We need to ___ the train now.
+smile|微笑|She always smiles when she sees me.|😊||She always ___s when she sees me.
+get undressed|脫衣服|I get undressed before taking a shower.|🛁||I ___ before taking a shower.
+get up|起床|I get up early every day.|⏰||I ___ early every day.
+spell|拼寫|How do you spell your name?|🔤||How do you ___ your name?
+# Verbs 動詞 4
+give|給予|Please give me the book.|🎁||Please ___ me the book.
+stand|站立|Please stand up when the teacher enters.|🧍||Please ___ up when the teacher enters.
+go|走|I need to go to the store.|🚶||I need to ___ to the store.
+start|開始|Let's start the meeting now.|🏁||Let's ___ the meeting now.
+go shopping|購物|I need to go shopping for food.|🛍️||I need to ___ for food.
+stop|停止|Please stop talking now.|🛑||Please ___ talking now.
+grow|生長/成長|Children grow very quickly.|🌱||Children ___ very quickly.
+take|拿/帶|Don't forget to take your umbrella.|✋||Don't forget to ___ your umbrella.
+take a photo|拍照|Let's take a photo together.|📸|take a picture|Let's ___ together.
+talk|說話/交談|We talked for an hour.|🗣️||We ___ed for an hour.
+teach|教導|She teaches English to children.|🧑‍🏫||She ___es English to children.
+tell|告訴|Please tell me the truth.|🗣️||Please ___ me the truth.
+think|思考|What do you think about this idea?|🤔||What do you ___ about this idea?
+throw|丟擲|Throw the ball to me.|⚾||___ the ball to me.
+tick|打勾|Please tick the correct box.|✔️||Please ___ the correct box.
+travel|旅行|I love to travel to new countries.|🧳||I love to ___ to new countries.
+try|嘗試|I will try my best to pass the exam.|💪||I will ___ my best to pass the exam.
+understand|了解|Do you understand the instructions?|💡||Do you ___ the instructions?
+wait|等待|Please wait for me here.|⏳||Please ___ for me here.
+wake up|醒來|I wake up at 7 am.|⏰|wake|I ___ at 7 am.
+walk|走路|We walked to the park.|🚶||We ___ed to the park.
+want|想要|I want a new computer.|🙏||I ___ a new computer.
+wash|洗|Please wash your hands.|🧼||Please ___ your hands.
+wave|揮手|She waved goodbye to us.|👋||She ___d goodbye to us.
+work|工作|He works in an office.|💼||He ___s in an office.
+worry|擔心|Don't worry about the small things.|😟||Don't ___ about the small things.
+write|寫|I need to write an email.|✍️||I need to ___ an email.
+meet|見面|We will meet at the cafe tomorrow.|🤝||We will ___ at the cafe tomorrow.`}
+];
+for(const b of BOOKS){b.words=[];b.units=[];for(const ln of b.raw.split('\n')){const t=ln.trim();if(!t)continue;if(t[0]==='#'){b.units.push(t.replace(/^#+\s*/,''));continue}if(!b.units.length)b.units.push('Unit 1');let[w,m,s,e,al,q]=t.split('|').map(v=>(v||'').trim());if(!w)continue;
+if(s.includes('___')&&!q){q=s;s=s.replace(/___/g,w)}
+const old=b.words.find(x=>x.w.toLowerCase()===w.toLowerCase());
+if(old){if(!old.m.split('；').includes(m))old.m+='；'+m;continue}
+b.words.push({w,m,s:s||w,c:b.units.length,e,alt:al?al.split('/').map(v=>v.trim()):[],q})}}
+
+/* 易混淆字：[等級, 聽起來像] 3=兩字都在清單上 2=同音字 1=音近字 */
+const F={two:[3,'too（也）、to（到）'],too:[3,'two（二）、to（到）'],tail:[3,'tale（故事）'],tale:[3,'tail（尾巴）'],meet:[3,'meat（肉）'],meat:[3,'meet（遇見）'],
+ate:[2,'eight（八）'],rode:[2,'road（路）'],herd:[2,'heard（聽到）'],pail:[2,'pale（蒼白）'],wait:[2,'weight（重量）'],add:[2,'ad（廣告）'],you:[2,'ewe（母羊）、U'],night:[2,'knight（騎士）'],might:[2,'mite（蟎）'],wheel:[2,"we'll（我們將）"],weave:[2,"we've（我們已經）"],gym:[2,'Jim（人名）'],flower:[2,'flour（麵粉）'],praise:[2,'prays（祈禱）、preys'],through:[2,'threw（丟了）'],compliment:[2,'complement（補充）'],
+eye:[2,'I（我）'],I:[2,'eye（眼睛）'],no:[2,'know（知道）'],know:[2,'no（不）'],sea:[2,'see（看見）'],see:[2,'sea（海）'],be:[2,'bee（蜜蜂）'],bee:[2,'be（是）'],their:[2,'there（那裡）'],there:[2,'their（他們的）'],wear:[2,'where（哪裡）'],where:[2,'wear（穿戴）'],right:[2,'write（寫）'],write:[2,'right（正確的；右邊）'],clothes:[1,'close（關閉）'],to:[2,'too（也）、two（二）'],
+hi:[2,'high（高的）'],one:[2,'won（贏了）'],for:[2,'four（四）'],sun:[2,'son（兒子）'],bye:[2,'buy（買）、by'],here:[2,'hear（聽到）'],pear:[2,'pair（一雙）'],its:[2,"it's（它是）"],your:[2,"you're（你是）"],whose:[2,"who's（誰是）"],red:[2,'read（讀了）'],read:[2,'red（紅色，過去式 read 唸法同 red）'],which:[2,'witch（女巫）'],some:[2,'sum（總和）'],so:[2,'sew（縫）'],not:[2,'knot（結）'],new:[2,'knew（知道了）'],blue:[2,'blew（吹了）'],hair:[2,'hare（野兔）'],plane:[2,'plain（樸素的）'],our:[1,'hour（小時）'],board:[2,'bored（無聊的）'],son:[2,'sun（太陽）'],buy:[2,'by（藉由）、bye（再見）'],by:[2,'buy（買）、bye（再見）'],week:[2,'weak（虛弱的）'],weak:[2,'week（星期）'],road:[2,'rode（騎了）'],than:[1,'then（然後）'],then:[1,'than（比）'],fair:[2,'fare（車資）'],quiet:[1,'quite（相當）'],aunt:[2,'ant（螞蟻，美式發音很像）'],sail:[2,'sale（拍賣）'],flour:[2,'flower（花）'],piece:[2,'peace（和平）'],hole:[2,'whole（全部的）'],bean:[2,'been（be 的過去分詞）'],Sunday:[2,'sundae（聖代）'],bear:[2,'bare（光禿的）'],
+rob:[1,'robe（長袍，也在清單上）'],robe:[1,'rob（搶劫，也在清單上）'],worn:[1,'warn（警告）'],close:[1,'clothes（衣服）'],petals:[1,'pedals（踏板）'],raisin:[1,'raising（舉起）'],father:[1,'farther（更遠）'],bellow:[1,'below（在下面）'],wander:[1,'wonder（好奇）'],off:[1,'of（的）'],ducks:[1,'ducts（管子）']};
+
+/* 圖片（表情符號）：抽象的字沒有圖，只顯示中文 */
+const EMO=Object.fromEntries(`dot:⚫ job:💼 jam:🍓 ate:🍽️ rip:📄 rob:🦹 ace:🥇 ask:🙋 off:📴 car:🚗 spy:🕵️ two:2️⃣ saw:👀 tap:🚰 win:🏆 cot:🛏️ fog:🌫️ you:👉 box:📦 drag:🧳 list:📝 mask:🎭 race:🏃 robe:👘 hen:🐔 crew:👷 germ:🦠 fall:🍂 tail:🐶 too:➕ town:🏘️ brag:😎
+eggs:🥚 clay:🏺 pond:🏞️ hunt:🏹 camp:🏕️ kiss:😘 June:📅 melt:🫠 pile:📚 rest:😴 next:⏭️ long:🐍 spill:💦 milk:🥛 rode:🚲 both:👯 soap:🧼 kind:💗 tale:📖 dark:🌑 glad:😊 page:📄 worn:👟 herd:🐄 stew:🍲 hood:🧥 foot:🦶
+jaw:🦈 mock:😝 rule:📏 shut:🚪 tune:🎵 swim:🏊 pail:🪣 wait:⏳ neck:🦒 goal:🥅 star:⭐ yard:🏡 soft:🧸 feud:😠 add:➕ once:1️⃣ place:📍 prize:🎁 climb:🧗 doze:😪 local:🏪 tasty:😋 boost:🚀 awful:😖 ducks:🦆 smart:🧠 party:🎉
+shine:☀️ wheel:🛞 dress:👗 open:📖 chest:🧰 smoke:💨 teeth:🦷 meet:🤝 knife:🔪 sign:🛑 jewel:💎 snore:😴 small:🐭 shook:🫨 forms:📋 across:🚸 thumb:👍 grape:🍇 guide:🧭 flute:🪈 funky:🕶️ wrote:✍️ scowl:😾 scoop:🍨 stood:🧍 night:🌙 throw:⚾ meat:🥩 globe:🌍
+rough:🪨 munch:🐰 humor:😂 weave:🕸️ drink:🥤 roast:🍗 glory:🏅 found:🔑 house:🏠 brown:🟤 space:🪐 argue:😤 frown:☹️ circus:🎪 close:🪟 young:👶 black:⬛ crash:💥 gym:🏀 ocean:🌊 chore:🧽 thorn:🌹 slide:🛝 bruise:🩹 please:🙏 sneeze:🤧 friend:🧑‍🤝‍🧑 puddle:💧
+partner:🤝 sparkle:✨ master:♟️ father:👨 hamper:🧺 petals:🌸 pounce:🐈 gasp:😮 guards:💂 handle:☕ hollow:🪵 plume:🪶 agency:🏢 dish:🍽️ pocket:👖 flower:🌷 planet:🪐 praise:👏 queasy:🤢 mope:😔 image:🖼️ discuss:💬 helmet:⛑️ mistake:❌ whisper:🤫
+address:📮 trick:🎩 feather:🪶 cracker:🧀 splash:💦 fiddle:🎻 perfect:💯 screams:😱 brewing:⛈️ planned:🗓️
+disaster:🌊 serious:😐 material:🪵 birthday:🎂 booming:🔊 sandwich:🥪 stitches:🧵 reassemble:🧩 grinned:😁 terrible:😫
+special:🌟 whisker:🐱 children:🧒 smirk:😏 elected:🗳️ scribble:🖍️ tumbling:🤸 hesitant:😟 kindness:💝 cookbook:👩‍🍳 carefree:🏖️
+satisfy:😌 clanking:⛓️ strokes:🖌️ greedy:🤑 dresses:👗 tornado:🌪️ scurries:🐁 practice:🎹 mystery:🔍 whizzed:💨 company:🏢
+invited:💌 business:💼 schoolbook:📚 bellow:🐂 remember:💭 important:❗ driftwood:🪵 obnoxious:📢 respectful:🙇 tinkering:🔧
+jubilantly:🥳 wallpaper:🖼️ prohibited:🚫 wander:🚶 outstretch:🙆 confidently:💪 compliment:👏 threatening:⛈️ exhausted:😩 mechanical:⚙️ cautiously:🐾`.split(/\s+/).filter(Boolean).map(p=>{const i=p.indexOf(':');return[p.slice(0,i),p.slice(i+1)]}));
+
+let B=BOOKS[0],W=B.words,byW={};
+const setBook=b=>{B=b;W=b.words;byW=Object.fromEntries(W.map(x=>[x.w,x]))};
+setBook(BOOKS[0]);
+const pic=x=>x.e||EMO[x.w]||'';
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>new Date().toLocaleDateString('sv');
+
+let S={words:{},days:{},best:{},mode:'type',rate:0.85,range:{}};
+try{const x=JSON.parse(localStorage.getItem('sb2026')||'null');if(x)S=Object.assign(S,x)}catch(e){}
+/* 舊版紀錄沒有書名，搬到 Spelling Bee 這本 */
+for(const k of Object.keys(S.words))if(!k.includes(':')){S.words['sb:'+k]=S.words[k];delete S.words[k]}
+if(typeof S.best!=='object')S.best={sb:S.best||0};
+if(typeof S.range!=='object')S.range={};
+const save=()=>{try{localStorage.setItem('sb2026',JSON.stringify(S))}catch(e){}};
+const key=w=>B.id+':'+w;
+const rec=w=>S.words[key(w)]||{s:0,wr:0};
+const setRec=(w,r)=>{S.words[key(w)]=r};
+const mastered=w=>rec(w).s>=3;
+const inWrong=w=>{const r=rec(w);return r.wr>0&&r.s<3};
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,"]/g,'').replace(/\s+/g,' ').trim();
+const known=w=>(rec(w).k||0)>=1;
+
+/* 選字選項：同音字 + 常見拼錯 + 同一欄的其他字 */
+const homs=w=>F[w]?F[w][1].split('、').map(s=>s.split('（')[0].trim()).filter(s=>/^[A-Za-z']+$/.test(s)&&s!=='U'&&s!==w):[];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function miss(w){
+const L=w.toLowerCase(),V='aeiou',out=new Set();
+const pairs=[['ck','k'],['ph','f'],['ee','ea'],['ea','ee'],['ai','ay'],['ay','ai'],['oa','o'],['ou','ow'],['ow','ou'],['er','ur'],['ir','er'],['ur','er'],['c','k'],['k','c'],['tion','shun'],['le','el'],['y','ie']];
+for(let t=0;t<40&&out.size<3;t++){let s=L;const r=Math.random();
+if(r<.35){const idx=[...s].map((ch,i)=>V.includes(ch)?i:-1).filter(i=>i>=0);if(idx.length){const i=rnd(idx);s=s.slice(0,i)+rnd([...V.replace(s[i],'')])+s.slice(i+1)}}
+else if(r<.55)s=s.endsWith('e')?s.slice(0,-1):s+'e';
+else if(r<.75){const m=s.match(/([bcdfglmnprst])\1/);if(m)s=s.replace(m[0],m[1]);else{const i=s.search(/[bdglmnpt](?=[aeiouy])/);if(i>0)s=s.slice(0,i+1)+s[i]+s.slice(i+1)}}
+else{const p=pairs.filter(([a])=>s.includes(a));if(p.length){const[a,b]=rnd(p);s=s.replace(a,b)}}
+if(s!==L&&!byW[s]&&!homs(w).map(h=>h.toLowerCase()).includes(s))out.add(w[0]===w[0].toUpperCase()?s[0].toUpperCase()+s.slice(1):s)}
+return[...out]}
+function options(x){
+const o=[x.w];const add=s=>{if(s&&!o.some(v=>v.toLowerCase()===s.toLowerCase()))o.push(s)};
+homs(x.w).slice(0,2).forEach(add);
+shuffle(miss(x.w)).slice(0,o.length>1?1:2).forEach(add);
+const same=shuffle(W.filter(y=>y.c===x.c&&y.w!==x.w&&Math.abs(y.w.length-x.w.length)<=2));
+for(const y of same){if(o.length>=4)break;add(y.w)}
+for(const y of shuffle(W)){if(o.length>=4)break;add(y.w)}
+return shuffle(o.slice(0,4))}
+
+/* speech */
+let voice=null;
+const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny|Ava|Allison/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=S.rate;speechSynthesis.speak(u)}catch(e){toast('這個瀏覽器不支援朗讀，請改用 Chrome 或 Safari')}};
+let ac=null;
+const beep=ok=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[330,247];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.3)})}catch(e){}};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
+
+const show=id=>{for(const s of['shelf','home','play','result','table'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)};
+const uname=n=>B.units[n-1]||('Unit '+n);
+
+/* shelf */
+function renderShelf(){
+$('books').innerHTML=BOOKS.map((b,i)=>{const n=b.words.length;
+if(!n)return `<div class="book soon" style="--bc:${b.color};--bi:${b.ink}"><div class="cover"><b>${esc(b.title)}</b><small>${esc(b.sub)}</small></div><span class="meta">即將加入</span></div>`;
+const m=b.words.filter(x=>(S.words[b.id+':'+x.w]||{}).s>=3).length;
+return `<button class="book" data-b="${i}" style="--bc:${b.color};--bi:${b.ink}"><div class="cover"><b>${esc(b.title)}</b><small>${esc(b.sub)}</small></div><span class="meta">${b.units.length} 個單元・${n} 字</span><span class="bbar"><i style="width:${m/n*100}%"></i></span><span class="meta">已掌握 ${m} / ${n}</span></button>`}).join('');
+}
+$('books').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;setBook(BOOKS[+b.dataset.b]);renderHome();show('home')});
+$('toShelf').onclick=()=>{renderShelf();show('shelf')};
+
+/* home */
+function renderHome(){
+$('bookTitle').textContent=B.title;
+const m=W.filter(x=>mastered(x.w)).length;
+$('sMaster').textContent=m;$('sToday').textContent=S.days[today()]||0;
+$('sWrong').textContent=W.filter(x=>inWrong(x.w)).length;$('sBest').textContent=S.best[B.id]||0;
+$('barAll').style.width=(m/W.length*100)+'%';
+$('masterTxt').textContent=`這本共 ${W.length} 個單字，已掌握 ${m} 個。`+((S.days[today()]||0)>=15?' 今天的目標完成了，好棒！':'');
+const hasF=W.some(x=>F[x.w]);$('goDrill').classList.toggle('hide',!hasF);$('goTable').classList.toggle('hide',!hasF);
+let h='';B.units.forEach((u,j)=>{const i=j+1,ws=W.filter(x=>x.c===i);if(!ws.length)return;const d=ws.filter(x=>mastered(x.w)).length,k=ws.filter(x=>known(x.w)).length;h+=`<div class="col${d===ws.length?' done':''}"><b>${esc(u)}</b><small>${ws.slice(0,2).map(x=>esc(x.w)).join('、')}…</small><br><small>選字 ${k}/${ws.length}・拼字 ${d}/${ws.length}</small><div class="cb"><button class="b1" data-p="${i}">① 選字</button><button class="b2" data-c="${i}">② 拼字</button></div></div>`});
+$('cols').innerHTML=h;
+const rg=(B.ranges||[]).map((r,i)=>[String(i),r[0]]).concat([['all','全部']]);
+const cur=S.range[B.id]??rg[0][0];
+$('rangeSeg').innerHTML=rg.map(([v,l])=>`<button data-v="${v}" class="${v===cur?'on':''}">${esc(l)}</button>`).join('');
+for(const[seg,k]of[['modeSeg','mode'],['rateSeg','rate']])for(const b of $(seg).children)b.classList.toggle('on',String(S[k])===b.dataset.v);
+}
+$('cols').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p){const n=+p.dataset.p;start('pick',shuffle(W.filter(x=>x.c===n)),`${uname(n)}・① 選字`,n);return}
+const b=e.target.closest('[data-c]');if(!b)return;const n=+b.dataset.c;start('col',shuffle(W.filter(x=>x.c===n)),`${uname(n)}・② 拼字`,n)});
+for(const[seg,k]of[['modeSeg','mode'],['rateSeg','rate']])$(seg).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[k]=k==='rate'?+b.dataset.v:b.dataset.v;save();renderHome();if(k==='rate')speak('Hello! Ready to spell?')});
+$('rangeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.range[B.id]=b.dataset.v;save();renderHome()});
+$('goWrong').onclick=()=>{const l=W.filter(x=>inWrong(x.w));if(!l.length){toast('錯字本是空的，太厲害了！');return}start('wrong',shuffle(l),'錯字本複習')};
+$('goDrill').onclick=()=>{const f=shuffle(W.filter(x=>F[x.w])).slice(0,8),o=shuffle(W.filter(x=>!F[x.w])).slice(0,7);start('drill',shuffle(f.concat(o)),'易混淆字特訓')};
+$('goContest').onclick=()=>{const rg=B.ranges||[],v=S.range[B.id]??(rg.length?'0':'all'),r=rg[+v];const l=W.filter(x=>v==='all'||!r||(x.c>=r[1]&&x.c<=r[2]));start('contest',shuffle(l),'模擬比賽')};
+$('goTable').onclick=()=>{renderTable();show('table')};
+$('quit').onclick=$('quit2').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}renderHome();show('home')};
+
+/* play */
+let Q=null;
+function start(kind,list,label,col){Q={kind,list,label,col,i:0,res:[],forgot:[]};show('play');next()}
+function cur(){return Q.list[Q.i]}
+function next(){
+const x=cur();Q.asked=false;Q.done=false;Q.revealed=false;
+$('pLabel').textContent=Q.label;$('pProg').textContent=Q.kind==='contest'?`已連對 ${Q.res.filter(r=>r.ok).length} 個`:`${Q.i+1} / ${Q.list.length}`;
+$('defBox').classList.add('hide');$('fb').classList.add('hide');
+for(const id of['aRep','aSen','aDef'])$(id).classList.remove('used');
+const drill=Q.kind==='drill',pk=Q.kind==='pick';
+$('drill').classList.toggle('hide',!drill);$('dMsg').classList.add('hide');$('dYes').parentElement.classList.remove('hide');
+$('ans').classList.toggle('hide',drill||pk);
+$('pick').classList.toggle('hide',!pk);$('asks').classList.toggle('hide',pk);
+if(pk){$('pPic').textContent=pic(x);$('pPic').classList.toggle('hide',!pic(x));$('pMean').textContent=x.m;$('pQ').textContent=x.q?x.q.replace(/___/g,'＿＿＿'):'';$('pQ').classList.toggle('hide',!x.q);
+$('opts').innerHTML=options(x).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}
+$('typeArea').classList.toggle('hide',S.mode!=='type');$('oralArea').classList.toggle('hide',S.mode!=='oral');
+$('reveal').classList.remove('hide');$('selfGrade').classList.add('hide');
+$('inp').value='';$('inp').disabled=false;$('submit').disabled=false;
+speak(x.w);const L=$('listen');L.classList.remove('pulse');void L.offsetWidth;L.classList.add('pulse');
+}
+$('listen').onclick=()=>speak(cur().w);
+$('aRep').onclick=()=>{speak(cur().w);$('aRep').classList.add('used')};
+$('aSen').onclick=()=>{const x=cur();Q.asked=true;$('aSen').classList.add('used');speak(x.s)};
+$('aDef').onclick=()=>{const x=cur();$('aDef').classList.add('used');$('defBox').textContent='意思：'+x.m;$('defBox').classList.remove('hide')};
+
+function drillAns(yes){
+const x=cur(),f=F[x.w];let m;
+if(f&&yes)m=`答對了！它聽起來像 <b>${esc(f[1])}</b>，聽例句才知道是哪一個。`;
+else if(f&&!yes){m=`要問喔！它聽起來像 <b>${esc(f[1])}</b>。我們一起來問例句。`;Q.forgot.push(x.w)}
+else if(yes)m='問了也沒關係！這個字沒有常見的同音字。不確定就問，永遠不會扣分。';
+else m='對，這個字沒有常見的同音字，可以直接拼。';
+$('dMsg').innerHTML=m;$('dMsg').classList.remove('hide');$('dYes').parentElement.classList.add('hide');
+beep(!(f&&!yes));
+if(yes||f){Q.asked=true;$('aSen').classList.add('used');setTimeout(()=>speak(x.s),f&&!yes?900:500)}
+$('ans').classList.remove('hide');
+}
+$('dYes').onclick=()=>drillAns(true);$('dNo').onclick=()=>drillAns(false);
+
+/* homophone guard: flagged word and the child has not asked for a sentence */
+let after=null;
+function guard(fn){const x=cur();if(F[x.w]&&!Q.asked){after=fn;$('ov').classList.add('show');$('ovAsk').focus();return}fn()}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||Q.done)return;
+const x=cur(),pickd=b.dataset.o,ok=pickd===x.w;Q.done=true;
+for(const o of $('opts').children){if(o.dataset.o===x.w)o.classList.add('right');else if(o===b)o.classList.add('wrong');o.disabled=true}
+const r=rec(x.w);if(ok)r.k=(r.k||0)+1;setRec(x.w,r);const d=today();S.days[d]=(S.days[d]||0)+1;save();
+Q.res.push({w:x.w,ok});beep(ok);
+showWord(ok,ok?null:pickd,'你選的是');
+if(!ok&&homs(x.w).includes(pickd))$('fb').insertAdjacentHTML('beforeend','<p style="margin:8px 0 0">發音一樣，但拼法和意思都不一樣！要聽例句才分得出來。</p>');
+setTimeout(()=>speak(ok?x.w+'. '+x.s:x.w+'. '+[...x.w].filter(ch=>/[a-z]/i.test(ch)).join(', ')+'. '+x.w),350);
+nextBtn(ok);
+});
+$('ovAsk').onclick=()=>{const x=cur();Q.asked=true;if(!Q.forgot.includes(x.w))Q.forgot.push(x.w);$('aSen').classList.add('used');$('ov').classList.remove('show');speak(x.s);after=null;$('inp').focus()};
+
+function submit(){if(Q.done)return;const v=$('inp').value.trim();if(!v){$('inp').focus();return}const x=cur();guard(()=>grade([x.w].concat(x.alt||[]).some(a=>norm(a)===norm(v)),v))}
+$('submit').onclick=submit;
+$('inp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
+$('reveal').onclick=()=>guard(()=>{Q.revealed=true;$('reveal').classList.add('hide');$('selfGrade').classList.remove('hide');showWord(null)});
+$('gOk').onclick=()=>grade(true,null);$('gNo').onclick=()=>grade(false,null);
+
+function showWord(ok,typed,lbl='你拼的是'){
+const x=cur(),f=F[x.w];
+const head=ok===null?'<h3>答案是</h3>':ok?'<h3>答對了！</h3>':'<h3>差一點點！</h3>';
+let h=head+`<div class="tiles">${[...x.w].map(ch=>ch===' '?'<span class="gap"></span>':`<span>${esc(ch)}</span>`).join('')}</div>`;
+if(x.alt&&x.alt.length)h+=`<p style="margin:0 0 6px">也算對：<b class="en" style="font-size:19px">${x.alt.map(esc).join('、')}</b></p>`;
+if(typed&&!ok)h+=`<p style="margin:0">${lbl}：<b class="en" style="font-size:20px">${esc(typed)}</b></p>`;
+h+=`<p style="margin:6px 0 0">${esc(x.m)}</p><p class="en" style="margin:4px 0 0;font-size:18px">${esc(x.s)}</p>`;
+if(f)h+=`<span class="note">易混淆！聽起來像 ${esc(f[1])}</span>`;
+$('fb').className='fb '+(ok===null?'':ok?'ok':'no');$('fb').innerHTML=h;$('fb').classList.remove('hide');
+}
+function grade(ok,typed){
+if(Q.done)return;Q.done=true;const x=cur();
+const r=rec(x.w);if(ok)r.s++;else{r.s=0;r.wr++}setRec(x.w,r);
+const d=today();S.days[d]=(S.days[d]||0)+1;save();
+Q.res.push({w:x.w,ok});beep(ok);
+$('inp').disabled=true;$('submit').disabled=true;$('selfGrade').classList.add('hide');$('reveal').classList.add('hide');
+showWord(ok,typed);
+nextBtn(ok);
+if(!ok)setTimeout(()=>speak(x.w+'. '+[...x.w].filter(ch=>/[a-z]/i.test(ch)).join(', ')+'. '+x.w),400);
+}
+function nextBtn(ok){
+const x=cur();
+const end=(Q.kind==='contest'&&!ok)||Q.i>=Q.list.length-1;
+let extra='';
+if(ok&&Q.forgot.includes(x.w))extra='<p style="margin:10px 0 0">這次有問例句才拼對，比賽時也要記得先問喔！</p>';
+if(Q.kind==='contest'&&!ok)extra+='<p style="margin:10px 0 0;font-weight:700">比賽結束！</p>';
+$('fb').insertAdjacentHTML('beforeend',extra+`<div class="row mt" style="justify-content:center"><button class="btn" id="nx">${end?'看結果':'下一題'}</button></div>`);
+$('nx').onclick=()=>{if(end)finish();else{Q.i++;next()}};$('nx').focus({preventScroll:true});
+}
+
+function finish(){
+const ok=Q.res.filter(r=>r.ok).length,wrong=Q.res.filter(r=>!r.ok).map(r=>byW[r.w]);
+let h;
+if(Q.kind==='contest'){const nb=ok>(S.best[B.id]||0);if(nb){S.best[B.id]=ok;save()}
+h=`<h2>連續拼對 ${ok} 個字</h2><p class="sub">${nb?'新紀錄！太厲害了！':'目前最佳紀錄：'+S.best[B.id]+' 個'}</p>`}
+else if(Q.kind==='pick')h=`<h2>選對 ${ok} / ${Q.res.length}</h2><p class="sub">${ok===Q.res.length?'全部選對！這一欄已經很熟悉了，接著挑戰拼字吧！':'選錯的字再玩一次選字，熟悉後再去拼字。'}</p>`;
+else h=`<h2>拼對 ${ok} / ${Q.res.length}</h2><p class="sub">${ok===Q.res.length?'全部答對，太棒了！':'拼錯的字已經放進錯字本，明天再複習一次。'}</p>`;
+if(wrong.length)h+=`<p style="font-weight:700;margin:12px 0 4px">要再練的字</p><p class="en" style="font-size:22px;margin:0">${wrong.map(x=>esc(x.w)+' <span style="font:400 15px Noto Sans TC,sans-serif">'+esc(x.m)+'</span>').join('<br>')}</p>`;
+if(Q.forgot.length)h+=`<p style="font-weight:700;margin:16px 0 4px;color:var(--red)">忘記先問例句的字</p><p class="en" style="font-size:22px;margin:0">${Q.forgot.map(esc).join('、')}</p><p class="sub">聽起來像別的字，就先問 sentence！</p>`;
+const k=Q.kind,l=Q.list,lb=Q.label,cl=Q.col;
+h+=`<div class="row mt" style="justify-content:center">${k==='pick'?`<button class="btn" id="toSpell">接著拼字：${esc(uname(cl))}</button><button class="btn ghost" id="again">再玩一次選字</button>`:'<button class="btn" id="again">再玩一次</button>'}<button class="btn ghost" id="home2">回首頁</button></div>`;
+$('resBox').innerHTML=h;show('result');
+if(k==='pick')$('toSpell').onclick=()=>start('col',shuffle(W.filter(x=>x.c===cl)),`${uname(cl)}・② 拼字`,cl);
+$('again').onclick=()=>{if(k==='drill')$('goDrill').click();else if(k==='pick'){const miss1=l.filter(x=>Q.res.some(r=>r.w===x.w&&!r.ok));start(k,shuffle(miss1.length?miss1:l),lb,cl)}else start(k,shuffle(k==='wrong'?W.filter(x=>inWrong(x.w)).concat(l.filter(x=>!inWrong(x.w))).slice(0,l.length):l),lb,cl)};
+$('home2').onclick=()=>{renderHome();show('home')};
+}
+
+/* table */
+const lvl=w=>F[w][0]===1?1:homs(w).some(h=>byW[h])?3:2;
+function renderTable(){
+const groups=[[3,'最危險：兩個字都在這本書裡'],[2,'同音字：發音一樣，拼法不同'],[1,'音近字：聽不清楚就容易錯']];
+let h='';
+for(const[lv,t]of groups){const ws=W.filter(x=>F[x.w]&&lvl(x.w)===lv);
+h+=`<h3 class="lvl">${'★'.repeat(lv)} ${t}</h3><table class="stack"><thead><tr><th>單字</th><th>意思</th><th>聽起來像</th><th>聽聽看</th></tr></thead><tbody>`+
+ws.map(x=>`<tr><td class="w">${esc(x.w)}</td><td>${esc(x.m)}</td><td>${esc(F[x.w][1])}</td><td><button class="sp" data-s="${esc(x.w)}">單字</button> <button class="sp" data-s="${esc(x.s)}">例句</button></td></tr>`).join('')+'</tbody></table>'}
+$('tbl').innerHTML=h;
+}
+$('tbl').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s)});
+
+renderShelf();
+}
+</script>
+</body>
+</html>
