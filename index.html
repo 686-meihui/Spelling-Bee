@@ -164,6 +164,36 @@ html.bpmf body{line-height:1.7}
 .zy b{font-size:17px;line-height:1.3;letter-spacing:1px}.zy small{font-size:12px;font-weight:700}
 .zy.on{background:#2b1d0e;color:#ffc23d}
 .zy:active,.tro:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1d0e}
+.hostcode{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.code{font:800 clamp(64px,12vw,120px)/1 "Baloo 2",sans-serif;letter-spacing:.12em;color:var(--deep)}
+.qr{background:#fff;padding:10px;border-radius:14px;width:200px;height:200px;flex:none}.qr img,.qr canvas{width:180px!important;height:180px!important}
+.kids{display:flex;flex-wrap:wrap;gap:10px}.kid{display:flex;align-items:center;gap:6px;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px 14px 4px 6px;font-weight:700}
+.kid span{font-size:28px}.kid.off{opacity:.45}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--soft)}
+.form select,.form input{font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.units{display:flex;flex-wrap:wrap;gap:8px}.units label{display:flex;align-items:center;gap:6px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-size:15px}
+.units input{width:20px;height:20px}
+.avs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.avs button{font-size:34px;min-height:60px;border-radius:14px;background:var(--bg);border:3px solid var(--line)}
+.avs button.on{border-color:var(--deep);background:var(--honey)}
+.racebar{display:flex;align-items:center;gap:14px;margin-bottom:10px}.racebar b{font-size:20px;margin-right:auto}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+#hMt{width:100%;height:auto;display:block;border-radius:20px;background:#bfe4ff}
+.board{list-style:none;margin:0;padding:10px;background:var(--card);border:2px solid var(--line);border-radius:20px;counter-reset:r;align-self:start;max-height:80vh;overflow:auto}
+.board li{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);font-weight:700;counter-increment:r}
+.board li::before{content:counter(r);width:26px;text-align:center;color:var(--soft)}.board li span{font-size:26px}.board li em{margin-left:auto;font-style:normal;color:var(--deep);white-space:nowrap}
+.board li.top em{color:var(--green)}
+.climber{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.count{position:fixed;inset:0;display:none;place-items:center;font:800 min(40vw,320px)/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.4);background:rgba(30,20,5,.35);z-index:8}
+.count.show{display:grid}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:20px 0}
+.podium div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:150px;border-radius:16px 16px 0 0;background:var(--honey);color:#2b1d0e;padding:10px;font-weight:800}
+.podium div span{font-size:56px;line-height:1}.podium div b{font-size:22px}
+.final{text-align:left;max-width:520px;margin:0 auto;font-size:18px}.final li{padding:4px 0}
+.jtop{display:flex;align-items:center;gap:10px;margin-bottom:10px}.jtop>span:first-child{font-weight:800;white-space:nowrap}
+.jbar{flex:1;height:18px;border-radius:9px;background:var(--line);overflow:hidden}.jbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5aa9e6,#59b97a);transition:width .5s}
+body.onstage header{display:none}body.onstage main{max-width:none}
 .hide{display:none!important}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{grid-template-columns:minmax(0,1fr)}.mode button{min-height:0}.listen{width:150px;height:150px}header svg.bee{width:54px;height:54px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--soft);font:400 13px var(--zh),sans-serif}}
@@ -189,7 +219,71 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="mode mt">
 <button id="goRewards"><b>我的獎盃與學習歷程</b><span>看看自己練了多少、連續練習幾天、拿到幾座獎盃。</span></button>
 <button id="goGame" style="border-color:light-dark(#9cc3f0,#35567d);background:light-dark(#e8f3ff,#16263a)"><b>火柴棒益智遊戲室</b><span>1 座獎盃可以玩 5 分鐘火柴棒謎題。</span></button>
+<button id="goHost" style="border-color:#e8735a;background:light-dark(#ffece6,#3a1f17)"><b>課堂競賽・老師端</b><span>開房間、用大螢幕投影登山比賽。</span></button>
+<button id="goJoin" style="border-color:#59b97a;background:light-dark(#e3f6ea,#163222)"><b>課堂競賽・我是學生</b><span>輸入房間代碼，加入老師的比賽。</span></button>
 </div>
+</section>
+
+<!-- COMPETITION: HOST (teacher big screen) -->
+<section id="cHost" class="hide">
+<div class="top"><button class="btn ghost back" style="min-height:44px;padding:6px 16px;font-size:16px">← 書櫃</button><h2 style="margin:0">課堂競賽・老師端</h2></div>
+<div id="hLobby">
+<div class="card hostcode">
+<div><p class="sub" style="margin:0">請同學打開這個網頁，按「課堂競賽 → 我是學生」，輸入房間代碼</p>
+<div class="code" id="hCode">····</div><p class="sub" id="hStatus" style="margin:0">正在開房間…</p>
+<p class="sub" style="margin:6px 0 0">或用平板相機掃右邊的 QR code 直接加入</p></div>
+<div id="hQr" class="qr"></div>
+</div>
+<div class="card"><h2>已加入的同學 <span id="hCount">0</span> 人</h2><div class="kids" id="hKids"><p class="sub">還沒有人加入，等等同學喔。</p></div></div>
+<div class="card"><h2>比賽設定</h2>
+<div class="form">
+<label>單字書<select id="hBook"></select></label>
+<label>題型<select id="hType"><option value="pick">看圖和中文，選出正確拼法（不需要聲音）</option><option value="spell">聽發音拼字（平板要有聲音或耳機）</option></select></label>
+<label>攻頂要答對幾題<select id="hN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+<label>比賽時間<select id="hTime"><option value="3">3 分鐘</option><option value="5" selected>5 分鐘</option><option value="8">8 分鐘</option><option value="10">10 分鐘</option></select></label>
+<label>答錯時<select id="hWrong"><option value="stay">停在原地</option><option value="back">往下滑一步</option></select></label>
+</div>
+<p class="sub mt" style="margin-bottom:6px">出題單元（可以複選）</p><div class="units" id="hUnits"></div>
+<div class="row mt"><button class="btn" id="hStart">開始比賽</button><button class="btn ghost" id="hFull">全螢幕</button></div>
+</div>
+</div>
+<div id="hRace" class="hide">
+<div class="racebar"><b id="hTitle"></b><span class="timer" id="hTimer">5:00</span><button class="btn ghost" id="hEnd" style="min-height:44px;padding:6px 14px;font-size:15px">結束比賽</button></div>
+<div class="stage"><svg id="hMt" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="登山競賽"></svg>
+<ol class="board" id="hBoard"></ol></div>
+<div class="count" id="hCount3"></div>
+</div>
+<div id="hDone" class="hide card center">
+<h2 style="font-size:36px">比賽結束！</h2><div class="podium" id="hPodium"></div><ol class="final" id="hFinal"></ol>
+<div class="row mt" style="justify-content:center"><button class="btn" id="hAgain">同一批同學再比一場</button><button class="btn ghost" id="hFull2">全螢幕</button></div>
+</div>
+</section>
+
+<!-- COMPETITION: STUDENT (tablet) -->
+<section id="cJoin" class="hide">
+<div class="top"><button class="btn ghost back" style="min-height:44px;padding:6px 16px;font-size:16px">← 書櫃</button><h2 style="margin:0">課堂競賽</h2></div>
+<div class="card" id="jForm">
+<h2>加入比賽</h2>
+<div class="form">
+<label>房間代碼<input id="jCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位數字"></label>
+<label>你的名字<input id="jName" maxlength="8" autocomplete="off" placeholder="例如：小明"></label>
+</div>
+<p class="sub mt" style="margin-bottom:6px">選一個登山角色</p><div class="avs" id="jAvs"></div>
+<div class="row mt"><button class="btn" id="jGo">加入！</button></div>
+<p id="jMsg" style="font-weight:700;color:var(--red);min-height:26px"></p>
+</div>
+<div class="card center hide" id="jWait"><div style="font-size:80px;line-height:1" id="jMe"></div><h2 id="jHello"></h2><p style="font-size:18px" id="jWaitTxt">已經加入了！看大螢幕，等老師開始比賽。</p></div>
+<div class="hide" id="jPlay">
+<div class="jtop"><span id="jAlt"></span><div class="jbar"><i id="jBarI"></i></div><span class="timer" id="jTimer">5:00</span></div>
+<div class="card center">
+<div class="pic" id="jPic"></div><p class="pm" id="jMean"></p><p class="en hide" id="jQ" style="font-size:20px;margin:-8px 0 12px"></p>
+<button class="sp" id="jSpeak" style="font-size:16px;padding:8px 18px;margin-bottom:12px">聽發音</button>
+<div class="opts" id="jOpts"></div>
+<div id="jSpell" class="hide"><input class="spell" id="jInp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="在這裡拼字"><div class="row mt" style="justify-content:center"><button class="btn" id="jSub">送出</button></div></div>
+<p id="jFb" style="font-size:22px;font-weight:700;min-height:32px;margin:12px 0 0"></p>
+</div>
+</div>
+<div class="card center hide" id="jEnd"><div class="big" style="font-size:96px;line-height:1" id="jEndBig">🏆</div><h2 id="jEndH"></h2><p id="jEndP" style="font-size:18px"></p></div>
 </section>
 
 <!-- REWARDS -->
@@ -2309,7 +2403,7 @@ let ac=null;
 const beep=ok=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[523,659,784]:[330,247];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.3)})}catch(e){}};
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
 
-const show=id=>{for(const s of['shelf','home','play','result','table','rewards','game'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)};
+const show=id=>{for(const s of['shelf','home','play','result','table','rewards','game','cHost','cJoin'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)};
 const uname=n=>B.units[n-1]||('Unit '+n);
 
 /* shelf */
@@ -2645,7 +2739,151 @@ if(first)setTimeout(()=>celebrate('解開謎題！',`第 ${p.no} 題完成！已
 if(quiet)return false;beep(false);
 $('gMsg').textContent=stray?`有火柴沒有圍成${name}喔，每根火柴都要用到。`:sh.length!==g.n?`現在有 ${sh.length} 個${name}，題目要 ${g.n} 個。再想想看！`:`${name}的大小不對喔，再試試看！`;return false}
 
-renderShelf();renderTro();resumeGame();
+/* ================= 課堂競賽（房間代碼，免帳號） =================
+   老師大螢幕＝房主；學生平板用房間代碼連進來。
+   連線用 PeerJS（瀏覽器之間直接連線，透過 PeerJS 免費伺服器配對）。 */
+const AVS=['🐻','🐰','🐼','🦊','🐯','🐸','🐵','🐧','🐨','🦁','🐶','🐱','🐹','🦄','🐙','🦉','🐢','🐝'];
+const PREFIX='chingshin-spellbee-';
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)){ok();return}const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const needPeer=()=>loadJs('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js').then(()=>{if(!window.Peer)throw new Error('nopeer')});
+const NOCONN='這個網址無法連線。課堂競賽要用你自己網站上的網址開啟（Claude 的預覽網頁會擋掉連線），而且教室要有網路。';
+const fmtS=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+const enter=(id,stage)=>{show(id);document.body.classList.toggle('onstage',!!stage)};
+for(const b of document.querySelectorAll('#cHost .back,#cJoin .back'))b.addEventListener('click',()=>document.body.classList.remove('onstage'));
+
+/* ---------- 老師端 ---------- */
+let H=null;
+function openHost(){enter('cHost');$('hLobby').classList.remove('hide');$('hRace').classList.add('hide');$('hDone').classList.add('hide');
+if(!H){H={peer:null,code:'',kids:{},phase:'lobby',cfg:null,timer:0,end:0};hostRoom()}
+$('hBook').innerHTML=BOOKS.map((b,i)=>b.words.length?`<option value="${i}">${esc(b.title)}</option>`:'').join('');hostUnits();renderKids()}
+$('hBook').addEventListener('change',hostUnits);
+function hostUnits(){const b=BOOKS[+$('hBook').value||0];$('hUnits').innerHTML=b.units.map((u,i)=>`<label><input type="checkbox" value="${i+1}" ${i===0?'checked':''}>${esc(u)}</label>`).join('')}
+async function hostRoom(){try{await needPeer()}catch(e){$('hStatus').textContent=NOCONN;return}
+const code=String(Math.floor(1000+Math.random()*9000));
+const peer=new Peer(PREFIX+code);H.peer=peer;
+peer.on('open',()=>{H.code=code;$('hCode').textContent=code;$('hStatus').textContent='房間開好了！';drawQr()});
+peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostRoom()}else $('hStatus').textContent=e.type==='network'||e.type==='server-error'||e.type==='browser-incompatible'?NOCONN:'連線發生問題：'+e.type});
+peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+peer.on('connection',conn=>{conn.on('data',d=>hostMsg(conn,d));conn.on('close',()=>{for(const k of Object.values(H.kids))if(k.conn===conn){k.on=false;renderKids();renderRace()}})})}
+async function drawQr(){const url=location.href.split('#')[0]+'#join-'+H.code;$('hQr').innerHTML='';
+try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');new QRCode($('hQr'),{text:url,width:180,height:180})}catch(e){$('hQr').textContent=url}}
+function send(k,m){try{k.conn&&k.conn.open&&k.conn.send(m)}catch(e){}}
+function hostMsg(conn,d){if(!d||typeof d!=='object')return;
+if(d.t==='join'){const id=String(d.id||'').slice(0,40),name=String(d.name||'同學').slice(0,8),av=AVS.includes(d.av)?d.av:'🐻';
+let k=H.kids[id];if(!k)k=H.kids[id]={id,step:0,ok:0,wr:0,top:0};Object.assign(k,{name,av,conn,on:true});
+send(k,{t:'hi',name,av});if(H.phase==='race')send(k,startMsg(k));renderKids();renderRace();return}
+const k=Object.values(H.kids).find(x=>x.conn===conn);if(!k||H.phase!=='race')return;
+if(d.t==='ans'){if(k.top)return;if(d.ok){k.ok++;k.step++}else{k.wr++;if(H.cfg.wrong==='back')k.step=Math.max(0,k.step-1)}
+if(k.step>=H.cfg.n&&!k.top){k.step=H.cfg.n;k.top=Date.now();const place=Object.values(H.kids).filter(x=>x.top).length;k.place=place;send(k,{t:'top',place});summitShow(k,place)}
+send(k,{t:'step',step:k.step});renderRace();if(Object.values(H.kids).every(x=>x.top||!x.on))setTimeout(hostEnd,2500)}}
+function renderKids(){const ks=Object.values(H?.kids||{});$('hCount').textContent=ks.filter(k=>k.on).length;
+$('hKids').innerHTML=ks.length?ks.map(k=>`<div class="kid${k.on?'':' off'}"><span>${esc(k.av)}</span>${esc(k.name)}</div>`).join(''):'<p class="sub">還沒有人加入，等等同學喔。</p>'}
+function startMsg(k){return{t:'start',bi:H.cfg.bi,words:H.cfg.words,type:H.cfg.type,n:H.cfg.n,wrong:H.cfg.wrong,left:H.end-Date.now(),step:k.step,top:k.top?k.place:0}}
+$('hStart').onclick=()=>{const bi=+$('hBook').value,b=BOOKS[bi];const us=[...$('hUnits').querySelectorAll('input:checked')].map(i=>+i.value);
+if(!us.length){toast('請至少選一個單元');return}if(!Object.values(H.kids).some(k=>k.on)){toast('還沒有同學加入喔');return}
+const words=shuffle(b.words.filter(x=>us.includes(x.c))).map(x=>x.w);
+H.cfg={bi,words,type:$('hType').value,n:+$('hN').value,wrong:$('hWrong').value,min:+$('hTime').value,title:`${b.title}・${us.length===1?b.units[us[0]-1]:us.length+' 個單元'}`};
+for(const k of Object.values(H.kids))Object.assign(k,{step:0,ok:0,wr:0,top:0,place:0});
+H.phase='race';$('hLobby').classList.add('hide');$('hRace').classList.remove('hide');enter('cHost',true);drawMountain();
+let c=3;const el=$('hCount3');el.textContent=c;el.classList.add('show');beep(true);
+const iv=setInterval(()=>{c--;if(c>0){el.textContent=c;beep(true)}else{clearInterval(iv);el.textContent='出發！';setTimeout(()=>el.classList.remove('show'),700);
+H.end=Date.now()+H.cfg.min*60000;for(const k of Object.values(H.kids))send(k,startMsg(k));clearInterval(H.timer);H.timer=setInterval(hostTick,500);hostTick()}},1000)};
+function hostTick(){const ms=H.end-Date.now();$('hTimer').textContent=fmtS(ms);$('hTimer').classList.toggle('low',ms<=30000);if(ms<=0)hostEnd()}
+$('hEnd').onclick=()=>hostEnd();
+function ranking(){return Object.values(H.kids).sort((a,b)=>(b.top?1:0)-(a.top?1:0)||(a.top&&b.top?a.top-b.top:0)||b.step-a.step||a.wr-b.wr)}
+function hostEnd(){if(H.phase!=='race')return;H.phase='done';clearInterval(H.timer);const r=ranking();
+r.forEach((k,i)=>send(k,{t:'end',rank:i+1,total:r.length,step:k.step,n:H.cfg.n}));
+$('hRace').classList.add('hide');$('hDone').classList.remove('hide');
+const pod=[r[1],r[0],r[2]],hh=[120,170,90],lab=['第 2 名','第 1 名','第 3 名'];
+$('hPodium').innerHTML=pod.map((k,i)=>k?`<div style="height:${hh[i]+90}px"><span>${esc(k.av)}</span><b>${esc(k.name)}</b><small>${lab[i]}${k.top?' 🏆':''}</small></div>`:'').join('');
+$('hFinal').innerHTML=r.map(k=>`<li>${esc(k.av)} ${esc(k.name)}：${k.top?'攻頂成功 🏆':`爬到第 ${k.step} 步`}（答對 ${k.ok} 題）</li>`).join('');
+celebrate('比賽結束！',r[0]?`第 1 名是 ${r[0].name}！大家都辛苦了！`:'大家都辛苦了！','🏔️',false)}
+$('hAgain').onclick=()=>{H.phase='lobby';$('hDone').classList.add('hide');$('hLobby').classList.remove('hide');for(const k of Object.values(H.kids))send(k,{t:'lobby'});document.body.classList.remove('onstage')};
+const fs=()=>{try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};$('hFull').onclick=fs;$('hFull2').onclick=fs;
+
+/* 山的畫面 */
+const TRAIL='M260,845 L1180,770 L400,655 L1080,555 L540,450 L960,350 L650,262 L800,150';
+function drawMountain(){const n=H.cfg.n;$('hTitle').textContent=H.cfg.title+`・答對 ${n} 題攻頂`;
+let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f2"/><stop offset="1" stop-color="#e6f5ff"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fa86b"/><stop offset="1" stop-color="#3f7a4a"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1380" cy="140" r="70" fill="#ffd95a"/>
+<g fill="#fff" opacity=".9"><ellipse cx="260" cy="150" rx="90" ry="28"/><ellipse cx="320" cy="130" rx="60" ry="30"/><ellipse cx="1150" cy="230" rx="80" ry="24"/><ellipse cx="1200" cy="212" rx="50" ry="26"/></g>
+<path d="M0,900 L180,520 L380,700 L560,470 L700,900Z M900,900 L1150,480 L1350,650 L1480,520 L1600,640 L1600,900Z" fill="#a9c7e0"/>
+<path d="M90,900 L800,110 L1510,900Z" fill="url(#mt)"/><path d="M800,110 L1510,900 L1100,900Z" fill="#000" opacity=".12"/>
+<path d="M800,110 L700,222 L745,210 L790,240 L835,205 L880,232 L905,228Z" fill="#fff"/>
+<path id="trail" d="${TRAIL}" fill="none" stroke="#f5e3b5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${TRAIL}" fill="none" stroke="#b98a4a" stroke-width="4" stroke-dasharray="14 12" stroke-linecap="round"/>
+<g transform="translate(220,840)"><path d="M-40,0 L0,-55 L40,0Z" fill="#e8735a"/><path d="M0,-55 L10,0 L-10,0Z" fill="#a8452f"/></g>
+<g transform="translate(800,150)"><line x1="0" y1="0" x2="0" y2="-110" stroke="#2b1d0e" stroke-width="6"/><path d="M0,-110 L70,-90 L0,-70Z" fill="#d1342f"/><text x="0" y="-122" font-size="64" text-anchor="middle">🏆</text></g>
+<g id="ticks"></g><g id="climbers"></g>`;
+$('hMt').innerHTML=s;const p=$('trail'),L=p.getTotalLength();let t='';
+for(let i=1;i<n;i++){const q=p.getPointAtLength(L*i/n);t+=`<circle cx="${q.x}" cy="${q.y}" r="9" fill="#fff" stroke="#b98a4a" stroke-width="3"/><text x="${q.x+16}" y="${q.y+6}" font-size="20" font-weight="700" fill="#2b1d0e" opacity=".55">${i}</text>`}
+$('ticks').innerHTML=t;renderRace()}
+function renderRace(){if(!H||H.phase!=='race'||!$('trail'))return;const p=$('trail'),L=p.getTotalLength(),n=H.cfg.n,ks=Object.values(H.kids);
+const g=$('climbers');const byStep={};ks.forEach(k=>(byStep[k.step]=byStep[k.step]||[]).push(k));
+for(const k of ks){let el=g.querySelector(`[data-id="${CSS.escape(k.id)}"]`);
+if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','climber');el.dataset.id=k.id;
+el.innerHTML='<circle r="34" fill="#fff" stroke="#2b1d0e" stroke-width="4"/><text class="av" y="14" font-size="40" text-anchor="middle"></text><rect class="nb" x="-50" y="40" width="100" height="30" rx="15" fill="#2b1d0e"/><text class="nm" y="62" font-size="20" font-weight="700" fill="#fff" text-anchor="middle"></text>';g.appendChild(el)}
+el.querySelector('.av').textContent=k.av;el.querySelector('.nm').textContent=k.name;el.style.opacity=k.on?1:.4;
+const grp=byStep[k.step],j=grp.indexOf(k),q=p.getPointAtLength(L*Math.min(k.step,n)/n);
+const dx=(j-(grp.length-1)/2)*(k.step>=n?84:76),dy=k.step===0?0:-30;el.style.transform=`translate(${q.x+dx}px,${q.y+dy}px)`;el.querySelector('circle').setAttribute('fill',k.top?'#ffd95a':'#fff')}
+$('hBoard').innerHTML=ranking().map(k=>`<li class="${k.top?'top':''}"><span>${esc(k.av)}</span>${esc(k.name)}<em>${k.top?'🏆 第 '+k.place+' 名':k.step+' / '+n}</em></li>`).join('')}
+function summitShow(k,place){beep(true);setTimeout(()=>beep(true),300);celebrate(`${k.name} 攻頂成功！`,`第 ${place} 個到達山頂！`,'🏆',false);setTimeout(()=>$('cel').classList.remove('show'),3200)}
+
+/* ---------- 學生端 ---------- */
+let J={peer:null,conn:null,av:'',step:0,cfg:null,i:0,end:0,tick:0,busy:false,top:0};
+const myId=(()=>{try{let v=localStorage.getItem('sbcid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('sbcid',v)}return v}catch(e){return Math.random().toString(36).slice(2)}})();
+function openJoin(code){enter('cJoin');for(const id of['jWait','jPlay','jEnd'])$(id).classList.add('hide');$('jForm').classList.remove('hide');
+if(code)$('jCode').value=code;try{$('jName').value=$('jName').value||localStorage.getItem('sbname')||'';J.av=J.av||localStorage.getItem('sbav')||AVS[0]}catch(e){J.av=AVS[0]}
+$('jAvs').innerHTML=AVS.map(a=>`<button data-a="${a}" class="${a===J.av?'on':''}" aria-label="角色">${a}</button>`).join('');$('jMsg').textContent=''}
+$('jAvs').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;J.av=b.dataset.a;for(const x of $('jAvs').children)x.classList.toggle('on',x===b)});
+$('jGo').onclick=async()=>{const code=$('jCode').value.trim(),name=$('jName').value.trim();
+if(!/^\d{4}$/.test(code)){$('jMsg').textContent='請輸入 4 位數的房間代碼';return}if(!name){$('jMsg').textContent='請寫上你的名字';return}
+try{localStorage.setItem('sbname',name);localStorage.setItem('sbav',J.av)}catch(e){}
+$('jMsg').textContent='連線中…';$('jGo').disabled=true;
+try{await needPeer()}catch(e){$('jMsg').textContent=NOCONN;$('jGo').disabled=false;return}
+try{J.peer&&J.peer.destroy()}catch(e){}
+const peer=new Peer();J.peer=peer;
+peer.on('open',()=>{const c=peer.connect(PREFIX+code,{reliable:true});J.conn=c;
+c.on('open',()=>c.send({t:'join',id:myId+'|'+name,name,av:J.av}));c.on('data',joinMsg);
+c.on('close',()=>{if(!$('cJoin').classList.contains('hide'))toast('和老師的連線中斷了，請重新加入')})});
+peer.on('error',e=>{$('jGo').disabled=false;$('jMsg').textContent=e.type==='peer-unavailable'?'找不到這個房間，請檢查代碼':e.type==='network'||e.type==='server-error'||e.type==='browser-incompatible'?NOCONN:'連線發生問題：'+e.type})};
+function joinMsg(d){if(!d||typeof d!=='object')return;
+if(d.t==='hi'){$('jGo').disabled=false;$('jForm').classList.add('hide');$('jWait').classList.remove('hide');$('jMe').textContent=d.av;$('jHello').textContent=`嗨，${d.name}！`;$('jWaitTxt').textContent='已經加入了！看大螢幕，等老師開始比賽。'}
+else if(d.t==='start'){J.cfg=d;J.step=d.step||0;J.top=d.top||0;J.end=Date.now()+d.left;J.i=Math.floor(Math.random()*d.words.length);setBook(BOOKS[d.bi]);
+for(const id of['jForm','jWait','jEnd'])$(id).classList.add('hide');
+if(J.top){jTop(J.top);return}$('jPlay').classList.remove('hide');clearInterval(J.tick);J.tick=setInterval(()=>{const ms=J.end-Date.now();$('jTimer').textContent=fmtS(ms);$('jTimer').classList.toggle('low',ms<=30000)},500);jBar();jNext()}
+else if(d.t==='step'){J.step=d.step;jBar()}
+else if(d.t==='top'){jTop(d.place)}
+else if(d.t==='end'){clearInterval(J.tick);$('jPlay').classList.add('hide');$('jWait').classList.add('hide');$('jEnd').classList.remove('hide');
+$('jEndBig').textContent=d.rank<=3?['🥇','🥈','🥉'][d.rank-1]:(d.step>=d.n?'🏆':'⛰️');$('jEndH').textContent=`你是第 ${d.rank} 名！`;
+$('jEndP').textContent=d.step>=d.n?'你成功攻頂了，太厲害了！':`你爬到第 ${d.step} 步，下次一定可以攻頂！`}
+else if(d.t==='lobby'){clearInterval(J.tick);for(const id of['jPlay','jEnd'])$(id).classList.add('hide');$('jWait').classList.remove('hide');$('jWaitTxt').textContent='老師準備下一場了，看大螢幕喔！'}}
+function jTop(place){clearInterval(J.tick);$('jPlay').classList.add('hide');$('jEnd').classList.remove('hide');$('jEndBig').textContent='🏆';$('jEndH').textContent=`攻頂成功！你是第 ${place} 個！`;$('jEndP').textContent='看看大螢幕，幫還在爬的同學加油！';beep(true);setTimeout(()=>beep(true),300)}
+function jBar(){const n=J.cfg.n;$('jAlt').textContent=`第 ${J.step} / ${n} 步`;$('jBarI').style.width=(J.step/n*100)+'%'}
+function jNext(){const c=J.cfg,x=byW[c.words[J.i%c.words.length]];J.i++;J.x=x;J.busy=false;$('jFb').textContent='';
+$('jPic').textContent=pic(x);$('jPic').classList.toggle('hide',!pic(x));$('jMean').textContent=x.m;
+$('jQ').textContent=x.q?x.q.replace(/___/g,'＿＿＿'):'';$('jQ').classList.toggle('hide',!x.q||c.type==='spell');
+const pk=c.type==='pick';$('jOpts').classList.toggle('hide',!pk);$('jSpell').classList.toggle('hide',pk);
+if(pk)$('jOpts').innerHTML=options(x).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('');
+else{$('jInp').value='';$('jInp').disabled=false;speak(x.w);setTimeout(()=>$('jInp').focus(),50)}}
+$('jSpeak').onclick=()=>J.x&&speak(J.x.w);
+function jAns(ok,btn){if(J.busy)return;J.busy=true;const x=J.x;
+if(btn)for(const o of $('jOpts').children){if(o.dataset.o===x.w)o.classList.add('right');else if(o===btn)o.classList.add('wrong');o.disabled=true}
+$('jInp').disabled=true;beep(ok);$('jFb').innerHTML=ok?`<span style="color:var(--green)">${esc(pickOne(['答對了！往上爬！','好厲害！','Great!','繼續衝！']))}</span>`:`<span style="color:var(--red)">正確是 ${esc(x.w)}${J.cfg.wrong==='back'?'，往下滑一步':''}</span>`;
+try{J.conn&&J.conn.send({t:'ans',ok})}catch(e){}
+if(ok)J.step++;else if(J.cfg.wrong==='back')J.step=Math.max(0,J.step-1);J.step=Math.min(J.step,J.cfg.n);jBar();
+setTimeout(()=>{if(!$('jPlay').classList.contains('hide'))jNext()},ok?700:1600)}
+$('jOpts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)jAns(b.dataset.o===J.x.w,b)});
+const jSubmit=()=>{const v=$('jInp').value.trim();if(!v)return;jAns([J.x.w].concat(J.x.alt||[]).some(a=>norm(a)===norm(v)),null)};
+$('jSub').onclick=jSubmit;$('jInp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jSubmit()}});
+
+/* 入口 */
+$('goHost').onclick=()=>openHost();$('goJoin').onclick=()=>openJoin('');
+function route(){const h=location.hash.slice(1);if(/^join-\d{4}$/.test(h))openJoin(h.slice(5));else if(h==='join')openJoin('');else if(h==='teacher')openHost()}
+window.addEventListener('hashchange',route);
+
+renderShelf();renderTro();resumeGame();route();
 }
 </script>
 </body>
