@@ -12,14 +12,14 @@
    PICTURE: the big round "listen" button is the hero of every round
    COLOUR and TYPE: honey yellow field, dark brown ink, red flag for homophones; Baloo 2 + Noto Sans TC
    LAYOUT: one calm column, big 56px targets, works on a phone held by a child */
-:root{color-scheme:light dark;
+:root{--zh:"Noto Sans TC",system-ui,sans-serif;color-scheme:light dark;
 --bg:light-dark(#fff6dc,#1c150b);--card:light-dark(#ffffff,#2a2012);--ink:light-dark(#2b1d0e,#fff1d2);
 --soft:light-dark(#7a6142,#c9b38c);--honey:#ffc23d;--deep:light-dark(#d98e00,#ffc23d);--line:light-dark(#f0dcaa,#4a3920);
 --red:light-dark(#d1342f,#ff6b63);--redbg:light-dark(#ffe9e6,#3d1b17);--green:light-dark(#23874c,#5fd38f);--greenbg:light-dark(#e3f6ea,#163222)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.en,h1,h2,.big{font-family:"Baloo 2","Noto Sans TC",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--zh),system-ui,sans-serif;overflow-x:clip}
+.en,h1,h2,.big{font-family:"Baloo 2",var(--zh),system-ui,sans-serif}
 header{background:var(--honey);color:#2b1d0e;padding:18px max(5vw,16px) 22px;position:relative;overflow:hidden}
 header .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:16px}
 header svg.bee{width:72px;height:72px;flex:none}
@@ -70,7 +70,7 @@ label{font-size:15px;color:var(--soft)}
 /* play */
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .top .tag{font-weight:700}
-.listen{display:block;margin:10px auto 18px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--honey) 55%,#e59d00);box-shadow:0 8px 0 #b67a00,0 14px 30px rgba(120,80,0,.3);color:#2b1d0e;font:800 22px/1.1 "Baloo 2","Noto Sans TC",sans-serif}
+.listen{display:block;margin:10px auto 18px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--honey) 55%,#e59d00);box-shadow:0 8px 0 #b67a00,0 14px 30px rgba(120,80,0,.3);color:#2b1d0e;font:800 22px/1.1 "Baloo 2",var(--zh),sans-serif}
 .listen svg{width:56px;height:56px;display:block;margin:0 auto 6px}
 .listen:active{transform:translateY(5px);box-shadow:0 3px 0 #b67a00}
 @media(prefers-reduced-motion:no-preference){.listen.pulse{animation:p 1.2s ease-out 1}@keyframes p{0%{box-shadow:0 8px 0 #b67a00,0 0 0 0 rgba(255,194,61,.7)}100%{box-shadow:0 8px 0 #b67a00,0 0 0 30px rgba(255,194,61,0)}}}
@@ -118,7 +118,8 @@ td.w{font:800 20px/1.1 "Baloo 2",sans-serif}
 .book.soon{opacity:.6;filter:saturate(.5)}
 .book.soon .cover{background:repeating-linear-gradient(45deg,var(--bc),var(--bc) 10px,color-mix(in srgb,var(--bc) 80%,#fff) 10px,color-mix(in srgb,var(--bc) 80%,#fff) 20px)}
 .plank{height:18px;margin:18px -18px 0;background:light-dark(#8a5a2b,#3a230d);border-radius:0 0 20px 20px}
-.tro{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:center;background:#fff8e1;border:3px solid #2b1d0e;border-radius:18px;padding:4px 12px 6px;min-width:76px;color:#2b1d0e;box-shadow:0 4px 0 #2b1d0e}
+.zy{margin-left:auto}
+.tro{flex:none;display:flex;flex-direction:column;align-items:center;background:#fff8e1;border:3px solid #2b1d0e;border-radius:18px;padding:4px 12px 6px;min-width:76px;color:#2b1d0e;box-shadow:0 4px 0 #2b1d0e}
 .tro .cup{font-size:26px;line-height:1}.tro b{font:800 22px/1 "Baloo 2",sans-serif}.tro small{font-size:12px;font-weight:700}
 .tro:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1d0e}
 .next{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -156,9 +157,16 @@ td.w{font:800 20px/1.1 "Baloo 2",sans-serif}
 .v3 b{font-size:clamp(14px,3.9vw,22px)!important;line-height:1.15!important}
 .v3 small{font-size:12px;color:var(--soft)}.v3 b{font:800 22px/1.2 "Baloo 2",sans-serif}.v3 i{font-style:normal;color:var(--soft)}
 .vr{font-size:14px;color:var(--soft)}.vsp{margin-top:6px}
+html.bpmf{--zh:"Bpmf Huninn","Bpmf Iansui","Noto Sans TC",system-ui,sans-serif}
+@media(max-width:480px){header svg.bee,header .in>div>p{display:none}h1{font-size:26px}}
+html.bpmf body{line-height:1.7}
+.zy{flex:none;display:flex;flex-direction:column;align-items:center;background:#fff8e1;border:3px solid #2b1d0e;border-radius:18px;padding:4px 10px 6px;min-width:64px;color:#2b1d0e;box-shadow:0 4px 0 #2b1d0e;font-family:"Noto Sans TC",sans-serif}
+.zy b{font-size:17px;line-height:1.3;letter-spacing:1px}.zy small{font-size:12px;font-weight:700}
+.zy.on{background:#2b1d0e;color:#ffc23d}
+.zy:active,.tro:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1d0e}
 .hide{display:none!important}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{grid-template-columns:minmax(0,1fr)}.mode button{min-height:0}.listen{width:150px;height:150px}header svg.bee{width:54px;height:54px}
-table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--soft);font:400 13px "Noto Sans TC",sans-serif}}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--soft);font:400 13px var(--zh),sans-serif}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header>
@@ -166,7 +174,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="in">
 <svg class="bee" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="38" cy="30" rx="16" ry="20" fill="#fff" opacity=".9" transform="rotate(-25 38 30)"/><ellipse cx="62" cy="28" rx="16" ry="20" fill="#fff" opacity=".9" transform="rotate(25 62 28)"/><ellipse cx="50" cy="60" rx="30" ry="24" fill="#2b1d0e"/><path d="M33 42q17-8 34 0v10q-17-8-34 0zM24 58q26-10 52 0v10q-26-10-52 0z" fill="#ffc23d"/><circle cx="74" cy="54" r="12" fill="#2b1d0e"/><circle cx="78" cy="51" r="3" fill="#fff"/><path d="M70 61q5 4 10 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M20 64l-10 4 10 3z" fill="#2b1d0e"/></svg>
 <div><h1>Spelling Bee 練習場</h1><p>靜心二年級單字書櫃・Say, spell, say!</p></div>
-<button class="tro" id="troBtn" aria-label="我的獎盃"><span class="cup">🏆</span><b id="troN">0</b><small>獎盃</small></button>
+<button class="zy" id="zyBtn" aria-pressed="false" aria-label="注音開關"><b>ㄅㄆㄇ</b><small id="zyTxt">注音 關</small></button>
+<button class="tro" id="troBtn" style="margin-left:8px" aria-label="我的獎盃"><span class="cup">🏆</span><b id="troN">0</b><small>獎盃</small></button>
 </div>
 </header>
 
@@ -2440,7 +2449,7 @@ if(Q.kind==='contest'){const nb=ok>(S.best[B.id]||0);if(nb){S.best[B.id]=ok;save
 h=`<h2>連續拼對 ${ok} 個字</h2><p class="sub">${nb?'新紀錄！太厲害了！':'目前最佳紀錄：'+S.best[B.id]+' 個'}</p>`}
 else if(Q.kind==='pick')h=`<h2>選對 ${ok} / ${Q.res.length}</h2><p class="sub">${ok===Q.res.length?'全部選對！這一欄已經很熟悉了，接著挑戰拼字吧！':'選錯的字再玩一次選字，熟悉後再去拼字。'}</p>`;
 else h=`<h2>拼對 ${ok} / ${Q.res.length}</h2><p class="sub">${ok===Q.res.length?'全部答對，太棒了！':'拼錯的字已經放進錯字本，明天再複習一次。'}</p>`;
-if(wrong.length)h+=`<p style="font-weight:700;margin:12px 0 4px">要再練的字</p><p class="en" style="font-size:22px;margin:0">${wrong.map(x=>esc(x.w)+' <span style="font:400 15px Noto Sans TC,sans-serif">'+esc(x.m)+'</span>').join('<br>')}</p>`;
+if(wrong.length)h+=`<p style="font-weight:700;margin:12px 0 4px">要再練的字</p><p class="en" style="font-size:22px;margin:0">${wrong.map(x=>esc(x.w)+' <span style="font:400 15px var(--zh)">'+esc(x.m)+'</span>').join('<br>')}</p>`;
 if(Q.forgot.length)h+=`<p style="font-weight:700;margin:16px 0 4px;color:var(--red)">忘記先問例句的字</p><p class="en" style="font-size:22px;margin:0">${Q.forgot.map(esc).join('、')}</p><p class="sub">聽起來像別的字，就先問 sentence！</p>`;
 const k=Q.kind,l=Q.list,lb=Q.label,cl=Q.col;
 h+=`<div class="row mt" style="justify-content:center">${k==='pick'?`<button class="btn" id="toSpell">接著拼字：${esc(uname(cl))}</button><button class="btn ghost" id="again">再玩一次選字</button>`:'<button class="btn" id="again">再玩一次</button>'}<button class="btn ghost" id="home2">回首頁</button></div>`;
@@ -2465,6 +2474,13 @@ ws.map(x=>`<tr><td class="w">${esc(x.w)}</td><td>${esc(x.m)}</td><td>${esc(F[x.w
 $('tbl').innerHTML=h;
 }
 $('tbl').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s)});
+
+/* ================= 注音開關 ================= */
+function setZy(on){S.zy=!!on;save();document.documentElement.classList.toggle('bpmf',S.zy);
+if(S.zy&&!document.getElementById('bpmfFont'))['Bpmf+Huninn','Bpmf+Iansui'].forEach((f,i)=>{const l=document.createElement('link');if(!i)l.id='bpmfFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f+'&display=swap';document.head.appendChild(l)});
+$('zyBtn').classList.toggle('on',S.zy);$('zyBtn').setAttribute('aria-pressed',S.zy);$('zyTxt').textContent=S.zy?'注音 開':'注音 關'}
+$('zyBtn').onclick=()=>{setZy(!S.zy);toast(S.zy?'注音打開了，中文字旁邊會出現注音':'注音關掉了')};
+setZy(S.zy);
 
 /* ================= 動詞三態與三單 ================= */
 const IRR={be:['was/were','been'],eat:['ate','eaten'],ride:['rode','ridden'],wear:['wore','worn'],tear:['tore','torn'],take:['took','taken'],shut:['shut','shut'],swim:['swam','swum'],shine:['shone','shone'],meet:['met','met'],write:['wrote','written'],stand:['stood','stood'],throw:['threw','thrown'],weave:['wove','woven'],drink:['drank','drunk'],find:['found','found'],slide:['slid','slid'],win:['won','won'],see:['saw','seen'],fall:['fell','fallen'],read:['read','read'],sit:['sat','sat'],draw:['drew','drawn'],catch:['caught','caught'],hit:['hit','hit'],run:['ran','run'],sing:['sang','sung'],drive:['drove','driven'],go:['went','gone'],choose:['chose','chosen'],come:['came','come'],fly:['flew','flown'],get:['got','gotten'],give:['gave','given'],have:['had','had'],hold:['held','held'],know:['knew','known'],make:['made','made'],put:['put','put'],say:['said','said'],show:['showed','shown'],sleep:['slept','slept'],tell:['told','told'],do:['did','done'],mean:['meant','meant'],hurt:['hurt','hurt'],teach:['taught','taught'],bring:['brought','brought'],build:['built','built'],buy:['bought','bought'],grow:['grew','grown'],hide:['hid','hidden'],lose:['lost','lost'],send:['sent','sent'],think:['thought','thought'],feel:['felt','felt'],speak:['spoke','spoken'],swing:['swung','swung'],become:['became','become'],begin:['began','begun'],wake:['woke','woken'],understand:['understood','understood'],spill:['spilled','spilled'],feed:['fed','fed']};
