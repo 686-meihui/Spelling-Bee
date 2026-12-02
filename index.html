@@ -148,6 +148,14 @@ td.w{font:800 20px/1.1 "Baloo 2",sans-serif}
 .hand i{display:block;width:34px;height:8px;border-radius:4px;background:#e9c48a;position:relative}.hand i::after{content:"";position:absolute;right:-3px;top:-2px;width:12px;height:12px;border-radius:50%;background:#c8312c}
 .cel .box{border-color:var(--deep)}.cel .big{font-size:96px;line-height:1}
 @media(prefers-reduced-motion:no-preference){.cel.show .big{animation:pop .7s ease-out}@keyframes pop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}}
+.verb{margin:14px auto 0;max-width:520px;background:var(--card);border:2px dashed var(--deep);border-radius:16px;padding:12px 14px;text-align:center}
+.verb p{margin:6px 0}.vt{display:inline-block;background:var(--deep);color:light-dark(#fff,#2b1d0e);border-radius:999px;padding:2px 12px;font-size:14px}
+.v3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;margin-top:8px}
+.v3.s3{display:flex;justify-content:center}
+.v3 span{display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:6px 4px;word-break:keep-all}
+.v3 b{font-size:clamp(14px,3.9vw,22px)!important;line-height:1.15!important}
+.v3 small{font-size:12px;color:var(--soft)}.v3 b{font:800 22px/1.2 "Baloo 2",sans-serif}.v3 i{font-style:normal;color:var(--soft)}
+.vr{font-size:14px;color:var(--soft)}.vsp{margin-top:6px}
 .hide{display:none!important}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{grid-template-columns:minmax(0,1fr)}.mode button{min-height:0}.listen{width:150px;height:150px}header svg.bee{width:54px;height:54px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--soft);font:400 13px "Noto Sans TC",sans-serif}}
@@ -2398,6 +2406,7 @@ if(x.alt&&x.alt.length)h+=`<p style="margin:0 0 6px">也算對：<b class="en" s
 if(typed&&!ok)h+=`<p style="margin:0">${lbl}：<b class="en" style="font-size:20px">${esc(typed)}</b></p>`;
 h+=`<p style="margin:6px 0 0">${esc(x.m)}</p><p class="en" style="margin:4px 0 0;font-size:18px">${esc(x.s)}</p>`;
 if(f)h+=`<span class="note">易混淆！聽起來像 ${esc(f[1])}</span>`;
+h+=verbHtml(x.w);
 $('fb').className='fb '+(ok===null?'':ok?'ok':'no');$('fb').innerHTML=h;$('fb').classList.remove('hide');
 }
 function grade(ok,typed){
@@ -2456,6 +2465,54 @@ ws.map(x=>`<tr><td class="w">${esc(x.w)}</td><td>${esc(x.m)}</td><td>${esc(F[x.w
 $('tbl').innerHTML=h;
 }
 $('tbl').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s)});
+
+/* ================= 動詞三態與三單 ================= */
+const IRR={be:['was/were','been'],eat:['ate','eaten'],ride:['rode','ridden'],wear:['wore','worn'],tear:['tore','torn'],take:['took','taken'],shut:['shut','shut'],swim:['swam','swum'],shine:['shone','shone'],meet:['met','met'],write:['wrote','written'],stand:['stood','stood'],throw:['threw','thrown'],weave:['wove','woven'],drink:['drank','drunk'],find:['found','found'],slide:['slid','slid'],win:['won','won'],see:['saw','seen'],fall:['fell','fallen'],read:['read','read'],sit:['sat','sat'],draw:['drew','drawn'],catch:['caught','caught'],hit:['hit','hit'],run:['ran','run'],sing:['sang','sung'],drive:['drove','driven'],go:['went','gone'],choose:['chose','chosen'],come:['came','come'],fly:['flew','flown'],get:['got','gotten'],give:['gave','given'],have:['had','had'],hold:['held','held'],know:['knew','known'],make:['made','made'],put:['put','put'],say:['said','said'],show:['showed','shown'],sleep:['slept','slept'],tell:['told','told'],do:['did','done'],mean:['meant','meant'],hurt:['hurt','hurt'],teach:['taught','taught'],bring:['brought','brought'],build:['built','built'],buy:['bought','bought'],grow:['grew','grown'],hide:['hid','hidden'],lose:['lost','lost'],send:['sent','sent'],think:['thought','thought'],feel:['felt','felt'],speak:['spoke','spoken'],swing:['swung','swung'],become:['became','become'],begin:['began','begun'],wake:['woke','woken'],understand:['understood','understood'],spill:['spilled','spilled'],feed:['fed','fed']};
+const DBL=new Set(['rip','rob','tap','drag','brag','admit','plan','grin','whiz','hop','drop','stop','clap','skip','shop','chat','jog','nod','mop']);
+const MODAL={can:['can（能夠）的過去式是 could','He can swim.'],could:['could 是 can 的過去式，也可以用來客氣地問問題','Could you help me?'],must:['must（必須）沒有過去式，過去要說 had to','He must go to bed.'],shall:['shall 多用在 I / we，問「要不要…」','Shall we play?'],would:['would 是 will 的過去式，也用來客氣地說話','Would you like some tea?'],might:['might（可能）','It might rain.'],"would like":['would like ＝ want 的客氣說法，後面接名詞或 to＋原形動詞','She would like to dance.']};
+/* 書裡的字 → [原形, 這個字是哪一種形] */
+const VB={};
+`rip rob ask spy tap win drag fall own brag hunt camp kiss melt rest pull spill mock shut swim wait add climb doze boost shine open meet guide shove admit scowl throw munch weave drink roast offer argue frown close crash slide sneeze sparkle pounce gasp scrape praise mope discuss whisper swallow splash fiddle reassemble blame smirk scribble satisfy practice bellow remember persuade wander outstretch recognize snore
+wear love count learn listen look pick:up play point read sit spell tick understand write answer color bounce catch draw enjoy hit jump kick paint ride run sing talk walk smile drive go start stop choose clap come complete cross eat find fly get give have hold know like live make put say see show sleep stand tell try want wave do be end
+invite mean cough cry help hurt shout teach text dance laugh skate skip travel cook bring build buy call carry change drop feed fix grow hide hop lose move need sail send take think wash
+feel taste brush agree believe wish follow repeat search speak study fetch swing comb become begin work worry ski`.split(/\s+/).forEach(w=>{w=w.replace(':',' ');VB[w]=[w,'']});
+Object.assign(VB,{'look at':['look at',''],'pick up':['pick up',''],'take a photo':['take a photo',''],'go to bed':['go to bed',''],'go to sleep':['go to sleep',''],'dress up':['dress up',''],'get dressed':['get dressed',''],'get undressed':['get undressed',''],'put on':['put on',''],'take off':['take off',''],'go shopping':['go shopping',''],'get up':['get up',''],'get off':['get off',''],'get on':['get on',''],'look for':['look for',''],'wake up':['wake up',''],'turn off':['turn off',''],'turn on':['turn on',''],'have to':['have to',''],'be called':['be called',''],
+ate:['eat','past'],rode:['ride','past'],worn:['wear','pp'],tore:['tear','past'],took:['take','past'],wrote:['write','past'],stood:['stand','past'],found:['find','past'],saw:['see','past'],grinned:['grin','past'],planned:['plan','past'],elected:['elect','past'],invited:['invite','past'],located:['locate','past'],whizzed:['whiz','past'],prohibited:['prohibit','pp'],shook:['shake','past'],
+screams:['scream','3s'],belongs:['belong','3s'],scurries:['scurry','3s'],brewing:['brew','ing'],tumbling:['tumble','ing'],clanking:['clank','ing'],tinkering:['tinker','ing']});
+IRR.shake=['shook','shaken'];
+const isCons=c=>c&&!'aeiou'.includes(c);
+function vForms(base){
+const parts=base.split(' '),h=parts[0],rest=parts.slice(1).join(' '),R=s=>rest?s+' '+rest:s;
+if(h==='be')return{b:base,s:R('is'),p:R('was / were'),pp:R('been'),sr:'不規則',pr:'不規則動詞，要背起來！'};
+if(h==='have'&&rest==='to')return{b:base,s:'has to',p:'had to',pp:'had to',sr:'不規則',pr:'不規則動詞，要背起來！'};
+let s,sr;
+if(h==='have'){s='has';sr='不規則'}else if(h==='do'||h==='go'){s=h+'es';sr='字尾是 o，加 es'}
+else if(/(s|sh|ch|x|z)$/.test(h)){s=h+(h==='whiz'?'zes':'es');sr='字尾是 s、sh、ch、x、z，加 es'}
+else if(h.endsWith('y')&&isCons(h[h.length-2])){s=h.slice(0,-1)+'ies';sr='子音＋y，去 y 加 ies'}
+else{s=h+'s';sr='直接加 s'}
+let p,pp,pr;
+if(IRR[h]){[p,pp]=IRR[h];pr=h==='spill'?'規則變化（英式也可以寫 spilt）':h==='get'?'不規則動詞，要背起來！（gotten 是美式，英式用 got）':'不規則動詞，要背起來！'}
+else if(h.endsWith('e')){p=pp=h+'d';pr='字尾是 e，直接加 d'}
+else if(h.endsWith('y')&&isCons(h[h.length-2])){p=pp=h.slice(0,-1)+'ied';pr='子音＋y，去 y 加 ied'}
+else if(DBL.has(h)){p=pp=h+h.slice(-1)+'ed';pr='短母音＋一個子音結尾，重複字尾再加 ed'}
+else if(h==='ski'){p=pp='skied';pr='直接加 ed'}
+else{p=pp=h+'ed';pr='直接加 ed'}
+return{b:base,s:R(s),p:R(p),pp:R(pp),sr,pr}}
+function verbInfo(w){const k=w.toLowerCase();
+if(MODAL[k])return{modal:MODAL[k]};
+const v=VB[k];if(!v)return null;return Object.assign(vForms(v[0]),{form:v[1],w})}
+function verbHtml(w){const v=verbInfo(w);if(!v)return'';
+if(v.modal)return `<div class="verb"><b class="vt">助動詞</b><p>${esc(v.modal[0])}</p><p>助動詞沒有三單變化，he / she / it 也一樣，後面要接<b>原形動詞</b>：<span class="en">${esc(v.modal[1])}</span></p><button class="sp vsp" data-v="${esc(v.modal[1])}">聽例句</button></div>`;
+const lab={past:'過去式',pp:'過去分詞',s3:'三單',['3s']:'三單（he / she / it 用的形）',ing:'-ing 形（正在做）'}[v.form];
+const top=v.form?`<p><b class="en">${esc(v.w)}</b> 是 <b class="en">${esc(v.b)}</b> 的${lab}喔！</p>`:'';
+const same=v.p===v.pp;
+return `<div class="verb"><b class="vt">動詞</b>${top}
+<div class="v3"><span><small>原形</small><b>${esc(v.b)}</b></span><i>→</i><span><small>過去式</small><b>${esc(v.p)}</b></span><i>→</i><span><small>過去分詞</small><b>${esc(v.pp)}</b></span></div>
+<p class="vr">${esc(v.pr)}${same&&!/不規則/.test(v.pr)?'（過去式和過去分詞一樣）':''}</p>
+<div class="v3 s3"><span><small>三單 he / she / it</small><b>${esc(v.s)}</b></span></div>
+<p class="vr">${esc(v.sr)}：<span class="en">He ${esc(v.s)}.</span></p>
+<button class="sp vsp" data-v="${esc([v.b,v.p.replace(' / ',', '),v.pp].join(', ')+'. He '+v.s+'.')}">聽三態</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.vsp');if(b)speak(b.dataset.v)});
 
 /* ================= 鼓勵的話・獎盃・學習歷程 ================= */
 const TRO_EVERY=5,GAME_MIN=5,MIN_Q=10;
