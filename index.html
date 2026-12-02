@@ -241,6 +241,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <label>題型<select id="hType"><option value="pick">看圖和中文，選出正確拼法（不需要聲音）</option><option value="spell">聽發音拼字（平板要有聲音或耳機）</option></select></label>
 <label>攻頂要答對幾題<select id="hN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
 <label>比賽時間<select id="hTime"><option value="3">3 分鐘</option><option value="5" selected>5 分鐘</option><option value="8">8 分鐘</option><option value="10">10 分鐘</option></select></label>
+<label>易混淆字提醒<select id="hRemind"><option value="1">開：沒先問例句會被擋下來</option><option value="0">關：像正式比賽，不給提示</option></select></label>
 <label>答錯時<select id="hWrong"><option value="stay">停在原地</option><option value="back">往下滑一步</option></select></label>
 </div>
 <p class="sub mt" style="margin-bottom:6px">出題單元（可以複選）</p><div class="units" id="hUnits"></div>
@@ -277,7 +278,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="jtop"><span id="jAlt"></span><div class="jbar"><i id="jBarI"></i></div><span class="timer" id="jTimer">5:00</span></div>
 <div class="card center">
 <div class="pic" id="jPic"></div><p class="pm" id="jMean"></p><p class="en hide" id="jQ" style="font-size:20px;margin:-8px 0 12px"></p>
-<button class="sp" id="jSpeak" style="font-size:16px;padding:8px 18px;margin-bottom:12px">聽發音</button>
+<div class="asks" id="jAsks" style="margin-bottom:12px">
+<button class="ask" id="jRep"><span class="en">Repeat</span>再唸一次</button>
+<button class="ask" id="jSen"><span class="en">Sentence</span>用在句子裡</button>
+<button class="ask" id="jDef"><span class="en">Define</span>是什麼意思</button></div>
 <div class="opts" id="jOpts"></div>
 <div id="jSpell" class="hide"><input class="spell" id="jInp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="在這裡拼字"><div class="row mt" style="justify-content:center"><button class="btn" id="jSub">送出</button></div></div>
 <p id="jFb" style="font-size:22px;font-weight:700;min-height:32px;margin:12px 0 0"></p>
@@ -2773,16 +2777,17 @@ if(d.t==='join'){const id=String(d.id||'').slice(0,40),name=String(d.name||'同�
 let k=H.kids[id];if(!k)k=H.kids[id]={id,step:0,ok:0,wr:0,top:0};Object.assign(k,{name,av,conn,on:true});
 send(k,{t:'hi',name,av});if(H.phase==='race')send(k,startMsg(k));renderKids();renderRace();return}
 const k=Object.values(H.kids).find(x=>x.conn===conn);if(!k||H.phase!=='race')return;
-if(d.t==='ans'){if(k.top)return;if(d.ok){k.ok++;k.step++}else{k.wr++;if(H.cfg.wrong==='back')k.step=Math.max(0,k.step-1)}
+if(d.t==='ask'){const L={rep:'再唸一次',sen:'造句',def:'中文意思'}[d.k];if(L){k.ask={l:L,t:Date.now()};renderRace();setTimeout(renderRace,2600)}return}
+if(d.t==='ans'){if(k.top)return;k.ask=null;if(d.ok){k.ok++;k.step++}else{k.wr++;if(H.cfg.wrong==='back')k.step=Math.max(0,k.step-1)}
 if(k.step>=H.cfg.n&&!k.top){k.step=H.cfg.n;k.top=Date.now();const place=Object.values(H.kids).filter(x=>x.top).length;k.place=place;send(k,{t:'top',place});summitShow(k,place)}
 send(k,{t:'step',step:k.step});renderRace();if(Object.values(H.kids).every(x=>x.top||!x.on))setTimeout(hostEnd,2500)}}
 function renderKids(){const ks=Object.values(H?.kids||{});$('hCount').textContent=ks.filter(k=>k.on).length;
 $('hKids').innerHTML=ks.length?ks.map(k=>`<div class="kid${k.on?'':' off'}"><span>${esc(k.av)}</span>${esc(k.name)}</div>`).join(''):'<p class="sub">還沒有人加入，等等同學喔。</p>'}
-function startMsg(k){return{t:'start',bi:H.cfg.bi,words:H.cfg.words,type:H.cfg.type,n:H.cfg.n,wrong:H.cfg.wrong,left:H.end-Date.now(),step:k.step,top:k.top?k.place:0}}
+function startMsg(k){return{t:'start',bi:H.cfg.bi,words:H.cfg.words,type:H.cfg.type,remind:H.cfg.remind,n:H.cfg.n,wrong:H.cfg.wrong,left:H.end-Date.now(),step:k.step,top:k.top?k.place:0}}
 $('hStart').onclick=()=>{const bi=+$('hBook').value,b=BOOKS[bi];const us=[...$('hUnits').querySelectorAll('input:checked')].map(i=>+i.value);
 if(!us.length){toast('請至少選一個單元');return}if(!Object.values(H.kids).some(k=>k.on)){toast('還沒有同學加入喔');return}
 const words=shuffle(b.words.filter(x=>us.includes(x.c))).map(x=>x.w);
-H.cfg={bi,words,type:$('hType').value,n:+$('hN').value,wrong:$('hWrong').value,min:+$('hTime').value,title:`${b.title}・${us.length===1?b.units[us[0]-1]:us.length+' 個單元'}`};
+H.cfg={bi,words,type:$('hType').value,remind:$('hRemind').value==='1',n:+$('hN').value,wrong:$('hWrong').value,min:+$('hTime').value,title:`${b.title}・${us.length===1?b.units[us[0]-1]:us.length+' 個單元'}`};
 for(const k of Object.values(H.kids))Object.assign(k,{step:0,ok:0,wr:0,top:0,place:0});
 H.phase='race';$('hLobby').classList.add('hide');$('hRace').classList.remove('hide');enter('cHost',true);drawMountain();
 let c=3;const el=$('hCount3');el.textContent=c;el.classList.add('show');beep(true);
@@ -2823,7 +2828,8 @@ function renderRace(){if(!H||H.phase!=='race'||!$('trail'))return;const p=$('tra
 const g=$('climbers');const byStep={};ks.forEach(k=>(byStep[k.step]=byStep[k.step]||[]).push(k));
 for(const k of ks){let el=g.querySelector(`[data-id="${CSS.escape(k.id)}"]`);
 if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','climber');el.dataset.id=k.id;
-el.innerHTML='<circle r="34" fill="#fff" stroke="#2b1d0e" stroke-width="4"/><text class="av" y="14" font-size="40" text-anchor="middle"></text><rect class="nb" x="-50" y="40" width="100" height="30" rx="15" fill="#2b1d0e"/><text class="nm" y="62" font-size="20" font-weight="700" fill="#fff" text-anchor="middle"></text>';g.appendChild(el)}
+el.innerHTML='<circle r="34" fill="#fff" stroke="#2b1d0e" stroke-width="4"/><text class="av" y="14" font-size="40" text-anchor="middle"></text><rect class="nb" x="-50" y="40" width="100" height="30" rx="15" fill="#2b1d0e"/><text class="nm" y="62" font-size="20" font-weight="700" fill="#fff" text-anchor="middle"></text><g class="bub" style="display:none"><rect x="-62" y="-92" width="124" height="40" rx="20" fill="#fff" stroke="#e8735a" stroke-width="3"/><path d="M-8,-53 L0,-40 L8,-53Z" fill="#fff" stroke="#e8735a" stroke-width="3"/><rect x="-10" y="-56" width="20" height="6" fill="#fff"/><text class="bt" y="-64" font-size="20" font-weight="700" fill="#c2412a" text-anchor="middle"></text></g>';g.appendChild(el)}
+const on=k.ask&&Date.now()-k.ask.t<2500;el.querySelector('.bub').style.display=on?'':'none';if(on)el.querySelector('.bt').textContent='問：'+k.ask.l;
 el.querySelector('.av').textContent=k.av;el.querySelector('.nm').textContent=k.name;el.style.opacity=k.on?1:.4;
 const grp=byStep[k.step],j=grp.indexOf(k),q=p.getPointAtLength(L*Math.min(k.step,n)/n);
 const dx=(j-(grp.length-1)/2)*(k.step>=n?84:76),dy=k.step===0?0:-30;el.style.transform=`translate(${q.x+dx}px,${q.y+dy}px)`;el.querySelector('circle').setAttribute('fill',k.top?'#ffd95a':'#fff')}
@@ -2861,21 +2867,26 @@ $('jEndP').textContent=d.step>=d.n?'你成功攻頂了，太厲害了！':`你�
 else if(d.t==='lobby'){clearInterval(J.tick);for(const id of['jPlay','jEnd'])$(id).classList.add('hide');$('jWait').classList.remove('hide');$('jWaitTxt').textContent='老師準備下一場了，看大螢幕喔！'}}
 function jTop(place){clearInterval(J.tick);$('jPlay').classList.add('hide');$('jEnd').classList.remove('hide');$('jEndBig').textContent='🏆';$('jEndH').textContent=`攻頂成功！你是第 ${place} 個！`;$('jEndP').textContent='看看大螢幕，幫還在爬的同學加油！';beep(true);setTimeout(()=>beep(true),300)}
 function jBar(){const n=J.cfg.n;$('jAlt').textContent=`第 ${J.step} / ${n} 步`;$('jBarI').style.width=(J.step/n*100)+'%'}
-function jNext(){const c=J.cfg,x=byW[c.words[J.i%c.words.length]];J.i++;J.x=x;J.busy=false;$('jFb').textContent='';
-$('jPic').textContent=pic(x);$('jPic').classList.toggle('hide',!pic(x));$('jMean').textContent=x.m;
-$('jQ').textContent=x.q?x.q.replace(/___/g,'＿＿＿'):'';$('jQ').classList.toggle('hide',!x.q||c.type==='spell');
-const pk=c.type==='pick';$('jOpts').classList.toggle('hide',!pk);$('jSpell').classList.toggle('hide',pk);
+function jNext(){const c=J.cfg,x=byW[c.words[J.i%c.words.length]];J.i++;J.x=x;J.busy=false;J.asked=false;$('jFb').textContent='';
+const pk=c.type==='pick';for(const id of['jRep','jSen','jDef'])$(id).classList.remove('used');$('jDef').classList.toggle('hide',pk);
+$('jAsks').style.gridTemplateColumns=pk?'repeat(2,minmax(0,1fr))':'';
+$('jPic').textContent=pic(x);$('jPic').classList.toggle('hide',!pic(x)||!pk);$('jMean').textContent=x.m;$('jMean').classList.toggle('hide',!pk);
+$('jQ').textContent=x.q?x.q.replace(/___/g,'＿＿＿'):'';$('jQ').classList.toggle('hide',!x.q||!pk);$('jOpts').classList.toggle('hide',!pk);$('jSpell').classList.toggle('hide',pk);
 if(pk)$('jOpts').innerHTML=options(x).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('');
 else{$('jInp').value='';$('jInp').disabled=false;speak(x.w);setTimeout(()=>$('jInp').focus(),50)}}
-$('jSpeak').onclick=()=>J.x&&speak(J.x.w);
+const jAsk=k=>{try{J.conn&&J.conn.send({t:'ask',k})}catch(e){}};
+$('jRep').onclick=()=>{if(!J.x)return;speak(J.x.w);$('jRep').classList.add('used');jAsk('rep')};
+$('jSen').onclick=()=>{if(!J.x)return;J.asked=true;speak(J.x.s);$('jSen').classList.add('used');jAsk('sen');if(/先按/.test($('jFb').textContent))$('jFb').textContent=''};
+$('jDef').onclick=()=>{if(!J.x)return;$('jMean').classList.remove('hide');if(pic(J.x))$('jPic').classList.remove('hide');$('jDef').classList.add('used');jAsk('def')};
+const jGuard=()=>{if(J.cfg.remind&&F[J.x.w]&&!J.asked){$('jFb').innerHTML='<span style="color:var(--red)">等一下！這個字聽起來像別的字，先按「Sentence」問老師！</span>';beep(false);return false}return true};
 function jAns(ok,btn){if(J.busy)return;J.busy=true;const x=J.x;
 if(btn)for(const o of $('jOpts').children){if(o.dataset.o===x.w)o.classList.add('right');else if(o===btn)o.classList.add('wrong');o.disabled=true}
 $('jInp').disabled=true;beep(ok);$('jFb').innerHTML=ok?`<span style="color:var(--green)">${esc(pickOne(['答對了！往上爬！','好厲害！','Great!','繼續衝！']))}</span>`:`<span style="color:var(--red)">正確是 ${esc(x.w)}${J.cfg.wrong==='back'?'，往下滑一步':''}</span>`;
 try{J.conn&&J.conn.send({t:'ans',ok})}catch(e){}
 if(ok)J.step++;else if(J.cfg.wrong==='back')J.step=Math.max(0,J.step-1);J.step=Math.min(J.step,J.cfg.n);jBar();
 setTimeout(()=>{if(!$('jPlay').classList.contains('hide'))jNext()},ok?700:1600)}
-$('jOpts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)jAns(b.dataset.o===J.x.w,b)});
-const jSubmit=()=>{const v=$('jInp').value.trim();if(!v)return;jAns([J.x.w].concat(J.x.alt||[]).some(a=>norm(a)===norm(v)),null)};
+$('jOpts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b&&!J.busy&&jGuard())jAns(b.dataset.o===J.x.w,b)});
+const jSubmit=()=>{const v=$('jInp').value.trim();if(!v||J.busy||!jGuard())return;jAns([J.x.w].concat(J.x.alt||[]).some(a=>norm(a)===norm(v)),null)};
 $('jSub').onclick=jSubmit;$('jInp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jSubmit()}});
 
 /* 入口 */
