@@ -40,11 +40,15 @@ h2{font-size:24px;margin:0 0 6px;line-height:1.1}
 .cb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .cb button{border-radius:12px;min-height:44px;font-weight:700;font-size:15px;background:var(--card);border:2px solid var(--line)}
 .cb .b1{background:light-dark(#e6f1ff,#18283d);border-color:light-dark(#9cc3f0,#35567d)}
+.cb.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cb .b3{background:light-dark(#e3f6ea,#163222);border-color:light-dark(#8fd0a6,#2c6a45)}
 .cb .b2{background:var(--honey);color:#2b1d0e;border-color:#e0a300}
 .pic{font-size:92px;text-align:center;line-height:1.1;min-height:20px}
 .pm{text-align:center;font-size:26px;font-weight:700;margin:4px 0 16px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opt{background:var(--bg);border:3px solid var(--line);border-radius:18px;min-height:68px;font:800 clamp(22px,6vw,28px)/1.1 "Baloo 2",sans-serif;padding:8px;overflow-wrap:anywhere}
+.en.csent{display:block;font-size:clamp(22px,5.5vw,30px)!important;line-height:1.35;font-weight:700;margin:0 0 12px!important}
+.pm.csent{font-size:clamp(22px,5.5vw,30px);line-height:1.35;font-weight:700;margin:6px 0 10px}
 .opt.right{border-color:var(--green);background:var(--greenbg)}.opt.wrong{border-color:var(--red);background:var(--redbg)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -238,7 +242,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="card"><h2>比賽設定</h2>
 <div class="form">
 <label>單字書<select id="hBook"></select></label>
-<label>題型<select id="hType"><option value="pick">看圖和中文，選出正確拼法（不需要聲音）</option><option value="spell">聽發音拼字（平板要有聲音或耳機）</option></select></label>
+<label>題型<select id="hType"><option value="pick">看圖和中文，選出正確拼法（不需要聲音）</option><option value="spell">聽發音拼字（平板要有聲音或耳機）</option><option value="cloze">看句子選單字（Words to Know 三冊）</option></select></label>
 <label>攻頂要答對幾題<select id="hN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
 <label>比賽時間<select id="hTime"><option value="3">3 分鐘</option><option value="5" selected>5 分鐘</option><option value="8">8 分鐘</option><option value="10">10 分鐘</option></select></label>
 <label>易混淆字提醒<select id="hRemind"><option value="1">開：沒先問例句會被擋下來</option><option value="0">關：像正式比賽，不給提示</option></select></label>
@@ -278,6 +282,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="jtop"><span id="jAlt"></span><div class="jbar"><i id="jBarI"></i></div><span class="timer" id="jTimer">5:00</span></div>
 <div class="card center">
 <div class="pic" id="jPic"></div><p class="pm" id="jMean"></p><p class="en hide" id="jQ" style="font-size:20px;margin:-8px 0 12px"></p>
+<div class="row hide" id="jHearRow" style="justify-content:center;margin-bottom:12px"><button class="sp" id="jHearS" style="font-size:16px;padding:8px 16px">聽句子</button><button class="sp" id="jHearO" style="font-size:16px;padding:8px 16px">聽選項</button></div>
 <div class="asks" id="jAsks" style="margin-bottom:12px">
 <button class="ask" id="jRep"><span class="en">Repeat</span>再唸一次</button>
 <button class="ask" id="jSen"><span class="en">Sentence</span>用在句子裡</button>
@@ -339,7 +344,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <div class="card mt">
 <h2>單字練習</h2>
-<p class="sub">照紙本單字表分成 12 關。每一關先玩「① 選字」：聽單字、看圖片和中文，選出正確拼法；熟悉後再挑戰「② 拼字」。拼字連續拼對 3 次就算掌握。</p>
+<p class="sub" id="colsHelp"></p>
 <div class="cols" id="cols"></div>
 </div>
 
@@ -364,8 +369,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section id="play" class="hide">
 <div class="top"><span class="tag" id="pLabel"></span><span id="pProg"></span><button class="btn ghost" id="quit" style="min-height:44px;padding:6px 16px;font-size:16px">回首頁</button></div>
 <div class="card">
-<button class="listen" id="listen" aria-label="聽單字"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>聽單字</button>
-<div id="pick" class="hide"><div class="pic" id="pPic"></div><p class="pm" id="pMean"></p><p class="center en hide" id="pQ" style="font-size:20px;margin:-8px 0 14px"></p><p class="center sub" style="margin-top:-8px">聽一聽，哪一個是正確的拼法？</p><div class="opts" id="opts"></div></div>
+<button class="listen" id="listen" aria-label="聽"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>聽單字</button>
+<div id="pick" class="hide"><div class="pic" id="pPic"></div><p class="pm" id="pMean"></p><p class="center en hide" id="pQ" style="font-size:20px;margin:-8px 0 14px"></p><p class="center sub" id="pSub" style="margin-top:-8px">聽一聽，哪一個是正確的拼法？</p><div class="row hide" id="pHearRow" style="justify-content:center;margin:-4px 0 12px"><button class="sp" id="pHearS" style="font-size:16px;padding:8px 16px">聽句子</button><button class="sp" id="pHearO" style="font-size:16px;padding:8px 16px">聽選項</button></div><div class="opts" id="opts"></div></div>
 <div class="asks" id="asks">
 <button class="ask" id="aRep"><span class="en">Repeat</span>再唸一次</button>
 <button class="ask" id="aSen"><span class="en">Sentence</span>用在句子裡</button>
@@ -731,7 +736,7 @@ double|兩倍的/雙重的|I need a double portion of fries.|✌️||I need a __
 fantastic|極好的|That was a fantastic movie.|🤩||That was a ___ movie.
 fun|有趣的|We had a lot of fun at the party.|🎢||We had a lot of ___ at the party.
 funny|好笑的|The joke was so funny.|😂||The joke was so ___.
-good|好的|She is a good student.|👍||She is a ___tudent.
+good|好的|She is a good student.|👍||She is a ___ student.
 great|很棒的|We had a great time.|🌟||We had a ___ time.
 happy|快樂的|She is happy because she got a new toy.|😄||She is ___ because she got a new toy.
 long|長的|The queue was very long.|📏||The queue was very ___.
@@ -751,9 +756,9 @@ young|年輕的|He is a young artist.|👶||He is a ___ artist.
 animal|動物|Dogs and cats are my favorite animal s.|🐾||Dogs and cats are my favorite ___.
 bat|蝙蝠/球棒|A bat hangs upside down when it sleeps.|🦇||A ___ hangs upside down when it sleeps.
 bear|熊|The grizzly bear lives in the forest.|🐻||The grizzly ___ lives in the forest.
-bee|蜜蜂|A bee stings when it feels threatened.|🐝||A ___tings when it feels threatened.
+bee|蜜蜂|A bee stings when it feels threatened.|🐝||A ___ stings when it feels threatened.
 bird|鳥|The bird is singing in the tree.|🐦||The ___ is singing in the tree.
-cat|貓|My cat sleeps all day.|🐱||My ___leeps all day.
+cat|貓|My cat sleeps all day.|🐱||My ___ sleeps all day.
 chicken|雞|We had chicken and rice for dinner.|🐔||We had ___ and rice for dinner.
 cow|牛|The cow gives us milk.|🐮||The ___ gives us milk.
 crocodile|鱷魚|Be careful of the crocodile s in the river.|🐊||Be careful of the ___ in the river.
@@ -765,7 +770,7 @@ fish|魚|We caught a large fish in the lake.|🐟||We caught a large ___ in the 
 frog|青蛙|The frog jumped into the water.|🐸||The ___ jumped into the water.
 giraffe|長頸鹿|A giraffe has a very long neck.|🦒||A ___ has a very long neck.
 goat|山羊|The goat eats grass on the hill.|🐐||The ___ eats grass on the hill.
-hippo|河馬|A hippo spends most of its time in the water.|🦛||A ___pends most of its time in the water.
+hippo|河馬|A hippo spends most of its time in the water.|🦛||A ___ spends most of its time in the water.
 horse|馬|She rode a horse on the farm.|🐴||She rode a ___ on the farm.
 jellyfish|水母|The jellyfish can sting swimmers.|🪼||The ___ can sting swimmers.
 lizard|蜥蜴|The lizard crawled up the wall.|🦎||The ___ crawled up the wall.
@@ -775,7 +780,7 @@ pet|寵物|Do you have a pet?|🐕||Do you have a ___?
 polar bear|北極熊|The polar bear lives in the cold Arctic.|🐻‍❄️||The ___ lives in the cold Arctic.
 sheep|綿羊|The sheep provides wool for warm clothes.|🐑||The ___ provides wool for warm clothes.
 shell|貝殼|I picked up a shell on the beach.|🐚||I picked up a ___ on the beach.
-snake|蛇|The snake slid through the grass.|🐍||The ___lid through the grass.
+snake|蛇|The snake slid through the grass.|🐍||The ___ slid through the grass.
 spider|蜘蛛|A spider has eight legs.|🕷️||A ___ has eight legs.
 tail|尾巴|The dog wagged its tail happily.|🐒||The dog wagged its ___ happily.
 tiger|老虎|The tiger is a big, striped cat.|🐯||The ___ is a big, striped cat.
@@ -928,7 +933,7 @@ or|或者|Do you want tea or coffee?|||Do you want tea ___ coffee?
 really|真的/非常|I am really happy to see you.|||I am ___ happy to see you.
 so|所以|It was cold, so I wore a coat.|||It was cold, ___ I wore a coat.
 some|一些|Would you like some water?|||Would you like ___ water?
-the|這/那個 (定冠詞)|The sun is shining.|||___un is shining.
+the|這/那個 (定冠詞)|The sun is shining.|||___ sun is shining.
 then|然後|First we eat, then we talk.|||First we eat, ___ we talk.
 to|到/向 (介係詞)|I am going to the store.|||I am going ___ the store.
 too|也/太|This shirt is too big.|➕||This shirt is ___ big.
@@ -1091,7 +1096,7 @@ catch|抓住|Catch the ball!|🤾||___ the ball!
 doll|玩偶/洋娃娃|The little girl is playing with her doll.|🪆||The little girl is playing with her ___.
 draw|畫圖|She likes to draw flowers.|✏️||She likes to ___ flowers.
 drawing|圖畫|Look at this beautiful drawing.|🖼️||Look at this beautiful ___.
-enjoy|享受|I enjoy spending time with you.|😊||I ___pending time with you.
+enjoy|享受|I enjoy spending time with you.|😊||I ___ spending time with you.
 favorite|最喜歡的（英式：favourite）|What is your favorite food?|💖|favourite|What is your ___ food?
 fishing|釣魚|We went fishing at the river.|🎣||We went ___ at the river.
 game|遊戲|Let's play a computer game.|🎮||Let's play a computer ___.
@@ -1183,7 +1188,7 @@ afternoon|下午|Let's go to the park this afternoon.|🌤️||Let's go to the p
 birthday|生日|Happy birthday!|🎂||Happy ___!
 day|白天/一天|What a beautiful day.|🌞||What a beautiful ___.
 dinner|晚餐|What are we having for dinner?|🍽️||What are we having for ___?
-end|結束/末端|The movie will end soon.|🏁||The movie will ___oon.
+end|結束/末端|The movie will end soon.|🏁||The movie will ___ soon.
 evening|傍晚/晚上|Good evening!|🌆||Good ___!
 lunch|午餐|I eat lunch at noon.|🍱||I eat ___ at noon.
 morning|早上|I wake up in the morning.|🌅||I wake up in the ___.
@@ -1200,7 +1205,7 @@ truck|卡車（英式：lorry）|The truck delivered the packages.|🚚|lorry|Th
 motorbike|摩托車|He rides a motorbike to college.|🏍️||He rides a ___ to college.
 plane|飛機|We traveled by plane.|✈️||We traveled by ___.
 right|右轉|Turn right at the corner.|➡️||Turn ___ at the corner.
-ship|船/艦|A large ship sailed away.|🚢||A large ___ailed away.
+ship|船/艦|A large ship sailed away.|🚢||A large ___ sailed away.
 start|開始|Let's start the meeting now.|🏁||Let's ___ the meeting now.
 stop|停止|Please stop talking.|🛑||Please ___ talking.
 train|火車|I took the train to the city.|🚆||I took the ___ to the city.
@@ -1271,7 +1276,7 @@ excitingly|興奮地|The children shouted excitingly.|||The children shouted ___
 fair|公平的 (形容詞)|It's not fair to blame her.|⚖️||It's not ___ to blame her.
 fine|好的/沒事的 (形容詞/副詞)|I'm fine, thank you.|👌||I'm ___, thank you.
 frightened|受驚嚇的 (形容詞)|The sudden noise made her feel frightened.|😱||The sudden noise made her feel ___.
-loudly|大聲地|Please speak loudly so I can hear.|📢||Please speak ___o I can hear.
+loudly|大聲地|Please speak loudly so I can hear.|📢||Please speak ___ so I can hear.
 never|從不|I never eat meat.|🚫||I ___ eat meat.
 only|只有/僅僅|I have only one sister.|☝️||I have ___ one sister.
 quickly|快速地|Finish your work quickly.|⚡||Finish your work ___.
@@ -1328,7 +1333,7 @@ age|年齡|What is your age?|🎂||What is your ___?
 aunt|姑/姨/伯/嬸母|My aunt lives in Canada.|👩||My ___ lives in Canada.
 beard|鬍子|He has a long white beard.|🧔||He has a long white ___.
 blond|金色的 (頭髮)（女生常寫 blonde）|She has blond hair.|👱|blonde|She has ___ hair.
-clever|聰明的|The clever student solved the problem.|🧠||The ___tudent solved the problem.
+clever|聰明的|The clever student solved the problem.|🧠||The ___ student solved the problem.
 dangerous|危險的|The road is dangerous at night.|☠️||The road is ___ at night.
 daughter|女兒|They have one daughter and one son.|👧||They have one ___ and one son.
 fat|胖的|The fat cat sleeps a lot.|🐷||The ___ cat sleeps a lot.
@@ -1379,23 +1384,23 @@ terrible|糟糕的/可怕的|I had a terrible day at work.|😫||I had a ___ day
 tired|疲倦的|I am tired and need to sleep.|😴||I am ___ and need to sleep.
 toothache|牙痛|I have a toothache and need to see a dentist.|🦷||I have a ___ and need to see a dentist.
 weak|虛弱的|After the flu, I felt very weak.|😩||After the flu, I felt very ___.
-well|健康的|I hope you get well soon.|💪||I hope you get ___oon.
+well|健康的|I hope you get well soon.|💪||I hope you get ___ soon.
 # Miscellaneous 常用小字 1
 all|所有的|I ate all the cookies.|💯||I ate ___ the cookies.
 along|沿著|We walked along the beach.|||We walked ___ the beach.
 another|另一個|Can I have another piece of cake?|➕||Can I have ___ piece of cake?
 any|任何|Do you have any questions?|||Do you have ___ questions?
 app|應用程式|I downloaded a new app.|📱||I downloaded a new ___.
-at|在 (介係詞)|She is at at the park.|||She is ___ at the park.
+at|在 (介係詞)|She is at the park.|||She is ___ the park.
 because|因為|I'm happy because it's Friday.|💡||I'm happy ___ it's Friday.
 both|兩者都|Both my parents are teachers.|✌️||___ my parents are teachers.
-by|藉由/在...旁邊|The book was written by by a famous author.|||The book was written ___ by a famous author.
+by|藉由/在...旁邊|The book was written by a famous author.|||The book was written ___ a famous author.
 center|中心（英式：centre）|The meeting will be held in the city center.|🎯|centre|The meeting will be held in the city ___.
-could|可以 (can的過去式或表可能)|I could swim when I was five.|||I ___wim when I was five.
+could|可以 (can的過去式或表可能)|I could swim when I was five.|||I ___ swim when I was five.
 difference|差異|What is the difference between the two?|🔀||What is the ___ between the two?
 every|每個|I go to school every day.|💯||I go to school ___ day.
 everyone|每個人|Everyone is welcome to the party.|👨‍👩‍👧‍👦||___ is welcome to the party.
-everything|每件事物|She packed everything she needed.|🌐||She packed ___he needed.
+everything|每件事物|She packed everything she needed.|🌐||She packed ___ she needed.
 into|進入...裡|He jumped into the pool.|📥||He jumped ___ the pool.
 matter|事情/重要|What's the matter?|❓||What's the ___?
 message|訊息|I sent him a text message.|💬||I sent him a text ___.
@@ -1487,7 +1492,7 @@ comic|漫畫|I love reading comic books.|💥||I love reading ___ books.
 comic book|漫畫書|He spends his free time reading comic books.|📚|comic books|He spends his free time reading ___s.
 dance|跳舞|I love to dance to music.|💃||I love to ___ to music.
 email|電子郵件|I sent her an email this morning.|📧||I sent her an ___ this morning.
-famous|著名的|He is a famous singer.|🌟||He is a ___inger.
+famous|著名的|He is a famous singer.|🌟||He is a ___ singer.
 go shopping|去購物|We go shopping every Saturday.|🛍️||We ___ every Saturday.
 goal|球門/目標/進球|He scored a fantastic goal.|🥅||He scored a fantastic ___.
 holiday|假期|I'm looking forward to my summer holiday.|🏝️||I'm looking forward to my summer ___.
@@ -1592,7 +1597,7 @@ tractor|拖拉機|The farmer drives a tractor.|🚜||The farmer drives a ___.
 awake|醒著的 (形容詞)|I was still awake at midnight.|👀||I was still ___ at midnight.
 bring|帶來|Please bring your book to class.|🎁||Please ___ your book to class.
 build|建造|They will build a new house.|🏗️||They will ___ a new house.
-buy|買|I need to buy some food.|🛒||I need to ___ome food.
+buy|買|I need to buy some food.|🛒||I need to ___ some food.
 call|呼叫/打電話|Please call me tonight.|📞||Please ___ me tonight.
 carry|搬運|Can you carry this bag for me?|📦||Can you ___ this bag for me?
 catch|抓住/趕上|Catch the ball!|🤾||___ the ball!
@@ -1624,7 +1629,7 @@ wash|清洗|I need to wash my car.|🧼||I need to ___ my car.
 cloud|雲|There are many white cloud s in the sky.|☁️||There are many white ___ in the sky.
 cold|冷的|It's cold outside today.|🥶||It's ___ outside today.
 dry|乾燥的|The clothes are dry now.|🏜️||The clothes are ___ now.
-hot|熱的|It is a very hot summer day.|🥵||It is a very ___ummer day.
+hot|熱的|It is a very hot summer day.|🥵||It is a very ___ summer day.
 rain|雨|We need rain for the plants.|🌧️||We need ___ for the plants.
 snow|雪|It might snow tomorrow.|❄️||It might ___ tomorrow.
 sunny|晴朗的|We had a sunny day at the beach.|☀️||We had a ___ day at the beach.
@@ -1657,8 +1662,8 @@ expensive|昂貴的|That car is very expensive.|💎||That car is very ___.
 fast|快的；快速地|He can run very fast.|⚡||He can run very ___.
 feel|感覺|I feel cold today.|🤗||I ___ cold today.
 foggy|多霧的|It was a foggy morning; I couldn't see well.|🌫️||It was a ___ morning; I couldn't see well.
-friendly|友善的|She has a friendly smile.|😊||She has a ___mile.
-frightening|令人害怕的|It was a frightening storm.|😱||It was a ___torm.
+friendly|友善的|She has a friendly smile.|😊||She has a ___ smile.
+frightening|令人害怕的|It was a frightening storm.|😱||It was a ___ storm.
 full|滿的|The glass is full.|🥛||The glass is ___.
 furry|毛茸茸的|I have a furry cat.|🐻||I have a ___ cat.
 hard|困難的/硬的|That math problem is very hard.|🪨||That math problem is very ___.
@@ -1686,7 +1691,7 @@ popular|受歡迎的|That restaurant is very popular.|🌟||That restaurant is v
 ready|準備好的|Are you ready to go?|👍||Are you ___ to go?
 rich|富有的|He became rich after starting a business.|💰||He became ___ after starting a business.
 right|正確的/右邊|That is the right answer.|✅||That is the ___ answer.
-same|相同的|We are wearing the same shoes.|👯||We are wearing the ___hoes.
+same|相同的|We are wearing the same shoes.|👯||We are wearing the ___ shoes.
 several|幾個|I have several friends at school.|||I have ___ friends at school.
 smart|聰明的|The little girl is very smart.|🧠||The little girl is very ___.
 soft|柔軟的|My pillow is very soft.|🧸||My pillow is very ___.
@@ -1710,17 +1715,17 @@ accurate|準確的|The clock is very accurate.|🎯||The clock is very ___.
 angry|生氣的|My teacher was angry because I was late.|😠||My teacher was ___ because I was late.
 fantastic|極好的|That was a fantastic party!|🤩||That was a ___ party!
 bad|壞的/糟的|Don't make a bad decision.|👎||Don't make a ___ decision.
-good|好的|She is a good singer.|👍||She is a ___inger.
+good|好的|She is a good singer.|👍||She is a ___ singer.
 best|最好的；最好地|She sings the best out of everyone.|🥇||She sings the ___ out of everyone.
 great|很棒的|We had a great time at the beach.|🌟||We had a ___ time at the beach.
 better|更好的；更好地|Try to do better next time.|📈||Try to do ___ next time.
 happy|快樂的|She looked happy to see us.|😄||She looked ___ to see us.
 boring|無聊的|The book was very boring.|🥱||The book was very ___.
-brave|勇敢的|The brave soldier saved the child.|🦸||The ___oldier saved the child.
+brave|勇敢的|The brave soldier saved the child.|🦸||The ___ soldier saved the child.
 brilliant|聰明的/優秀的|That is a brilliant idea!|💡||That is a ___ idea!
 nice|好的/友善的|He is a very nice person.|😊||He is a very ___ person.
 busy|忙碌的|I'm too busy to talk right now.|🏃||I'm too ___ to talk right now.
-clever|聰明的|She is a very clever student.|🧠||She is a very ___tudent.
+clever|聰明的|She is a very clever student.|🧠||She is a very ___ student.
 cold|冷的|It's cold outside today.|🥶||It's ___ outside today.
 pretty|漂亮的|She wore a pretty dress.|🌸||She wore a ___ dress.
 cool|涼爽的/酷的|The weather is cool today.|😎||The weather is ___ today.
@@ -1732,10 +1737,10 @@ difficult|困難的|This math problem is difficult.|🧗||This math problem is _
 terrible|糟糕的/可怕的|The headache was terrible.|😫||The headache was ___.
 easy|容易的|The test was very easy.|👌||The test was very ___.
 # Adverbs 副詞 1
-actually|實際上|I actually saw the whole thing.|||I ___aw the whole thing.
+actually|實際上|I actually saw the whole thing.|||I ___ saw the whole thing.
 already|已經|I have already finished my homework.|||I have ___ finished my homework.
 also|也|She likes tea, and I also like it.|||She likes tea, and I ___ like it.
-as|當…時|She sang as she walked.|||She sang ___he walked.
+as|當…時|She sang as she walked.|||She sang ___ she walked.
 as...as|和…一樣|My dog is as big as a horse.||as as/as ... as|My dog is ___ big ___ a horse.
 at the moment|此刻|I am busy at the moment.|||I am busy ___.
 away|離開|The bird flew away.|🕊️||The bird flew ___.
@@ -1785,7 +1790,7 @@ camel|駱駝|A camel can walk in the desert.|🐫||A ___ can walk in the desert.
 caterpillar|毛毛蟲|A caterpillar turns into a butterfly.|🐛||A ___ turns into a butterfly.
 dinosaur|恐龍|The dinosaur lived a long time ago.|🦕||The ___ lived a long time ago.
 eagle|老鷹|An eagle flies high in the sky.|🦅||An ___ flies high in the sky.
-swan|天鵝|A white swan swims on the lake.|🦢||A white ___wims on the lake.
+swan|天鵝|A white swan swims on the lake.|🦢||A white ___ swims on the lake.
 extinct|絕種的|Dinosaurs are extinct.|🦖||Dinosaurs are ___.
 fur|毛皮|My cat has soft fur.|🐻||My cat has soft ___.
 insect|昆蟲|An ant is a small insect.|🐜||An ant is a small ___.
@@ -1856,7 +1861,7 @@ how|如何/怎麼樣；如何|Tell me how to fix it.|||Tell me ___ to fix it.
 what|什麼|What is your name?|❓||___ is your name?
 how much|多少錢/多少量|How much does this shirt cost?|💰||___ does this shirt cost?
 when|何時|When does the movie start?|⏰||___ does the movie start?
-how many|多少個|How many students are in the class?|🔢||___tudents are in the class?
+how many|多少個|How many students are in the class?|🔢||___ students are in the class?
 where|在哪裡|Where do you live?|🗺️||___ do you live?
 how often|多常|How often do you go to the gym?|📆||___ do you go to the gym?
 which|哪一個|Which color do you prefer?|🤔||___ color do you prefer?
@@ -1898,7 +1903,7 @@ project|專案/計畫|We are working on a new school project.|📋||We are worki
 queen|女王|The queen lives in a castle.|👸||The ___ lives in a castle.
 reporter|記者|A reporter interviewed the famous actor.|🎙️||A ___ interviewed the famous actor.
 singer|歌手|She is a talented singer.|🎤||She is a talented ___.
-thief|小偷|The thief stole the jewels.|🦹||The ___tole the jewels.
+thief|小偷|The thief stole the jewels.|🦹||The ___ stole the jewels.
 trainers|運動鞋/訓練者|I bought a new pair of trainers.|👟||I bought a new pair of ___.
 waiter|服務生（女服務生：waitress）|The waiter brought us our food.|🧑‍🍳|waitress|The ___ brought us our food.
 Wi-Fi|無線網路|I need the Wi-Fi password.|📶||I need the ___ password.
@@ -1946,7 +1951,7 @@ about|關於|Tell me about your day.|||Tell me ___ your day.
 another|另一個|I need another pen.|||I need ___ pen.
 any|任何|Do you have any questions?|||Do you have ___ questions?
 all|所有|All the students passed the test.|||___ the students passed the test.
-at|在|She is at school.|||She is ___chool.
+at|在|She is at school.|||She is ___ school.
 because|因為|I am happy because it is the weekend.|||I am happy ___ it is the weekend.
 everyone|每個人|Everyone is invited to the party.|||___ is invited to the party.
 everything|所有事物|Everything is ready for the trip.|||___ is ready for the trip.
@@ -1954,7 +1959,7 @@ both|兩者都|Both parents came to the meeting.|||___ parents came to the meeti
 but|但是|I like cake but I don't like pie.|||I like cake ___ I don't like pie.
 by|藉由/在...旁邊|The book was written by a famous author.|||The book was written ___ a famous author.
 in|在...裡面|The keys are in the drawer.|||The keys are ___ the drawer.
-can|能夠|I can speak three languages.|||I ___peak three languages.
+can|能夠|I can speak three languages.|||I ___ speak three languages.
 # Miscellaneous 常用小字 2
 into|進入|He walked into the room.|||He walked ___ the room.
 could|可以|Could you pass me the salt?|||___ you pass me the salt?
@@ -2205,7 +2210,7 @@ fridge|冰箱|The milk is kept cold in the fridge.|🧊||The milk is kept cold i
 glass|玻璃/玻璃杯|I drank a glass of water.|🥛||I drank a ___ of water.
 home|家|I am going home now.|🏠||I am going ___ now.
 # Verbs 動詞 1
-add|添加|Please add some salt to the soup.|➕||Please ___ome salt to the soup.
+add|添加|Please add some salt to the soup.|➕||Please ___ some salt to the soup.
 have got|有|I have got a new bicycle.|||I ___ a new bicycle.
 help|幫助|Can you help me with my homework?|🆘||Can you ___ me with my homework?
 ask|詢問|She will ask a question.|🙋||She will ___ a question.
@@ -2216,14 +2221,14 @@ be called|被稱為|The new puppy will be called Max.|||The new puppy will ___ M
 hold|握住|Please hold my hand.|🤲||Please ___ my hand.
 become|成為|She wants to become a doctor.|🦋||She wants to ___ a doctor.
 hop|單腳跳|The frog can hop very high.|🐇||The frog can ___ very high.
-begin|開始|The movie will begin soon.|🏁||The movie will ___oon.
+begin|開始|The movie will begin soon.|🏁||The movie will ___ soon.
 hurt|傷害|I hurt my arm playing sports.|🤕||I ___ my arm playing sports.
 jump|跳躍|The cat can jump onto the roof.|🦘||The cat can ___ onto the roof.
 bring|帶來|Please bring your book tomorrow.|🎁||Please ___ your book tomorrow.
 kick|踢|He can kick the soccer ball far.|🦵||He can ___ the soccer ball far.
 build|建造|They will build a new house.|🏗️||They will ___ a new house.
 laugh|笑|The audience laughed at the joke.|😂||The audience ___ed at the joke.
-buy|買|I need to buy some groceries.|🛒||I need to ___ome groceries.
+buy|買|I need to buy some groceries.|🛒||I need to ___ some groceries.
 learn|學習|I want to learn how to cook.|🧠||I want to ___ how to cook.
 call|打電話/叫|Please call me when you arrive.|📞||Please ___ me when you arrive.
 like|喜歡|I like to read books.|👍||I ___ to read books.
@@ -2240,7 +2245,7 @@ look for|尋找|I need to look for my keys.|🔍||I need to ___ my keys.
 clap|拍手|The audience clapped after the performance.|👏||The audience ___ped after the performance.
 lose|失去/輸|Don't lose your ticket.|😞||Don't ___ your ticket.
 climb|攀爬|Monkeys can climb trees.|🧗||Monkeys can ___ trees.
-love|愛|I love spending time with my family.|❤️||I ___pending time with my family.
+love|愛|I love spending time with my family.|❤️||I ___ spending time with my family.
 close|關閉|Please close the door.|🚪||Please ___ the door.
 make|製造/做|Can you make a cake?|🛠️||Can you ___ a cake?
 come|來|Come here and sit down.|👋||___ here and sit down.
@@ -2280,7 +2285,7 @@ find|找到|Can you find my keys?|🔍||Can you ___ my keys?
 shout|喊叫|Don't shout in the library.|📢||Don't ___ in the library.
 fix|修理|I need to fix my broken chair.|🔧||I need to ___ my broken chair.
 show|展示|Can you show me how to do it?|🎪||Can you ___ me how to do it?
-fly|飛|Birds fly south in the winter.|🕊️||Birds ___outh in the winter.
+fly|飛|Birds fly south in the winter.|🕊️||Birds ___ south in the winter.
 sing|唱歌|She loves to sing in the shower.|🎤||She loves to ___ in the shower.
 sit|坐|Please sit down here.|🪑||Please ___ down here.
 get|得到/取得|I need to get a new passport.|🎁||I need to ___ a new passport.
@@ -2389,6 +2394,25 @@ else if(r<.75){const m=s.match(/([bcdfglmnprst])\1/);if(m)s=s.replace(m[0],m[1])
 else{const p=pairs.filter(([a])=>s.includes(a));if(p.length){const[a,b]=rnd(p);s=s.replace(a,b)}}
 if(s!==L&&!byW[s]&&!homs(w).map(h=>h.toLowerCase()).includes(s))out.add(w[0]===w[0].toUpperCase()?s[0].toUpperCase()+s.slice(1):s)}
 return[...out]}
+const zKnown=w=>(rec(w).z||0)>=1;
+const hasQ=()=>W.some(x=>x.q);
+const blankSay=x=>x.q.replace(/___/g,' blank ');
+/* 詞性（約略）：干擾選項要和答案不同詞性，避免兩個都說得通 */
+const UPOS=[[/Adjective/,['adj']],[/Colou?r/,['adj','n']],[/Adverb/,['adv','adj']],[/Preposition/,['prep']],[/Places/,['misc']],[/Pronoun/,['pron']],[/Conversation/,['conv']],[/Miscellaneous|常用/,['misc']],[/Name|人名/,['name']],[/Verb/,['v']],[/Weather|Health|People|Family|Body/,['n','adj']],[/Time|Calendar/,['n','adv']]];
+function posOf(x){const k=x.w.toLowerCase(),u=B.units[x.c-1]||'',s=new Set();
+for(const[re,t]of UPOS)if(re.test(u)){t.forEach(v=>s.add(v));break}if(!s.size)s.add('n');
+const PO={mess:['n'],fun:['n','adj'],light:['n','adj'],right:['adj','n','adv'],fair:['adj','n'],fine:['adj','adv']};if(PO[k])PO[k].forEach(v=>s.add(v));
+if(VB[k]&&!VB[k][1])s.add('v');if(VB[k]&&VB[k][1])s.add('v');if(MODAL[k])s.add('aux');
+if(/ly$/.test(k)&&!s.has('n'))s.add('adv');return[...s]}
+function clozeOptions(x){const o=[x.w];const lw=[x.w].concat(x.alt||[]).map(s=>s.toLowerCase());
+const add=s=>{if(s&&o.length<4&&!o.some(v=>v.toLowerCase()===s.toLowerCase())&&!lw.includes(s.toLowerCase()))o.push(s)};
+homs(x.w).slice(0,1).forEach(add);
+const px=posOf(x),multi=x.w.includes(' ');
+const clash=px.includes('misc')?px.concat(['n','prep','adj']):px;
+const ok=y=>y.c!==x.c&&!x.s.toLowerCase().includes(y.w.toLowerCase())&&!posOf(y).some(t=>clash.includes(t)||t==='misc');
+for(const y of shuffle(W.filter(y=>ok(y)&&y.w.includes(' ')===multi)))add(y.w);
+for(const y of shuffle(W.filter(ok)))add(y.w);for(const y of shuffle(W.filter(y=>y.c!==x.c)))add(y.w);
+return shuffle(o)}
 function options(x){
 const o=[x.w];const add=s=>{if(s&&!o.some(v=>v.toLowerCase()===s.toLowerCase()))o.push(s)};
 homs(x.w).slice(0,2).forEach(add);
@@ -2429,15 +2453,19 @@ $('sWrong').textContent=W.filter(x=>inWrong(x.w)).length;$('sBest').textContent=
 $('barAll').style.width=(m/W.length*100)+'%';
 $('masterTxt').textContent=`這本共 ${W.length} 個單字，已掌握 ${m} 個。`+((S.days[today()]||0)>=15?' 今天的目標完成了，好棒！':'');
 const hasF=W.some(x=>F[x.w]);$('goDrill').classList.toggle('hide',!hasF);$('goTable').classList.toggle('hide',!hasF);
-let h='';B.units.forEach((u,j)=>{const i=j+1,ws=W.filter(x=>x.c===i);if(!ws.length)return;const d=ws.filter(x=>mastered(x.w)).length,k=ws.filter(x=>known(x.w)).length;h+=`<div class="col${d===ws.length?' done':''}"><b>${esc(u)}</b><small>${ws.slice(0,2).map(x=>esc(x.w)).join('、')}…</small><br><small>選字 ${k}/${ws.length}・拼字 ${d}/${ws.length}</small><div class="cb"><button class="b1" data-p="${i}">① 選字</button><button class="b2" data-c="${i}">② 拼字</button></div></div>`});
+let h='';B.units.forEach((u,j)=>{const i=j+1,ws=W.filter(x=>x.c===i);if(!ws.length)return;const d=ws.filter(x=>mastered(x.w)).length,k=ws.filter(x=>known(x.w)).length,z=ws.filter(x=>zKnown(x.w)).length,q3=ws.some(x=>x.q);h+=`<div class="col${d===ws.length?' done':''}"><b>${esc(u)}</b><small>${ws.slice(0,2).map(x=>esc(x.w)).join('、')}…</small><br><small>選字 ${k}/${ws.length}${q3?`・句子 ${z}/${ws.length}`:''}・拼字 ${d}/${ws.length}</small><div class="cb${q3?' c3':''}"><button class="b1" data-p="${i}">① 選字</button>${q3?`<button class="b3" data-z="${i}">② 句子</button>`:''}<button class="b2" data-c="${i}">${q3?'③':'②'} 拼字</button></div></div>`});
+$('cols').style.gridTemplateColumns=hasQ()?'repeat(auto-fill,minmax(200px,1fr))':'';
+$('colsHelp').textContent=hasQ()?'每個單元有三關：「① 選字」聽單字、看圖片和中文，選出正確拼法；「② 句子」讀句子，選出放進空格最適合的字；「③ 拼字」自己拼出來。拼字連續拼對 3 次就算掌握。':'照紙本單字表分成 12 關。每一關先玩「① 選字」：聽單字、看圖片和中文，選出正確拼法；熟悉後再挑戰「② 拼字」。拼字連續拼對 3 次就算掌握。';
 $('cols').innerHTML=h;
 const rg=(B.ranges||[]).map((r,i)=>[String(i),r[0]]).concat([['all','全部']]);
 const cur=S.range[B.id]??rg[0][0];
 $('rangeSeg').innerHTML=rg.map(([v,l])=>`<button data-v="${v}" class="${v===cur?'on':''}">${esc(l)}</button>`).join('');
 for(const[seg,k]of[['modeSeg','mode'],['rateSeg','rate']])for(const b of $(seg).children)b.classList.toggle('on',String(S[k])===b.dataset.v);
 }
-$('cols').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p){const n=+p.dataset.p;start('pick',shuffle(W.filter(x=>x.c===n)),`${uname(n)}・① 選字`,n);return}
-const b=e.target.closest('[data-c]');if(!b)return;const n=+b.dataset.c;start('col',shuffle(W.filter(x=>x.c===n)),`${uname(n)}・② 拼字`,n)});
+const spellLab=n=>`${uname(n)}・${hasQ()?'③':'②'} 拼字`;
+$('cols').addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z){const n=+z.dataset.z;start('cloze',shuffle(W.filter(x=>x.c===n&&x.q)),`${uname(n)}・② 句子`,n);return}
+const p=e.target.closest('[data-p]');if(p){const n=+p.dataset.p;start('pick',shuffle(W.filter(x=>x.c===n)),`${uname(n)}・① 選字`,n);return}
+const b=e.target.closest('[data-c]');if(!b)return;const n=+b.dataset.c;start('col',shuffle(W.filter(x=>x.c===n)),spellLab(n),n)});
 for(const[seg,k]of[['modeSeg','mode'],['rateSeg','rate']])$(seg).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[k]=k==='rate'?+b.dataset.v:b.dataset.v;save();renderHome();if(k==='rate')speak('Hello! Ready to spell?')});
 $('rangeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.range[B.id]=b.dataset.v;save();renderHome()});
 $('goWrong').onclick=()=>{const l=W.filter(x=>inWrong(x.w));if(!l.length){toast('錯字本是空的，太厲害了！');return}start('wrong',shuffle(l),'錯字本複習')};
@@ -2455,18 +2483,23 @@ const x=cur();Q.asked=false;Q.done=false;Q.revealed=false;
 $('pLabel').textContent=Q.label;$('pProg').textContent=Q.kind==='contest'?`已連對 ${Q.res.filter(r=>r.ok).length} 個`:`${Q.i+1} / ${Q.list.length}`;
 $('defBox').classList.add('hide');$('fb').classList.add('hide');
 for(const id of['aRep','aSen','aDef'])$(id).classList.remove('used');
-const drill=Q.kind==='drill',pk=Q.kind==='pick';
+const drill=Q.kind==='drill',cz=Q.kind==='cloze',pk=Q.kind==='pick'||cz;
 $('drill').classList.toggle('hide',!drill);$('dMsg').classList.add('hide');$('dYes').parentElement.classList.remove('hide');
 $('ans').classList.toggle('hide',drill||pk);
 $('pick').classList.toggle('hide',!pk);$('asks').classList.toggle('hide',pk);
-if(pk){$('pPic').textContent=pic(x);$('pPic').classList.toggle('hide',!pic(x));$('pMean').textContent=x.m;$('pQ').textContent=x.q?x.q.replace(/___/g,'＿＿＿'):'';$('pQ').classList.toggle('hide',!x.q);
-$('opts').innerHTML=options(x).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}
+$('pHearRow').classList.toggle('hide',!cz);$('pMean').classList.toggle('en',cz);$('pMean').classList.toggle('csent',cz);
+$('pSub').textContent=cz?'讀一讀句子，哪一個字放進空格最適合？':'聽一聽，哪一個是正確的拼法？';
+$('listen').lastChild.textContent=cz?'聽句子':'聽單字';
+if(pk){$('pPic').textContent=cz?'':pic(x);$('pPic').classList.toggle('hide',cz||!pic(x));$('pMean').textContent=cz?x.q.replace(/___/g,'＿＿＿'):x.m;$('pQ').textContent=x.q?x.q.replace(/___/g,'＿＿＿'):'';$('pQ').classList.toggle('hide',cz||!x.q);
+Q.opts=cz?clozeOptions(x):options(x);$('opts').innerHTML=Q.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}
 $('typeArea').classList.toggle('hide',S.mode!=='type');$('oralArea').classList.toggle('hide',S.mode!=='oral');
 $('reveal').classList.remove('hide');$('selfGrade').classList.add('hide');
 $('inp').value='';$('inp').disabled=false;$('submit').disabled=false;
-speak(x.w);const L=$('listen');L.classList.remove('pulse');void L.offsetWidth;L.classList.add('pulse');
+speak(cz?blankSay(x):x.w);const L=$('listen');L.classList.remove('pulse');void L.offsetWidth;L.classList.add('pulse');
 }
-$('listen').onclick=()=>speak(cur().w);
+$('listen').onclick=()=>{const x=cur();speak(Q.kind==='cloze'?blankSay(x):x.w)};
+$('pHearS').onclick=()=>speak(blankSay(cur()));
+$('pHearO').onclick=()=>speak((Q.opts||[]).join('. ')+'.');
 $('aRep').onclick=()=>{speak(cur().w);$('aRep').classList.add('used')};
 $('aSen').onclick=()=>{const x=cur();Q.asked=true;$('aSen').classList.add('used');speak(x.s)};
 $('aDef').onclick=()=>{const x=cur();$('aDef').classList.add('used');$('defBox').textContent='意思：'+x.m;$('defBox').classList.remove('hide')};
@@ -2490,11 +2523,12 @@ function guard(fn){const x=cur();if(F[x.w]&&!Q.asked){after=fn;$('ov').classList
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||Q.done)return;
 const x=cur(),pickd=b.dataset.o,ok=pickd===x.w;Q.done=true;
 for(const o of $('opts').children){if(o.dataset.o===x.w)o.classList.add('right');else if(o===b)o.classList.add('wrong');o.disabled=true}
-const r=rec(x.w);if(ok)r.k=(r.k||0)+1;setRec(x.w,r);const d=today();S.days[d]=(S.days[d]||0)+1;save();
+const cz=Q.kind==='cloze';const r=rec(x.w);if(ok){if(cz)r.z=(r.z||0)+1;else r.k=(r.k||0)+1}setRec(x.w,r);const d=today();S.days[d]=(S.days[d]||0)+1;save();
 Q.res.push({w:x.w,ok});beep(ok);Q.run=ok?Q.run+1:0;
 showWord(ok,ok?null:pickd,'你選的是');
 if(!ok&&homs(x.w).includes(pickd))$('fb').insertAdjacentHTML('beforeend','<p style="margin:8px 0 0">發音一樣，但拼法和意思都不一樣！要聽例句才分得出來。</p>');
-setTimeout(()=>speak(ok?x.w+'. '+x.s:x.w+'. '+[...x.w].filter(ch=>/[a-z]/i.test(ch)).join(', ')+'. '+x.w),350);
+else if(!ok&&cz&&byW[pickd])$('fb').insertAdjacentHTML('beforeend',`<p style="margin:8px 0 0">你選的 <b class="en">${esc(pickd)}</b> 是「${esc(byW[pickd].m)}」，放進句子裡意思不通喔。</p>`);
+setTimeout(()=>speak(cz?x.s:ok?x.w+'. '+x.s:x.w+'. '+[...x.w].filter(ch=>/[a-z]/i.test(ch)).join(', ')+'. '+x.w),350);
 nextBtn(ok);
 });
 $('ovAsk').onclick=()=>{const x=cur();Q.asked=true;if(!Q.forgot.includes(x.w))Q.forgot.push(x.w);$('aSen').classList.add('used');$('ov').classList.remove('show');speak(x.s);after=null;$('inp').focus()};
@@ -2545,19 +2579,20 @@ if(S.log.length>300)S.log.length=300;save();renderTro();
 let h;
 if(Q.kind==='contest'){const nb=ok>(S.best[B.id]||0);if(nb){S.best[B.id]=ok;save()}
 h=`<h2>連續拼對 ${ok} 個字</h2><p class="sub">${nb?'新紀錄！太厲害了！':'目前最佳紀錄：'+S.best[B.id]+' 個'}</p>`}
+else if(Q.kind==='cloze')h=`<h2>選對 ${ok} / ${Q.res.length}</h2><p class="sub">${ok===Q.res.length?'全部選對！你很會看句子找單字！接著挑戰拼字吧！':'選錯的句子再讀一次，想想空格要放什麼意思的字。'}</p>`;
 else if(Q.kind==='pick')h=`<h2>選對 ${ok} / ${Q.res.length}</h2><p class="sub">${ok===Q.res.length?'全部選對！這一欄已經很熟悉了，接著挑戰拼字吧！':'選錯的字再玩一次選字，熟悉後再去拼字。'}</p>`;
 else h=`<h2>拼對 ${ok} / ${Q.res.length}</h2><p class="sub">${ok===Q.res.length?'全部答對，太棒了！':'拼錯的字已經放進錯字本，明天再複習一次。'}</p>`;
 if(wrong.length)h+=`<p style="font-weight:700;margin:12px 0 4px">要再練的字</p><p class="en" style="font-size:22px;margin:0">${wrong.map(x=>esc(x.w)+' <span style="font:400 15px var(--zh)">'+esc(x.m)+'</span>').join('<br>')}</p>`;
 if(Q.forgot.length)h+=`<p style="font-weight:700;margin:16px 0 4px;color:var(--red)">忘記先問例句的字</p><p class="en" style="font-size:22px;margin:0">${Q.forgot.map(esc).join('、')}</p><p class="sub">聽起來像別的字，就先問 sentence！</p>`;
 const k=Q.kind,l=Q.list,lb=Q.label,cl=Q.col;
-h+=`<div class="row mt" style="justify-content:center">${k==='pick'?`<button class="btn" id="toSpell">接著拼字：${esc(uname(cl))}</button><button class="btn ghost" id="again">再玩一次選字</button>`:'<button class="btn" id="again">再玩一次</button>'}<button class="btn ghost" id="home2">回首頁</button></div>`;
+h+=`<div class="row mt" style="justify-content:center">${k==='pick'||k==='cloze'?`<button class="btn" id="toSpell">接著拼字：${esc(uname(cl))}</button><button class="btn ghost" id="again">再玩一次${k==='cloze'?'句子':'選字'}</button>`:'<button class="btn" id="again">再玩一次</button>'}<button class="btn ghost" id="home2">回首頁</button></div>`;
 const pct=Q.res.length?ok/Q.res.length:0;
 h=`<p style="font-size:22px;font-weight:700;margin:0 0 6px;color:var(--deep)">${esc(endCheer(pct))}</p>`+h;
 h+=`<div class="card next mt" style="margin-bottom:0;text-align:left">${counted?nextHtml():'<p style="margin:0">這一關少於 10 題，不列入獎盃計算。多練幾題再來拿獎盃吧！</p>'}</div>`;
 $('resBox').innerHTML=h;show('result');
 if(gotTro)setTimeout(()=>celebrate('拿到一座新獎盃！',`你已經完成 ${S.rounds} 關了！可以去益智遊戲室玩 5 分鐘火柴棒謎題。`),500);
-if(k==='pick')$('toSpell').onclick=()=>start('col',shuffle(W.filter(x=>x.c===cl)),`${uname(cl)}・② 拼字`,cl);
-$('again').onclick=()=>{if(k==='drill')$('goDrill').click();else if(k==='pick'){const miss1=l.filter(x=>Q.res.some(r=>r.w===x.w&&!r.ok));start(k,shuffle(miss1.length?miss1:l),lb,cl)}else start(k,shuffle(k==='wrong'?W.filter(x=>inWrong(x.w)).concat(l.filter(x=>!inWrong(x.w))).slice(0,l.length):l),lb,cl)};
+if(k==='pick'||k==='cloze')$('toSpell').onclick=()=>start('col',shuffle(W.filter(x=>x.c===cl)),spellLab(cl),cl);
+$('again').onclick=()=>{if(k==='drill')$('goDrill').click();else if(k==='pick'||k==='cloze'){const miss1=l.filter(x=>Q.res.some(r=>r.w===x.w&&!r.ok));start(k,shuffle(miss1.length?miss1:l),lb,cl)}else start(k,shuffle(k==='wrong'?W.filter(x=>inWrong(x.w)).concat(l.filter(x=>!inWrong(x.w))).slice(0,l.length):l),lb,cl)};
 $('home2').onclick=()=>{renderHome();show('home')};
 }
 
@@ -2786,7 +2821,8 @@ $('hKids').innerHTML=ks.length?ks.map(k=>`<div class="kid${k.on?'':' off'}"><spa
 function startMsg(k){return{t:'start',bi:H.cfg.bi,words:H.cfg.words,type:H.cfg.type,remind:H.cfg.remind,n:H.cfg.n,wrong:H.cfg.wrong,left:H.end-Date.now(),step:k.step,top:k.top?k.place:0}}
 $('hStart').onclick=()=>{const bi=+$('hBook').value,b=BOOKS[bi];const us=[...$('hUnits').querySelectorAll('input:checked')].map(i=>+i.value);
 if(!us.length){toast('請至少選一個單元');return}if(!Object.values(H.kids).some(k=>k.on)){toast('還沒有同學加入喔');return}
-const words=shuffle(b.words.filter(x=>us.includes(x.c))).map(x=>x.w);
+const tp=$('hType').value;const words=shuffle(b.words.filter(x=>us.includes(x.c)&&(tp!=='cloze'||x.q))).map(x=>x.w);
+if(!words.length){toast(tp==='cloze'?'這本書沒有填空例句，請改選 Words to Know 或換題型':'這些單元沒有單字');return}
 H.cfg={bi,words,type:$('hType').value,remind:$('hRemind').value==='1',n:+$('hN').value,wrong:$('hWrong').value,min:+$('hTime').value,title:`${b.title}・${us.length===1?b.units[us[0]-1]:us.length+' 個單元'}`};
 for(const k of Object.values(H.kids))Object.assign(k,{step:0,ok:0,wr:0,top:0,place:0});
 H.phase='race';$('hLobby').classList.add('hide');$('hRace').classList.remove('hide');enter('cHost',true);drawMountain();
@@ -2868,17 +2904,19 @@ else if(d.t==='lobby'){clearInterval(J.tick);for(const id of['jPlay','jEnd'])$(i
 function jTop(place){clearInterval(J.tick);$('jPlay').classList.add('hide');$('jEnd').classList.remove('hide');$('jEndBig').textContent='🏆';$('jEndH').textContent=`攻頂成功！你是第 ${place} 個！`;$('jEndP').textContent='看看大螢幕，幫還在爬的同學加油！';beep(true);setTimeout(()=>beep(true),300)}
 function jBar(){const n=J.cfg.n;$('jAlt').textContent=`第 ${J.step} / ${n} 步`;$('jBarI').style.width=(J.step/n*100)+'%'}
 function jNext(){const c=J.cfg,x=byW[c.words[J.i%c.words.length]];J.i++;J.x=x;J.busy=false;J.asked=false;$('jFb').textContent='';
-const pk=c.type==='pick';for(const id of['jRep','jSen','jDef'])$(id).classList.remove('used');$('jDef').classList.toggle('hide',pk);
+const cz=c.type==='cloze',pk=c.type==='pick'||cz;for(const id of['jRep','jSen','jDef'])$(id).classList.remove('used');
+$('jAsks').classList.toggle('hide',cz);$('jHearRow').classList.toggle('hide',!cz);$('jDef').classList.toggle('hide',pk);
 $('jAsks').style.gridTemplateColumns=pk?'repeat(2,minmax(0,1fr))':'';
-$('jPic').textContent=pic(x);$('jPic').classList.toggle('hide',!pic(x)||!pk);$('jMean').textContent=x.m;$('jMean').classList.toggle('hide',!pk);
-$('jQ').textContent=x.q?x.q.replace(/___/g,'＿＿＿'):'';$('jQ').classList.toggle('hide',!x.q||!pk);$('jOpts').classList.toggle('hide',!pk);$('jSpell').classList.toggle('hide',pk);
-if(pk)$('jOpts').innerHTML=options(x).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('');
+$('jPic').textContent=pic(x);$('jPic').classList.toggle('hide',!pic(x)||!pk||cz);$('jMean').textContent=x.m;$('jMean').classList.toggle('hide',!pk||cz);
+$('jQ').textContent=x.q?x.q.replace(/___/g,'＿＿＿'):'';$('jQ').classList.toggle('hide',!x.q||!pk);$('jQ').classList.toggle('csent',cz);$('jOpts').classList.toggle('hide',!pk);$('jSpell').classList.toggle('hide',pk);
+J.opts=cz?clozeOptions(x):options(x);if(pk)$('jOpts').innerHTML=J.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('');
 else{$('jInp').value='';$('jInp').disabled=false;speak(x.w);setTimeout(()=>$('jInp').focus(),50)}}
 const jAsk=k=>{try{J.conn&&J.conn.send({t:'ask',k})}catch(e){}};
+$('jHearS').onclick=()=>J.x&&J.x.q&&speak(blankSay(J.x));$('jHearO').onclick=()=>J.opts&&speak(J.opts.join('. ')+'.');
 $('jRep').onclick=()=>{if(!J.x)return;speak(J.x.w);$('jRep').classList.add('used');jAsk('rep')};
 $('jSen').onclick=()=>{if(!J.x)return;J.asked=true;speak(J.x.s);$('jSen').classList.add('used');jAsk('sen');if(/先按/.test($('jFb').textContent))$('jFb').textContent=''};
 $('jDef').onclick=()=>{if(!J.x)return;$('jMean').classList.remove('hide');if(pic(J.x))$('jPic').classList.remove('hide');$('jDef').classList.add('used');jAsk('def')};
-const jGuard=()=>{if(J.cfg.remind&&F[J.x.w]&&!J.asked){$('jFb').innerHTML='<span style="color:var(--red)">等一下！這個字聽起來像別的字，先按「Sentence」問老師！</span>';beep(false);return false}return true};
+const jGuard=()=>{if(J.cfg.remind&&J.cfg.type!=='cloze'&&F[J.x.w]&&!J.asked){$('jFb').innerHTML='<span style="color:var(--red)">等一下！這個字聽起來像別的字，先按「Sentence」問老師！</span>';beep(false);return false}return true};
 function jAns(ok,btn){if(J.busy)return;J.busy=true;const x=J.x;
 if(btn)for(const o of $('jOpts').children){if(o.dataset.o===x.w)o.classList.add('right');else if(o===btn)o.classList.add('wrong');o.disabled=true}
 $('jInp').disabled=true;beep(ok);$('jFb').innerHTML=ok?`<span style="color:var(--green)">${esc(pickOne(['答對了！往上爬！','好厲害！','Great!','繼續衝！']))}</span>`:`<span style="color:var(--red)">正確是 ${esc(x.w)}${J.cfg.wrong==='back'?'，往下滑一步':''}</span>`;
